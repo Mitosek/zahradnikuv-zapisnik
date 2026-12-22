@@ -5,7 +5,8 @@ const dotaz = async (vrstva, p) => {
   if (!r.ok) throw new Error('katastr'); const d = await r.json(); if (d.error) throw new Error('katastr'); return d.features || [];
 };
 export async function najdiUzemi(q) {
-  const f = await dotaz(7, { where: `UPPER(nazev) LIKE '${q.trim().toUpperCase().replace(/'/g, "''").replace(/[%_]/g, '')}%'`, outFields: 'kod,nazev', returnGeometry: 'false', orderByFields: 'nazev', resultRecordCount: '12' });
+  // číslo může být kód území i kód celé obce
+  const f = await dotaz(7, { where: /^\s*\d+\s*$/.test(q) ? `kod=${+q} OR obec=${+q}` : `UPPER(nazev) LIKE '${q.trim().toUpperCase().replace(/'/g, "''").replace(/[%_]/g, '')}%'`, outFields: 'kod,nazev', returnGeometry: 'false', orderByFields: 'nazev', resultRecordCount: '12' });
   return f.map(x => ({ kod: x.attributes.kod, nazev: x.attributes.nazev }));
 }
 export function cisloParcely(t) {

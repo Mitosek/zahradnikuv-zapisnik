@@ -328,7 +328,7 @@ ${m.typ === 'sad' ? '' : `<details ${m.rucne && Object.values(m.rucne).some(x =>
 // ---------- vlastní tvar ----------
 const vlastni = m => (m.typ === 'sad' || m.typ === 'zahon') && !!m.obrys;
 const volbaTvaru = m => `<p class="popisek">Jaký má tvar?</p><div class="stitky"><button data-a="tvar" data-v="" aria-pressed="${!vlastni(m)}">obdélník</button><button data-a="tvar" data-v="1" aria-pressed="${vlastni(m)}">vlastní tvar</button></div>`;
-const editor = m => `${m.typ === 'sad' ? `<details class="katastr" ${ui.uzemi ? 'open' : ''}><summary>Načíst tvar z katastru</summary><div class="dvoj"><div class="pole"><label for="k-uz">Katastrální území</label><input id="k-uz" list="k-seznam" autocomplete="off" value="${e(ui.kUz ?? m.obec)}"><datalist id="k-seznam"></datalist></div><div class="pole"><label for="k-cis">Číslo parcely</label><input id="k-cis" autocomplete="off" placeholder="např. 123/4" value="${e(ui.kCis)}"></div></div><button data-a="katastr" style="margin-top:10px">Najít parcelu</button><div id="k-stav" role="status"></div></details>` : ''}<div id="editor">${tvarHtml(m)}</div>`;
+const editor = m => `${m.typ === 'sad' ? `<details class="katastr" ${ui.uzemi ? 'open' : ''}><summary>Načíst tvar z katastru</summary><div class="dvoj"><div class="pole"><label for="k-uz">Katastrální území</label><input id="k-uz" placeholder="např. Blansko" list="k-seznam" autocomplete="off" value="${e(ui.kUz ?? m.obec)}"><datalist id="k-seznam"></datalist></div><div class="pole"><label for="k-cis">Číslo parcely</label><input id="k-cis" autocomplete="off" placeholder="např. 123/4" value="${e(ui.kCis)}"></div></div><button data-a="katastr" style="margin-top:10px">Najít parcelu</button><div id="k-stav" role="status"></div></details>` : ''}<div id="editor">${tvarHtml(m)}</div>`;
 const EDIT = { sirka: 640 };
 function tvarHtml(m) {
   const R_ = m.rohy, sirka = Math.min(720, EDIT.sirka = ($('.formular>div') || list).clientWidth || 340), xs = R_.map(p => p[0]), ys = R_.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), W = Math.max(...xs) - x0, H = Math.max(...ys) - y0;
@@ -469,7 +469,7 @@ const AKCE = {
   'bez-der'() { const m = st.rozpracovano.misto; m.diry = []; uloz(st); obnovEditor(); },
   async katastr() {
     const el = $('#k-stav'), q = $('#k-uz').value.trim(), cis = cisloParcely($('#k-cis').value);
-    if (q.length < 2) { el.textContent = 'Napiš katastrální území, většinou je to jméno obce.'; return; } if (!cis) { el.textContent = 'Napiš číslo parcely, třeba 123 nebo 123/4.'; return; }
+    if (q.length < 2) { el.textContent = 'Napiš název katastrálního území, většinou je stejný jako obec.'; return; } if (!cis) { el.textContent = 'Napiš číslo parcely, třeba 123 nebo 123/4.'; return; }
     el.textContent = 'Hledám…';
     try {
       const vse = await najdiUzemi(q), stejne = vse.filter(x => x.nazev.toLowerCase() === q.toLowerCase()), u = stejne.length ? stejne : vse; let p = null, kde = null;
@@ -481,7 +481,7 @@ const AKCE = {
       const z = zMapy(p.kruh, p.diry); ui.roh = ui.strana = null;
       if (ulozTvar(z.rohy, z.uhel, z.diry)) $('#k-stav').textContent = `Načteno z dat ČÚZK: ${kde.nazev}, parcela ${$('#k-cis').value.trim()}${p.vymera ? `, v katastru ${p.vymera} m²` : ''}.${z.diry.length ? '' : ' Jestli na ní stojí dům, posuň rohy tak, aby zůstal venku.'}`;
       else $('#k-stav').textContent = 'Parcelu jsem našel, ale je na plánek moc velká nebo úzká. Nakresli jen její část.';
-    } catch { if ($('#k-stav')) $('#k-stav').textContent = 'Katastr se tady nepodařilo načíst. Tvar můžeš nakreslit ručně níž.'; }
+    } catch { if ($('#k-stav')) $('#k-stav').textContent = 'Ke katastru se odsud nejde připojit. V soukromé ukázce je to zablokované, na hotovém webu to půjde. Zatím tvar nakresli níž.'; }
   },
   navod() { ui.navod = { k: 0, hraje: false }; ui.vybrana = ui.druh = null; vykresli(); scrollTo(0, Math.max(0, $('.stul').getBoundingClientRect().top + scrollY - 70)); $('#nav-dal')?.focus({ preventScroll: true }); },
   'navod-konec'() { ui.navod = null; vykresli(); $('[data-a=navod]')?.focus({ preventScroll: true }); },
