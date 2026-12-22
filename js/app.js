@@ -6,6 +6,7 @@ import { nacti, uloz, platny, obsah, noveId } from './store.js';
 import { obrazek, kresba, MISTA } from './art.js';
 import { predpoved, rada, stupenMrazu } from './weather.js';
 import { najdiObec, jedinaObec } from './obce.js';
+import { spustOffline, plocha } from './offline.js';
 import { normuj, zaobli, krizi, delkaStrany, zMapy, obsahObrysu, orez } from './tvar.js';
 import { najdiUzemi, najdiParcelu, cisloParcely } from './katastr.js';
 import { kroky } from './navod.js';
@@ -159,6 +160,9 @@ function vykresli(naZacatek) {
 }
 // plán, který platí teď: běžící sezóna, jinak ten otevřený
 const nynejsi = m => { const rok = new Date().getFullYear(); return [sezona(), rok].map(r => planRoku(m, r)).find(p => p?.rostliny.length) || planRoku(m, sezona()) || m.plan; };
+// Ikona na ploše: na úvodu jen když ji prohlížeč umí přidat jedním klepnutím, návod je v okně Účet a záloha
+const listaPlochy = () => plocha.jde && !plocha.odmitnuto ? '<div class="pozn dobre radek mezi"><p>Dej si zápisník na plochu. Otevře se jako aplikace a půjde i bez internetu.</p><div class="radek"><button data-a="na-plochu">Přidat na plochu</button><button class="tise" data-a="plocha-ne">Teď ne</button></div></div>' : '';
+const oknoPlochy = () => !plocha.umi ? '' : `<div class="skupina"><h3>Na ploše a bez internetu</h3><p>${plocha.pripraveno ? 'Zápisník je v tomhle zařízení uložený a otevře se i bez internetu. Jen počasí a katastr potřebují připojení.' : 'Zápisník se do zařízení právě ukládá. Potom půjde otevřít i bez internetu.'}</p>${plocha.nainstalovano ? '' : plocha.jde ? '<button data-a="na-plochu">Přidat na plochu</button>' : `<p class="male">${plocha.ios ? 'Na plochu ho přidáš v Safari: ťukni na Sdílet a pak na Přidat na plochu. Aplikace na ploše má vlastní zápisník, plány do ní přenes zálohou.' : 'Na plochu ho přidáš v nabídce prohlížeče: Přidat na plochu nebo Nainstalovat aplikaci.'}</p>`}</div>`;
 function strDomu() {
   const dnes = iso(new Date()), r = st.rozpracovano, jenUkazka = st.mista.every(m => m.ukazka);
   const karta = m => {
@@ -171,7 +175,7 @@ function strDomu() {
 ${r ? `<div class="pozn radek mezi"><p>Máš rozdělaný návrh: <b>${e(r.misto.nazev || TYPY[r.misto.typ])}</b></p><div class="radek"><button data-a="pokracovat">Pokračovat</button><button class="tise" data-a="zahodit">Zahodit</button></div></div>` : ''}
 ${st.mista.length ? `<div class="mista-k">${st.mista.map(karta).join('')}</div>` : prazdno()}
 <div id="vystrahy"></div>
-${vse.length ? `<div><h3>Co udělat tento týden</h3><ul>${vse.slice(0, 8).map(({ u, m, po }) => ukolRadek(u, m, po, m.nazev)).join('')}</ul>${vse.length > 8 ? `<p class="male">A ještě ${vse.length - 8}, najdeš je u jednotlivých míst.</p>` : ''}</div>` : ''}`;
+${vse.length ? `<div><h3>Co udělat tento týden</h3><ul>${vse.slice(0, 8).map(({ u, m, po }) => ukolRadek(u, m, po, m.nazev)).join('')}</ul>${vse.length > 8 ? `<p class="male">A ještě ${vse.length - 8}, najdeš je u jednotlivých míst.</p>` : ''}</div>` : ''}<div id="plocha">${jenUkazka ? '' : listaPlochy()}</div>`;
 }
 const ukolRadek = (u, m, po, kde) => { const h = m.hotovo?.[u.klic], id = e(`u-${m.id}-${u.klic}`); return `<li class="ukol ${h ? 'hot' : ''}"><input type="checkbox" id="${id}" data-ukol="${e(u.klic)}" data-misto="${e(m.id)}" ${h ? 'checked' : ''}>${obrazek(u.id)}<div><label for="${id}"><span class="typ">${DRUHY[u.typ]}.</span> ${e(u.text)}</label><span class="male">${kde ? e(kde) + ', ' : ''}${po ? 'mělo být do ' + datum(u.do) : rozmezi(u.od, u.do)}</span> <button class="tise" data-a="detail" data-id="${u.id}" data-rok="${u.klic.split(':')[0]}">postup</button></div></li>`; };
 const prazdno = () => `<h2>Zatím tu není žádné místo</h2><p>Přidej záhon, skleník, květináče nebo sad a vyber, co chceš pěstovat. Zápisník poradí, kam co dát a kdy to zasít.</p><button class="hlavni" data-a="nove">Přidat první místo</button>`;
@@ -315,7 +319,7 @@ function radaPro(m, dny) {
 }
 const DNY = ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'];
 const vystraha = (v, kde) => `<p class="pozn ${v.druh === 'mraz' ? 'zle' : ['voda', 'dest'].includes(v.druh) ? 'voda' : ''}">${kde ? `<b>${e(kde)}.</b> ` : ''}${v.dny ? `<b>${v.dny.slice(0, 3).map(d => `${DNY[zIso(d).getDay()]} ${datum(d)}`).join(', ')}${v.dny.length > 3 ? ' a dál' : ''}:</b> ` : ''}${e(v.text)}</p>`;
-const zdrojPocasi = '<a href="https://open-meteo.com/">Open-Meteo</a>', bezPocasi = 'Předpověď se teď nepodařilo načíst. Potřebuje internet a v ukázce na claude.ai je zablokovaná.';
+const zdrojPocasi = '<a href="https://open-meteo.com/">Open-Meteo</a>', bezPocasi = 'Předpověď se teď nepodařilo načíst. Potřebuje připojení k internetu, zkus to prosím za chvíli.';
 async function nactiPocasi(m) {
   const el = $('#pocasi'); if (!el) return;
   if (m.lat == null) { el.innerHTML = `<h3>Počasí</h3><p>Zadej obec a zápisník tě upozorní na mráz, vítr i liják.</p><button data-a="kde" data-id="${e(m.id)}" style="margin-top:8px">Zadat obec</button>`; return; }
@@ -522,7 +526,7 @@ function oknoUctu() {
   const uc = !ucet.zapojeno ? '<p>Přihlášení ještě není zapojené. Zápisník se zatím ukládá jen v tomhle zařízení, přenést ho můžeš zálohou.</p>'
     : k ? `<p>Přihlášený účet: <b>${e(k.email)}</b></p><p class="male" id="sync-stav">${st.neulozeno ? 'Změny čekají na odeslání.' : 'Všechno je uložené.'}</p><div class="radek"><button class="hlavni" data-a="sync">Synchronizovat</button><button data-a="odhlasit">Odhlásit</button></div><form id="heslo-f" class="skupina"><div class="pole"><label for="h-nove">Nové heslo</label><input type="password" id="h-nove" autocomplete="new-password" minlength="8" required></div><button>Změnit heslo</button></form>`
       : `<p>S účtem uvidíš stejný zápisník na počítači i v mobilu.</p><form id="ucet-f" class="skupina"><div class="pole"><label for="u-mail">E-mail</label><input type="email" id="u-mail" autocomplete="email" required></div><div class="pole"><label for="u-heslo">Heslo</label><input type="password" id="u-heslo" autocomplete="current-password" minlength="8" required></div><p id="ucet-chyba" role="alert"></p><div class="radek"><button class="hlavni" value="prihlas">Přihlásit</button><button value="registruj">Založit účet</button><button class="tise" value="zapomenute" formnovalidate>Zapomenuté heslo</button></div></form>`;
-  otevri(`${hlavicka('Účet a záloha')}${uc}<div class="skupina"><h3>Záloha</h3><p>Zkopíruj si text a ulož ho třeba do poznámek. Na jiném zařízení ho sem vlož.</p><div class="radek"><button data-a="kopirovat">Zkopírovat zálohu</button></div><div class="pole"><label for="zaloha">Text zálohy</label><textarea id="zaloha" spellcheck="false"></textarea></div><button data-a="obnovit">Obnovit ze zálohy</button></div>`);
+  otevri(`${hlavicka('Účet a záloha')}${uc}<div id="plocha-okno">${oknoPlochy()}</div><div class="skupina"><h3>Záloha</h3><p>Zkopíruj si text a ulož ho třeba do poznámek. Na jiném zařízení ho sem vlož.</p><div class="radek"><button data-a="kopirovat">Zkopírovat zálohu</button></div><div class="pole"><label for="zaloha">Text zálohy</label><textarea id="zaloha" spellcheck="false"></textarea></div><button data-a="obnovit">Obnovit ze zálohy</button></div>`);
 }
 function potvrd(nadpis, text, tlac, f) { otevri(`${hlavicka(nadpis)}<p>${text}</p><div class="radek"><button class="hlavni" data-a="ano">${tlac}</button><button data-a="zavri">Nechat být</button></div>`); ui.ano = f; }
 
@@ -587,7 +591,7 @@ const AKCE = {
       const z = zMapy(p.kruh, p.diry); ui.roh = ui.strana = null;
       if (ulozTvar(z.rohy, z.uhel, z.diry)) $('#k-stav').textContent = `Načteno z dat ČÚZK: ${kde.nazev}, parcela ${$('#k-cis').value.trim()}${p.vymera ? `, v katastru ${p.vymera} m²` : ''}.${z.diry.length ? '' : ' Jestli na ní stojí dům, posuň rohy tak, aby zůstal venku.'}`;
       else $('#k-stav').textContent = 'Parcelu jsem našel, ale je na plánek moc velká nebo úzká. Nakresli jen její část.';
-    } catch { if ($('#k-stav')) $('#k-stav').textContent = 'Ke katastru se odsud nejde připojit. V soukromé ukázce je to zablokované, na hotovém webu to půjde. Zatím tvar nakresli níž.'; }
+    } catch { if ($('#k-stav')) $('#k-stav').textContent = 'Ke katastru se teď nejde připojit. Potřebuje internet, zkus to za chvíli. Nebo tvar nakresli níž.'; }
   },
   navod() { ui.navod = { k: 0, hraje: false }; ui.vybrana = ui.druh = null; vykresli(); scrollTo(0, Math.max(0, $('.stul').getBoundingClientRect().top + scrollY - 70)); $('#nav-dal')?.focus({ preventScroll: true }); },
   'navod-konec'() { ui.navod = null; vykresli(); $('[data-a=navod]')?.focus({ preventScroll: true }); },
@@ -619,6 +623,8 @@ const AKCE = {
   posun(d) { posunVybranou(+(d.x || 0), +(d.y || 0)); $(`[data-a=posun]${d.x ? `[data-x="${d.x}"]` : `[data-y="${d.y}"]`}`)?.focus(); },
   otocit() { uprav(p => { const r = p.rostliny[ui.vybrana]; [r.w, r.h] = [r.h, r.w]; }); },
   stred() { scena?.stred(); },
+  'na-plochu': () => plocha.pridej(),
+  'plocha-ne'() { plocha.odmitni(); },
   vzdal(d, b) { ui.vzdal = !ui.vzdal; b.setAttribute('aria-pressed', ui.vzdal); if (ui.tri) scena?.vzdal(ui.vzdal); else kresliPlanek(); },
   smer(d) { if ((misto().smer || '') === d.v) return; preskladej(() => { misto().smer = d.v; }, 'Rostliny jsou přeskládané.', 'Směr je změněný.'); $(`[data-a=smer][data-v="${d.v}"]`)?.focus({ preventScroll: true }); },
   chodnik(d) {
@@ -822,6 +828,7 @@ addEventListener('resize', () => { if (innerWidth === sirka) return; sirka = inn
 st.mista.forEach(priprav); if (st.rozpracovano) st.rozpracovano.rok ??= sezona();
 if (!st.mista.length && !st.denik.length && !st.rozpracovano && !st.navstiveno) { st.mista = [ukazka()]; st.aktivni = 'ukazka'; }
 st.navstiveno = true; uloz(st); byl = ted();
+spustOffline(() => { const a = $('#plocha'), b = $('#plocha-okno'); if (a) a.innerHTML = st.mista.every(m => m.ukazka) ? '' : listaPlochy(); if (b) b.innerHTML = oknoPlochy(); });
 if (pr()?.krok === 4) spocitej(); else vykresli();
 if (ucet.zapojeno) {
   if (location.hash.includes('access_token=')) {

@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Zahradníkův zápisník",
+  "short_name": "Zápisník",
+  "description": "Kam, kdy a jak zasadit zeleninu, ovoce, stromy a bylinky.",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7ea",
+  "theme_color": "#1f3b2c",
+  "icons": [
+    { "src": "icons/ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/ikona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/ikona-plna-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
