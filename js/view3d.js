@@ -49,7 +49,7 @@ export async function pohled3d(el, m, plan, mesic, navod) {
   const T3 = await import('../vendor/three.module.min.js');
   let ren;
   try { ren = new T3.WebGLRenderer({ antialias: true }); } catch { throw new Error('webgl'); }
-  const { W, H, zony, obrys } = plochy(m), cm = .01, S = new T3.Scene(), velikost = Math.max(W, H, 150) * cm;
+  const { W, H, zony, obrys, cesty = [] } = plochy(m), cm = .01, S = new T3.Scene(), velikost = Math.max(W, H, 150) * cm;
   S.background = new T3.Color('#cfe3e6');
   ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.shadowMap.enabled = true;
   el.replaceChildren(ren.domElement); ren.domElement.setAttribute('role', 'img'); ren.domElement.setAttribute('aria-label', 'Prostorový pohled na záhon, otáčí se tažením');
@@ -72,6 +72,7 @@ export async function pohled3d(el, m, plan, mesic, navod) {
   for (const d of obrys && m.diry || []) deska(d, .06, '#b9b4a6');
   if (obrys && zony.length > 1) deska(obrys, .03, '#c9b68e');
   else if (m.typ !== 'nadoby' && zony.length > 1) kvadr(0, .0, 0, W * cm, .03, H * cm, '#c9b68e');
+  for (const c of cesty) { if (!obrys) kvadr((c.x + c.w / 2 - W / 2) * cm, .02, (c.y + c.h / 2 - H / 2) * cm, c.w * cm, .05, c.h * cm, '#c4beb0'); else { const o = orez(obrys, c); if (o.length > 2) deska(o, .05, '#c4beb0'); } }
   for (const z of zony) {
     const h = vyskaZony(z), cx = X(z.x + z.w / 2), cz = Zz(z.y + z.h / 2);
     if (obrys) { const o = orez(obrys, z); if (o.length > 2) deska(o, h, m.typ === 'sad' ? '#86ab5e' : '#5c3b26'); }

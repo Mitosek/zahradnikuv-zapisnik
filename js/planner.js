@@ -69,18 +69,36 @@ export function plochy(m) {
   const W = m.w, H = m.h;
   // vlastní tvar platí pro sad a záhon v zemi; W a H jsou pak jeho krajní rozměry
   const obrys = (m.typ === 'sad' || m.typ === 'zahon') && m.obrys ? sDirami(m.obrys, m.diry) : undefined;
-  if (m.typ === 'sad') return { W, H, obrys, zony: [{ x: 0, y: 0, w: W, h: H }] };
-  // cesty vedou podél delší strany, pokud si člověk nevybere jinak
-  const svisle = m.smer ? m.smer === 'svisle' : W <= H, kratsi = svisle ? W : H;
-  let n = 1, p = PESINA;
-  if (m.typ === 'sklenik') { if (kratsi >= 150) n = 2; p = kratsi >= 220 ? 60 : 50; if (kratsi > 2 * DOSAH + 60) n = Math.ceil((kratsi + p) / (DOSAH + p)); }
-  else if (m.pesinky !== false && kratsi > 150) n = Math.ceil((kratsi + p) / (DOSAH + p));
-  const s = (kratsi - p * (n - 1)) / n, zony = [];
-  for (let i = 0; i < n; i++) {
-    const o = i * (s + p);
-    zony.push(svisle ? { x: o, y: 0, w: s, h: H } : { x: 0, y: o, w: W, h: s });
+  const ch = chodniky(m), sloupce = useky1(W, ch.filter(c => c.smer === 'svisle')), radky = useky1(H, ch.filter(c => c.smer !== 'svisle')), zony = [];
+  const cesty = ch.map(c => c.smer === 'svisle' ? { x: c.od, y: 0, w: c.sirka, h: H } : { x: 0, y: c.od, w: W, h: c.sirka });
+  // pěšinky vedou podél delší strany, pokud si člověk nevybere jinak
+  const svisle = m.smer ? m.smer === 'svisle' : W <= H; let pesiny;
+  for (const [y, h] of radky) for (const [x, w] of sloupce) {
+    const kratsi = svisle ? w : h; let n = 1, p = PESINA;
+    if (m.typ === 'sad') { zony.push({ x, y, w, h }); continue; }
+    if (m.typ === 'sklenik') { if (kratsi >= 150) n = 2; p = kratsi >= 220 ? 60 : 50; if (kratsi > 2 * DOSAH + 60) n = Math.ceil((kratsi + p) / (DOSAH + p)); }
+    else if (m.pesinky !== false && kratsi > 150) n = Math.ceil((kratsi + p) / (DOSAH + p));
+    const s = (kratsi - p * (n - 1)) / n; if (n > 1) pesiny ||= { svisle, x, y, w, h, pruh: s, sirka: p };
+    for (let i = 0; i < n; i++) { const o = i * (s + p); zony.push(svisle ? { x: x + o, y, w: s, h } : { x, y: y + o, w, h: s }); }
   }
-  return { W, H, obrys, zony };
+  return { W, H, obrys, zony, cesty, pesiny };
+}
+// Chodníky s dopočítanou polohou. Dokud ji člověk nezadá, rozdělí plochu na stejné díly.
+export function chodniky(m) {
+  if (m.typ === 'nadoby') return [];
+  const poradi = {}, vse = m.chodniky || [];
+  return vse.map(c => {
+    const L = c.smer === 'svisle' ? m.w : m.h, stejne = vse.filter(q => q.smer === c.smer), i = poradi[c.smer] = (poradi[c.smer] || 0) + 1, sirka = Math.min(c.sirka, L * .6);
+    const dil = (L - stejne.reduce((a, q) => a + Math.min(q.sirka, L * .6), 0)) / (stejne.length + 1), od = c.od ?? Math.max(0, i * dil + stejne.slice(0, i - 1).reduce((a, q) => a + q.sirka, 0));
+    return { smer: c.smer, sirka, od: Math.round(Math.min(L - sirka, Math.max(0, od))) };
+  });
+}
+// co z délky L zbude mezi chodníky
+function useky1(L, ch) {
+  const out = []; let a = 0;
+  for (const c of [...ch].sort((p, q) => p.od - q.od)) { if (c.od - a >= 10) out.push([a, c.od - a]); a = Math.max(a, c.od + c.sirka); }
+  if (L - a >= 10) out.push([a, L - a]);
+  return out.length ? out : [[0, L]];
 }
 
 // obdélník plánku <-> obdélník se severem nahoře

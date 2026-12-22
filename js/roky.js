@@ -17,7 +17,7 @@ export const zalozeno = (rok, dnes = iso(new Date())) => rok < +dnes.slice(0, 4)
 const pred = (m, rok) => planRoku(m, rokyMista(m).filter(r => r < rok).at(-1));
 const po = (m, rok) => planRoku(m, rokyMista(m).find(r => r > rok));
 export const zdroj = (m, rok) => pred(m, rok) || po(m, rok); // rok, ze kterého se vychází
-export const pohledRoku = (m, rok) => { const p = planRoku(m, rok); return p === m.plan ? m : { ...m, plan: p, smer: p.smer ?? m.smer }; };
+export const pohledRoku = (m, rok) => { const p = planRoku(m, rok); return p === m.plan ? m : { ...m, plan: p, smer: p.smer ?? m.smer, chodniky: p.chodniky ?? [] }; };
 
 // Co na místě rostlo podle uložených let, plus roky označené jen zhruba.
 export function historie(m) {
@@ -53,10 +53,10 @@ export function oznac(stary, novy) {
 
 export function prepni(m, rok) {
   const p = m.plany?.[rok]; if (!p) return m;
-  if (m.plan) m.plany[m.plan.rok] = { ...m.plan, smer: m.smer || '', vyber: m.vyber || [] };
+  if (m.plan) m.plany[m.plan.rok] = { ...m.plan, smer: m.smer || '', chodniky: m.chodniky || [], vyber: m.vyber || [] };
   delete m.plany[rok];
-  const { smer, vyber, ...plan } = p;
-  m.plan = plan; m.smer = smer ?? m.smer; m.vyber = vyber ?? [];
+  const { smer, vyber, chodniky, ...plan } = p;
+  m.plan = plan; m.smer = smer ?? m.smer; m.chodniky = chodniky ?? []; m.vyber = vyber ?? [];
   return m;
 }
 
@@ -67,7 +67,7 @@ export function novyRok(m, rok, dnes = iso(new Date())) {
     : b ? b.rostliny.filter(r => trvalka(r) && (r.rok ?? b.rok) <= rok).map(({ z, presazeno, ...r }) => r) : [];
   return { nazev: 'vlastní plán', cil: (a || b)?.cil || m.cil || 'pestrost', rok, rostliny: kopie(rostliny), naslednost: [], zalozeno: zalozeno(rok, dnes) };
 }
-const vloz = (m, plan, vyber) => { const s = zdroj(m, plan.rok); (m.plany ||= {})[plan.rok] = { ...plan, smer: (s === m.plan ? m.smer : s?.smer) || '', vyber: kopie(vyber ?? (s === m.plan ? m.vyber : s?.vyber) ?? []) }; return srovnej(m); };
+const vloz = (m, plan, vyber) => { const s = zdroj(m, plan.rok); (m.plany ||= {})[plan.rok] = { ...plan, smer: (s === m.plan ? m.smer : s?.smer) || '', chodniky: kopie((s === m.plan ? m.chodniky : s?.chodniky) || []), vyber: kopie(vyber ?? (s === m.plan ? m.vyber : s?.vyber) ?? []) }; return srovnej(m); };
 
 export const pridejPrazdny = (m, rok) => vloz(m, novyRok(m, rok), []);
 export function pridejStejny(m, rok) {
@@ -98,7 +98,7 @@ function prohozene(m, rs) {
 }
 // Stejné rostliny i počty, ale na jiných místech. Ze všech způsobů skládání se vybere ten s nejmíň střety.
 export function pridejVystridany(m, rok) {
-  const s = zdroj(m, rok), n = novyRok(m, rok), pevne = n.rostliny, misto = { ...m, smer: (s === m.plan ? m.smer : s.smer) || '', pevne, historie: historie(m) };
+  const s = zdroj(m, rok), n = novyRok(m, rok), pevne = n.rostliny, misto = { ...m, smer: (s === m.plan ? m.smer : s.smer) || '', chodniky: (s === m.plan ? m.chodniky : s.chodniky) || [], pevne, historie: historie(m) };
   const vyber = Object.entries(pocty(jednolete(s))).map(([id, ks]) => ({ id, ks }));
   let nej = null;
   // Kromě nových návrhů i loňský plán s prohozenými částmi: v něm se vejde vždycky všechno.

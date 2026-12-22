@@ -8,11 +8,12 @@ import { useky } from './tvar.js';
 export const delka = x => x >= 200 ? `${String(Math.round(x / 10) / 10).replace('.', ',')} m` : `${Math.round(x)} cm`;
 
 export function kroky(m, plan) {
-  const { zony, obrys, H } = plochy(m), nad = m.typ === 'nadoby', out = [];
-  if (zony.length > 1 && !nad) {
-    const [a, b] = zony, sv = a.x !== b.x, cesta = sv ? b.x - a.x - a.w : b.y - a.y - a.h, pruh = sv ? a.w : a.h;
-    const kota = (o, d) => sv ? { x1: o, y1: H * .5, x2: o + d, y2: H * .5, text: delka(d) } : { x1: m.w * .5, y1: o, x2: m.w * .5, y2: o + d, text: delka(d) };
-    out.push({ id: null, nazev: 'Vytyč cesty', idx: [], udaje: [['Cesta', `${delka(cesta)} široká`], ['Pruh na sázení', delka(pruh)]], rada: 'Natáhni provázek mezi kolíky a cesty ušlap nebo zamulčuj.', koty: [kota(sv ? a.x : a.y, pruh), kota(sv ? a.x + a.w : a.y + a.h, cesta)] });
+  const { W, H, zony, obrys, cesty = [], pesiny: P } = plochy(m), nad = m.typ === 'nadoby', out = [];
+  if (cesty.length) out.push({ id: null, nazev: 'Vytyč chodníky', idx: [], udaje: cesty.map((c, i) => { const sv = m.chodniky[i].smer === 'svisle'; return [`${sv ? 'Svislý' : 'Vodorovný'} chodník`, `${delka(sv ? c.w : c.h)} široký, ${delka(sv ? c.x : c.y)} od ${sv ? 'levého' : 'horního'} kraje`]; }), rada: 'Vyměř je jako první, dokud je plocha prázdná. Stačí kolíky, provázek a štěrk, dlažba nebo štěpka.',
+    koty: cesty.slice(0, 4).map((c, i) => m.chodniky[i].smer === 'svisle' ? { x1: c.x, y1: H * .3, x2: c.x + c.w, y2: H * .3, text: delka(c.w) } : { x1: W * .3, y1: c.y, x2: W * .3, y2: c.y + c.h, text: delka(c.h) }) });
+  if (P) {
+    const kota = (o, d) => P.svisle ? { x1: P.x + o, y1: P.y + P.h * .5, x2: P.x + o + d, y2: P.y + P.h * .5, text: delka(d) } : { x1: P.x + P.w * .5, y1: P.y + o, x2: P.x + P.w * .5, y2: P.y + o + d, text: delka(d) };
+    out.push({ id: null, nazev: cesty.length ? 'Vytyč pěšinky' : 'Vytyč cesty', idx: [], udaje: [['Cesta', `${delka(P.sirka)} široká`], ['Pruh na sázení', delka(P.pruh)]], rada: 'Natáhni provázek mezi kolíky a cesty ušlap nebo zamulčuj.', koty: [kota(0, P.pruh), kota(P.pruh, P.sirka)] });
   }
   const skup = {}; plan.rostliny.forEach((r, i) => { if (!(R[r.id].trvalka && (r.rok ?? plan.rok) < plan.rok)) (skup[r.id] ||= []).push(i); });
   const zona = r => zony.findIndex(z => r.x >= z.x - 1 && r.x <= z.x + z.w + 1 && r.y >= z.y - 1 && r.y <= z.y + z.h + 1);
@@ -47,5 +48,5 @@ export function kroky(m, plan) {
     const ks = idx0.length * p.per;
     out.push({ id, nazev: `${p.n}, ${ks} ks`, idx: P.map(q => q.i), od: kdy[0], v: p.v, udaje, koty, rada: (t.doma ? `Sazenice si předpěstuj doma, výsev je ${rozmezi(...t.doma)}. ` : '') + p.vysad });
   }
-  return out.sort((a, b) => !!a.id - !!b.id || a.od.localeCompare(b.od) || b.v - a.v);
+  return out.sort((a, b) => !!a.id - !!b.id || (a.id ? a.od.localeCompare(b.od) || b.v - a.v : 0));
 }

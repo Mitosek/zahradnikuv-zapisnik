@@ -174,3 +174,4 @@ main{padding-bottom:30px}.lista #pocet{order:-1;width:100%;text-align:center}.li
 @media(max-width:699px){.minule .mista-k{display:flex;overflow-x:auto}.minule .misto-k{flex:0 0 230px}}
 .zpet-str{padding:4px 14px 4px 10px;background:none;border-color:#8b8a70}.zpet-str span{font-size:24px;line-height:.8;vertical-align:-1px;margin-right:3px}
 .zpet-str+*{margin-top:16px}
+.chodnik-r{margin-top:8px;gap:6px 14px;padding:8px 12px;background:var(--papir2);border-radius:6px}.chodnik-r label{display:inline-flex;align-items:center;gap:6px}.chodnik-r input{width:84px!important;min-height:44px!important;padding:4px 8px!important}
