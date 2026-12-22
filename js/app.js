@@ -185,7 +185,7 @@ function strPlanek(m) {
 <div class="prepinac" role="group" aria-label="Pohled"><button data-a="pohled" data-v="2" aria-pressed="${!ui.tri}">Shora</button><button data-a="pohled" data-v="3" aria-pressed="${ui.tri}">Ve 3D</button></div></div>
 ${ui.navod ? '' : listaRoku(m)}
 <div class="stul"><div>
-${ui.navod ? navodPlatno() : ui.tri ? `<div class="platno tri" id="tri"><p style="padding:20px">Připravuju prostorový pohled…</p></div><div class="cas"><label for="mesic">Jak to bude vypadat: <b id="mesic-n">${MESICE[ui.mesic]}</b></label><input type="range" id="mesic" min="2" max="10" value="${ui.mesic}"></div><p class="male">Tažením otáčíš, dvěma prsty nebo kolečkem přibližuješ. Slunce svítí z jihu.</p>${vzdalTlac(m)}${sazet}`
+${ui.navod ? navodPlatno() : ui.tri ? `<div class="platno tri" id="tri"><p style="padding:20px">Připravuju prostorový pohled…</p></div><div class="cas"><label for="mesic">Jak to bude vypadat: <b id="mesic-n">${MESICE[ui.mesic]}</b></label><input type="range" id="mesic" min="2" max="10" value="${ui.mesic}"></div><div class="radek smer"><button data-a="stred">Na střed</button><span class="male">${matchMedia('(pointer:coarse)').matches ? 'Jedním prstem otáčíš, dvěma posouváš a přibližuješ.' : 'Levým tlačítkem myši posouváš, pravým otáčíš, kolečkem přibližuješ.'} Slunce svítí z jihu.</span></div>${vzdalTlac(m)}${sazet}`
     : `<div class="platno" id="platno" tabindex="0" aria-label="Plánek. Vybranou rostlinu posuneš šipkami."></div>
 <div class="radek" style="margin-top:12px">${sazet}<button data-a="zpet" ${ui.zpet.length ? '' : 'disabled'}>Vrátit změnu</button><button data-a="vpred" ${ui.vpred.length ? '' : 'disabled'}>Znovu</button><button data-a="pridat">Přidat rostlinu</button><button data-a="odebrat-vse" id="vse">Odebrat všechno</button><span class="dvojice"><button data-a="zoom" data-k="1.35" aria-label="Zvětšit plánek">+</button><button data-a="zoom" data-k="0.74" aria-label="Zmenšit plánek">−</button></span><button class="tise" data-a="planovat">Navrhnout znovu</button></div>
 ${m.typ === 'nadoby' ? '' : `<div class="radek smer"><span>${m.typ === 'sad' ? 'Řady' : 'Pěšinky a řádky'}:</span>${smery(m, 'smer')}</div>${vzdalTlac(m)}<div id="chodniky">${chodnikyHtml(m)}</div>`}`}
@@ -618,6 +618,7 @@ const AKCE = {
   druh(d) { ui.druh = ui.druh === d.id ? null : d.id; ui.vybrana = null; kresliPlanek(); $(`[data-a=druh][data-id=${d.id}]`)?.focus(); },
   posun(d) { posunVybranou(+(d.x || 0), +(d.y || 0)); $(`[data-a=posun]${d.x ? `[data-x="${d.x}"]` : `[data-y="${d.y}"]`}`)?.focus(); },
   otocit() { uprav(p => { const r = p.rostliny[ui.vybrana]; [r.w, r.h] = [r.h, r.w]; }); },
+  stred() { scena?.stred(); },
   vzdal(d, b) { ui.vzdal = !ui.vzdal; b.setAttribute('aria-pressed', ui.vzdal); if (ui.tri) scena?.vzdal(ui.vzdal); else kresliPlanek(); },
   smer(d) { if ((misto().smer || '') === d.v) return; preskladej(() => { misto().smer = d.v; }, 'Rostliny jsou přeskládané.', 'Směr je změněný.'); $(`[data-a=smer][data-v="${d.v}"]`)?.focus({ preventScroll: true }); },
   chodnik(d) {

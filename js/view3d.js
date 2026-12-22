@@ -200,28 +200,35 @@ export async function pohled3d(el, m, plan, mesic, navod) {
     });
     vzdal(true, nej && nej.i !== vybrany ? nej.i : null);
   }
-  // ovládání: tažení otáčí, kolečko a dva prsty přibližují
+  // ovládání: myš levým posouvá a pravým otáčí, prst otáčí, dva prsty posouvají a přibližují
   const nejvyssi = Math.max(0, ...plan.rostliny.map(r => mira(R[r.id], m).v)) * cm;
   let uh = Math.atan2(-sever[0], -sever[1]), nak = m.typ === 'sad' ? .42 : .75, dal = Math.max(velikost * (m.typ === 'sad' ? 1.35 : 1.25), m.typ === 'sad' ? nejvyssi * 1.7 + velikost * .45 : 0, m.typ === 'sklenik' ? Math.max(4.2, velikost * 1.6) : Math.max(0, ...plan.rostliny.map(r => mira(R[r.id], m).v)) * .016) + .7, konec = false, cekam = false;
-  uh += .5;
+  uh += .5; let sx = 0, sz = 0; // kam se kamera dívá, od středu místa
+  // posun po zemi, jako by se plocha držela pod prstem
+  const posun = (dx, dy) => {
+    const k = 2 * dal * Math.max(1, 1.25 / kam.aspect) * Math.tan(kam.fov * Math.PI / 360) / el.clientHeight, a = -dx * k, b = dy * k / Math.max(.4, Math.sin(nak)), mez = velikost * .6;
+    sx = Math.min(mez, Math.max(-mez, sx + a * Math.cos(uh) - b * Math.sin(uh))); sz = Math.min(mez, Math.max(-mez, sz - a * Math.sin(uh) - b * Math.cos(uh))); kresli();
+  };
+  const otoc = (dx, dy) => { uh -= dx * .008; nak = Math.min(1.5, Math.max(.12, nak + dy * .006)); kresli(); };
   function kresli() { if (cekam || konec) return; cekam = true; requestAnimationFrame(() => { cekam = false; if (konec) return;
     const uzky = Math.max(1, 1.25 / kam.aspect), D = dal * uzky;
-    kam.position.set(Math.sin(uh) * Math.cos(nak) * D, Math.sin(nak) * D + .3, Math.cos(uh) * Math.cos(nak) * D); kam.lookAt(0, m.typ === 'sklenik' ? .9 : m.typ === 'sad' ? Math.max(1.2, nejvyssi * .38) : .35, 0); ren.render(S, kam); if (useky.length) rozmisti(); }); }
+    kam.position.set(sx + Math.sin(uh) * Math.cos(nak) * D, Math.sin(nak) * D + .3, sz + Math.cos(uh) * Math.cos(nak) * D); kam.lookAt(sx, m.typ === 'sklenik' ? .9 : m.typ === 'sad' ? Math.max(1.2, nejvyssi * .38) : .35, sz); ren.render(S, kam); if (useky.length) rozmisti(); }); }
   const prsty = new Map(), c = ren.domElement; c.style.touchAction = 'none'; c.tabIndex = 0;
-  const priblizit = k => { dal = Math.min(Math.max(velikost * 4, nejvyssi * 4), Math.max(velikost * .5, dal * k)); kresli(); };
-  let tuk = null;
-  c.addEventListener('pointerdown', e => { tuk = prsty.size ? null : [e.clientX, e.clientY]; prsty.set(e.pointerId, [e.clientX, e.clientY]); c.setPointerCapture(e.pointerId); });
+  const priblizit = k => { dal = Math.min(Math.max(velikost * 4, nejvyssi * 4), Math.max(velikost * .3, dal * k)); kresli(); };
+  let tuk = null, tahne = null;
+  c.addEventListener('contextmenu', e => e.preventDefault());
+  c.addEventListener('pointerdown', e => { tahne = e.pointerType !== 'mouse' || e.button || e.shiftKey || e.ctrlKey ? otoc : posun; tuk = prsty.size || e.button ? null : [e.clientX, e.clientY]; prsty.set(e.pointerId, [e.clientX, e.clientY]); c.setPointerCapture(e.pointerId); });
   c.addEventListener('pointermove', e => {
     const p = prsty.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; if (tuk && Math.hypot(e.clientX - tuk[0], e.clientY - tuk[1]) > 6) tuk = null;
-    if (prsty.size === 1) { uh -= dx * .008; nak = Math.min(1.5, Math.max(.12, nak + dy * .006)); kresli(); }
-    else { const [o] = [...prsty].filter(([k]) => k !== e.pointerId).map(x => x[1]); priblizit(Math.hypot(p[0] - o[0], p[1] - o[1]) / Math.max(1, Math.hypot(e.clientX - o[0], e.clientY - o[1]))); }
+    if (prsty.size === 1) tahne(dx, dy);
+    else { posun(dx / 2, dy / 2); const [o] = [...prsty].filter(([k]) => k !== e.pointerId).map(x => x[1]); priblizit(Math.hypot(p[0] - o[0], p[1] - o[1]) / Math.max(1, Math.hypot(e.clientX - o[0], e.clientY - o[1]))); }
     prsty.set(e.pointerId, [e.clientX, e.clientY]);
   });
   for (const u of ['pointerup', 'pointercancel']) c.addEventListener(u, e => prsty.delete(e.pointerId));
   c.addEventListener('pointerup', e => { if (tuk && ukazVzdal) klepnuti(e); tuk = null; });
   c.addEventListener('wheel', e => { e.preventDefault(); priblizit(e.deltaY > 0 ? 1.1 : .9); }, { passive: false });
-  c.addEventListener('keydown', e => { const k = { ArrowLeft: () => uh += .15, ArrowRight: () => uh -= .15, ArrowUp: () => nak = Math.min(1.5, nak + .1), ArrowDown: () => nak = Math.max(.12, nak - .1), '+': () => priblizit(.9), '-': () => priblizit(1.1) }[e.key]; if (k) { e.preventDefault(); k(); kresli(); } });
+  c.addEventListener('keydown', e => { const k = (e.shiftKey ? { ArrowLeft: () => posun(40, 0), ArrowRight: () => posun(-40, 0), ArrowUp: () => posun(0, 40), ArrowDown: () => posun(0, -40) } : {})[e.key] || { ArrowLeft: () => uh += .15, ArrowRight: () => uh -= .15, ArrowUp: () => nak = Math.min(1.5, nak + .1), ArrowDown: () => nak = Math.max(.12, nak - .1), '+': () => priblizit(.9), '-': () => priblizit(1.1) }[e.key]; if (k) { e.preventDefault(); k(); kresli(); } });
   const vel = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; ren.setSize(w, h); kam.aspect = w / h; kam.updateProjectionMatrix(); kresli(); }); vel.observe(el);
   if (navod) rust(6, { ...navod, animace: false }); else rust(mesic);
-  return { rust, vzdal, sazej: nav => rust(6, nav), priblizit, zrus() { konec = true; vel.disconnect(); ren.dispose(); ren.forceContextLoss?.(); el.replaceChildren(); } };
+  return { rust, vzdal, sazej: nav => rust(6, nav), priblizit, stred() { sx = sz = 0; kresli(); }, zrus() { konec = true; vel.disconnect(); ren.dispose(); ren.forceContextLoss?.(); el.replaceChildren(); } };
 }
