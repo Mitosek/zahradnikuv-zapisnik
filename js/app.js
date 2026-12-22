@@ -174,6 +174,11 @@ function strRoky(m) {
   return `${pruhUkazky(m)}<div><h2>${e(m.nazev)}</h2><p class="male">Jak se místo mění rok po roce. Klepnutím rok otevřeš.</p></div>${listaRoku(m)}<div class="mista-k">${rokyMista(m).map(rok => { const x = pohledRoku(m, rok), k = Object.entries(pocty(jednolete(x.plan))).sort((a, b) => b[1] - a[1]), t = new Set(x.plan.rostliny.filter(r => R[r.id].trvalka).map(r => r.id)).size;
     return `<button class="misto-k" data-a="rok" data-rok="${rok}">${planek(x, x.plan, { stitky: false })}<span><b>${rok}</b><span>${k.length ? e(k.slice(0, 5).map(([id]) => male(kratce(id))).join(', ')) + (k.length > 5 ? ` a ještě ${k.length - 5}` : '') : t ? '' : 'Zatím prázdné'}</span>${t ? `<span class="male">${mn(t, 'trvalka nebo strom', 'trvalky a stromy', 'trvalek a stromů')}</span>` : ''}</span></button>`; }).join('')}</div>`;
 }
+// obrázky posledních let přímo u plánování; v průvodci se na ně neklepe, aby se neztratil rozdělaný návrh
+function minule(m, rok, klik) {
+  const R_ = rokyMista(m).filter(r => r < rok && planRoku(m, r).rostliny.length).slice(-3).reverse(); if (!R_.length) return '';
+  return `<div class="minule"><h3>Co tu rostlo dřív</h3><div class="mista-k">${R_.map(r => { const x = pohledRoku(m, r), k = Object.keys(pocty(x.plan.rostliny)).map(id => male(kratce(id))), t = klik ? 'button' : 'div'; return `<${t} class="misto-k" ${klik ? `data-a="rok" data-rok="${r}"` : ''}>${planek(x, x.plan, { stitky: false })}<span><b>${r}</b><span>${e(k.join(', '))}</span></span></${t}>`; }).join('')}</div></div>`;
+}
 const zapomen = () => Object.assign(ui, { navod: null, vybrana: null, druh: null, zpet: [], vpred: [] });
 function novyRok(jak, k, kolik = 1) {
   const m = misto(), prvni = volnyRok(m, k), z = zdroj(m, prvni), pred = kopie(m); zavri(); let i = 0;
@@ -225,9 +230,10 @@ function bok(m) {
 }
 function podPlankem(m) {
   const p = m.plan, k = pocty(p.rostliny);
-  if (!p.rostliny.length) return `<div class="pozn dobre"><p>Tady zatím nic neroste. Přidej rostliny po jedné, nebo si nech navrhnout celé osázení.</p><button class="hlavni" style="margin-top:10px" data-a="planovat">Navrhnout výsadbu</button></div>`;
+  const drive = minule(m, p.rok, true);
+  if (!p.rostliny.length) return drive + `<div class="pozn dobre"><p>Tady zatím nic neroste. Přidej rostliny po jedné, nebo si nech navrhnout celé osázení.</p><button class="hlavni" style="margin-top:10px" data-a="planovat">Navrhnout výsadbu</button></div>`;
   return `<div><h3>Co tu roste</h3><ul class="legenda">${Object.entries(k).sort((a, b) => R[a[0]].n.localeCompare(R[b[0]].n, 'cs')).map(([id, n]) => `<li><button data-a="druh" data-id="${id}" aria-pressed="${ui.druh === id}">${obrazek(id)}<span>${e(R[id].n)}</span><b>${n} ks</b></button><button class="tise" data-a="odebrat-druh" data-id="${id}" aria-label="Odebrat celý druh: ${e(R[id].n)}">Odebrat</button></li>`).join('')}</ul></div>`
-    + (p.naslednost?.some(x => k[x.hlavni]) ? `<div><h3>Kam se vejde další plodina</h3><ul class="odrazky">${p.naslednost.filter(x => k[x.hlavni]).map(x => `<li>${x.kdy === 'pred' ? `Než zasadíš ${e(vePadu(x.hlavni))}, stihne tam vyrůst ${e(male(R[x.id].n))}` : `Po sklizni (${e(male(R[x.hlavni].n))}) tam zasej ${e(vePadu(x.id))}`}.</li>`).join('')}</ul></div>` : '');
+    + drive + (p.naslednost?.some(x => k[x.hlavni]) ? `<div><h3>Kam se vejde další plodina</h3><ul class="odrazky">${p.naslednost.filter(x => k[x.hlavni]).map(x => `<li>${x.kdy === 'pred' ? `Než zasadíš ${e(vePadu(x.hlavni))}, stihne tam vyrůst ${e(male(R[x.id].n))}` : `Po sklizni (${e(male(R[x.hlavni].n))}) tam zasej ${e(vePadu(x.id))}`}.</li>`).join('')}</ul></div>` : '');
 }
 // 4. pád tam, kde se liší od prvního
 const PAD4 = { paprika: 'papriku', okurka: 'okurku', okurka_nak: 'okurku nakládačku', cuketa: 'cuketu', dyne: 'dýni', redkvicka: 'ředkvičku', repa: 'červenou řepu', cibule: 'cibuli', bazalka: 'bazalku', brokolice: 'brokolici' };
@@ -424,7 +430,7 @@ async function naseptejUzemi(q) { try { const u = await najdiUzemi(q); ui.uzemi 
 
 const chcePesinky = m => m.typ !== 'sklenik' && (m.smer ? (m.smer === 'svisle' ? m.w : m.h) : Math.min(m.w, m.h)) > 150;
 const nahled = m => planek({ ...m, nazev: 'náhled' }, null);
-const krokRostliny = () => `<div><h2>Co chceš pěstovat v roce ${pr().rok}?</h2><p class="male">Nahoře jsou rostliny, kterým se tu bude dařit nejlíp. Počet můžeš nechat na zápisníku.</p></div>${filtr()}<div class="herbar" id="karty">${karty()}</div>`;
+const krokRostliny = () => `<div><h2>Co chceš pěstovat v roce ${pr().rok}?</h2><p class="male">Nahoře jsou rostliny, kterým se tu bude dařit nejlíp. Počet můžeš nechat na zápisníku.</p></div>${minule(pr().misto, pr().rok)}${filtr()}<div class="herbar" id="karty">${karty()}</div>`;
 const krokCil = r => `<h2>Na čem ti záleží nejvíc?</h2><div class="volby">${Object.entries(CILE).map(([k, x]) => `<button class="volba" data-a="cil" data-id="${k}" aria-pressed="${r.cil === k}"><span><b>${x.n}</b>${x.p}</span></button>`).join('')}</div>`;
 function krokNavrhy(r) {
   const n = ui.navrhy, pev = r.misto.pevne?.length || 0; if (!n) return '<h2>Počítám návrhy…</h2>';
@@ -432,7 +438,7 @@ function krokNavrhy(r) {
   const ukaz = n[1].stejny ? [n[0]] : n.filter(x => x.rostliny.length > pev);
   return `<div><h2>${ukaz.length > 1 ? 'Který návrh se ti líbí?' : 'Tady je návrh'}</h2><p class="male">${ukaz.length > 1 ? 'Vybraný plán pak můžeš ještě upravit přetažením.' : 'Druhý návrh by vypadal stejně, proto je tu jen jeden. Upravit ho můžeš přetažením.'}${pev ? ' Trvalky, které tu už rostou, zůstaly na svém místě.' : ''}</p></div><div class="navrhy">${ukaz.map(x => { const i = n.indexOf(x), k = pocty(x.rostliny), v = kontrola(r.misto, x).filter(k => k.vaha > 0);
     return `<section class="navrh"><h3>${e(x.nazev)}</h3>${planek(r.misto, x)}<p>${Object.entries(k).map(([id, ks]) => `${ks}× ${e(male(R[id].n))}`).join(', ')}</p><ul class="odrazky">${x.proc.map(t => `<li>${e(t)}</li>`).join('')}</ul>
-${x.chybi.length ? `<p class="pozn">Nevešlo se: ${x.chybi.map(q => `${e(male(R[q.id].n))}${q.je ? ` (${q.je} z ${q.chtel})` : ''}`).join(', ')}.</p>` : ''}${v.length ? `<p class="pozn">${v.slice(0, 3).map(q => e(q.text)).join(' ')}</p>` : ''}<button class="hlavni" data-a="vzit" data-i="${i}">Vybrat tenhle plán</button></section>`; }).join('')}</div>`;
+${x.chybi.length ? `<p class="pozn">Nevešlo se: ${x.chybi.map(q => `${e(male(R[q.id].n))}${q.je ? ` (${q.je} z ${q.chtel})` : ''}`).join(', ')}.</p>` : ''}${v.length ? `<p class="pozn">${v.slice(0, 3).map(q => e(q.text)).join(' ')}</p>` : ''}<button class="hlavni" data-a="vzit" data-i="${i}">Vybrat tenhle plán</button></section>`; }).join('')}</div>${minule(r.misto, r.rok)}`;
 }
 function spocitej() {
   const r = st.rozpracovano; ui.navrhy = null; vykresli(true);
