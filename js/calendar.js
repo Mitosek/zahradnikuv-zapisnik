@@ -81,8 +81,8 @@ export function ukoly(m) {
   for (const x of plan.naslednost || []) {
     if (!ks[x.hlavni]) continue;
     const v = okno(x.vysev, plan.rok, s, false, 'nasl', R[x.id]), sk = okno(x.sklizen, plan.rok, x.kdy === 'pred' ? s : 0, false, 'nasl', R[x.id]);
-    const kde = R[x.hlavni].n;
-    pridej(x.kdy, x.id, v, `${R[x.id].n}: zasej ${x.kdy === 'pred' ? 'tam, kde potom bude' : 'na místo, kde rostl druh'} ${kde}`, ':' + x.hlavni);
+    const kde = R[x.hlavni].n.toLowerCase();
+    pridej(x.kdy, x.id, v, `${R[x.id].n}: ${x.kdy === 'pred' ? `zasej na místo, kam potom přijde ${kde}` : `zasej na místo, které po sklizni uvolní ${kde}`}`, ':' + x.hlavni);
     pridej('sklizen', x.id, sk, `${R[x.id].n} (${x.kdy === 'pred' ? 'před výsadbou' : 'po sklizni'}: ${kde}): sklízej`, ':' + x.hlavni + x.kdy);
   }
   return out.sort((a, b) => a.od.localeCompare(b.od) || a.do.localeCompare(b.do));
@@ -92,7 +92,7 @@ export function tyden(m, dnes = iso(new Date())) {
   const konec = plusDny(dnes, 6), vse = ukoly(m), hot = m.hotovo || {};
   const ted = vse.filter(u => u.od <= konec && u.do >= dnes);
   const zmeskane = vse.filter(u => !hot[u.klic] && u.do < dnes && u.do >= plusDny(dnes, -21) && ['doma', 'ven', 'sazba'].includes(u.typ));
-  const dalsi = vse.filter(u => u.od > konec && u.typ !== 'pece').slice(0, 5);
+  const dalsi = vse.filter((u, i) => u.od > konec && u.typ !== 'pece' && vse.findIndex(x => x.typ === u.typ && x.id === u.id && x.od > konec) === i).slice(0, 6);
   const jednou = ted.filter(u => u.typ !== 'pece').sort((a, b) => a.do.localeCompare(b.do));
   return { jednou, pece: ted.filter(u => u.typ === 'pece'), zmeskane, dalsi, konec };
 }

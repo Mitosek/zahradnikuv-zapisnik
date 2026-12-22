@@ -1,0 +1,18 @@
+# Zahradníkův zápisník
+
+Web, který poradí kam, kdy a jak zasadit zeleninu, ovoce a bylinky. Zadáš místo a rostliny, vybereš cíl a dostaneš dva návrhy s plánkem, kalendářem a postupy.
+
+## Spuštění
+`npm start` a otevřít http://localhost:8080. Nic se neinstaluje ani nesestavuje. Testy: `npm test`.
+
+Na web se nahrávají soubory `index.html`, `css`, `js`, `fonts` a `vendor`.
+
+## Kde co je
+- `js/plants.js`: rostliny, zdroje, sousedé. Po změně spusť `node docs/kontrola.mjs`.
+- `js/planner.js`: rozmístění a kontrola plánu
+- `js/calendar.js`: termíny, postupy, úkoly
+- `js/view3d.js`: 3D pohled
+- `js/cloud.js`, `js/config.js`: přihlášení, návod je v `docs/ucty.md`
+- `docs/ke-kontrole.md`: údaje, které má projít zahradník
+
+Počasí a hledání obce: [Open-Meteo](https://open-meteo.com/) (bezplatné jen pro nekomerční použití). 3D: three.js (MIT). Písma Alegreya, Alegreya Sans a Caveat (OFL).

@@ -1,0 +1,126 @@
+// Prostorový pohled na plán. Knihovna three.js se načte až při otevření.
+import { R } from './plants.js';
+import { plochy } from './planner.js';
+import { terminy, iso } from './calendar.js';
+
+// Jak rostlinu poskládat: [tvar, barva, poloměr, výška středu 0–1, počet, rozptyl]
+const L = '#4f8a3c', T = '#35682c';
+const plod = (b, r, n, od = .3) => ['koule', b, r, od, n, .75];
+const STAVBA = {
+  rajce: [['tyc'], ['listy', L, .38, .5, 14, 1.2], plod('#d6392b', .1, 9)], rajce_ker: [['listy', L, .6, .5, 6, .8], plod('#d6392b', .1, 9, .4)],
+  paprika: [['listy', L, .55, .55, 6, .8], plod('#cf3a22', .12, 5, .4)], okurka: [['tyc'], ['listy', L, .42, .5, 13, 1.2], plod('#2f6b2b', .1, 6)],
+  okurka_nak: [['listy', L, .4, .35, 9, 1], plod('#2f6b2b', .08, 6, .2)], cuketa: [['listy', L, .5, .6, 8, 1], plod('#3f7434', .11, 3, .15)],
+  dyne: [['listy', L, .35, .5, 14, 1], ['koule', '#e2682a', .13, .3, 3, .7]], hrach: [['listy', '#86b557', .7, .5, 8, .9]],
+  fazol: [['listy', L, .7, .55, 6, .8]], fazol_tyc: [['tyc'], ['listy', L, .6, .5, 10, 1]],
+  brambory: [['listy', T, .6, .55, 7, .9]], salat: [['koule', '#93c25b', .75, .35, 1, 0], ['listy', '#6da443', .5, .25, 6, .9]],
+  zeli: [['koule', '#a9cba0', .6, .45, 1, 0], ['listy', '#5b8f6b', .5, .3, 6, .9]], kedluben: [['koule', '#a9cf83', .4, .25, 1, 0], ['stebla', L, 6]],
+  brokolice: [['listy', '#4b7f5a', .55, .4, 6, 1], ['koule', '#2f6b3c', .4, .85, 3, .25]], celer: [['stebla', '#6d9f45', 9], ['koule', '#dfd0a2', .3, .08, 1, 0]],
+  repa: [['stebla', '#7a2f4e', 7], ['koule', '#8a1c4a', .3, .06, 1, 0]], redkvicka: [['stebla', L, 6], ['koule', '#c9245c', .25, .06, 3, .7]],
+  jahody: [['listy', T, .5, .5, 6, .8], plod('#d12f35', .13, 6, .25)], maliny: [['listy', L, .4, .5, 10, .8], plod('#c92a55', .06, 14)],
+  rybiz: [['listy', L, .4, .55, 12, .8], plod('#d3202f', .05, 18)], boruvka: [['listy', '#4a7f45', .4, .55, 12, .8], plod('#5a6fb0', .05, 18)],
+  bazalka: [['listy', '#5a9c3e', .6, .55, 6, .6]], mata: [['listy', '#3f9360', .6, .55, 7, .8]], tymian: [['listy', '#86a878', .5, .5, 8, .8]], petrzelka: [['listy', '#4c9440', .6, .65, 6, .8]],
+};
+const STEBLA = [['stebla', L, 7]];
+
+export async function pohled3d(el, m, plan, mesic) {
+  const T3 = await import('../vendor/three.module.min.js');
+  let ren;
+  try { ren = new T3.WebGLRenderer({ antialias: true }); } catch { throw new Error('webgl'); }
+  const { W, H, zony } = plochy(m), cm = .01, S = new T3.Scene(), velikost = Math.max(W, H, 150) * cm;
+  S.background = new T3.Color('#cfe3e6');
+  ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.shadowMap.enabled = true;
+  el.replaceChildren(ren.domElement); ren.domElement.setAttribute('role', 'img'); ren.domElement.setAttribute('aria-label', 'Prostorový pohled na záhon, otáčí se tažením');
+  const kam = new T3.PerspectiveCamera(42, 1, .05, 200);
+  S.add(new T3.HemisphereLight('#f4fbff', '#6c7a4a', 1.9));
+  const sl = new T3.DirectionalLight('#fff0d0', 2.6), sever = { nahore: [0, -1], dole: [0, 1], vlevo: [-1, 0], vpravo: [1, 0] }[m.sever] || [0, -1];
+  sl.position.set((-sever[0] * .8 - sever[1] * .35) * velikost * 2, velikost * 2.4, (-sever[1] * .8 + sever[0] * .35) * velikost * 2); // z jihu, trochu z boku
+  sl.castShadow = true; sl.shadow.mapSize.set(2048, 2048);
+  Object.assign(sl.shadow.camera, { left: -velikost, right: velikost, top: velikost, bottom: -velikost, near: .1, far: velikost * 8 }); sl.shadow.bias = -.0008; sl.shadow.normalBias = .02;
+  S.add(sl);
+  const mat = (b, o = {}) => new T3.MeshLambertMaterial({ color: b, ...o });
+  const kvadr = (x, y, z, w, h, d, b, o) => { const q = new T3.Mesh(new T3.BoxGeometry(w, h, d), mat(b, o)); q.position.set(x, y, z); q.castShadow = !o; q.receiveShadow = true; S.add(q); return q; };
+  const X = x => (x - W / 2) * cm, Zz = y => (y - H / 2) * cm;
+  const trava = new T3.Mesh(new T3.CircleGeometry(velikost * 6, 48), mat('#8fb468')); trava.rotation.x = -Math.PI / 2; trava.position.y = -.01; trava.receiveShadow = true; S.add(trava);
+  const vyskaZony = z => m.typ === 'nadoby' ? z.hl * cm : m.typ === 'vyvyseny' ? (m.hloubka || 40) * cm : .06;
+  if (m.typ !== 'nadoby' && zony.length > 1) kvadr(0, .0, 0, W * cm, .03, H * cm, '#c9b68e');
+  for (const z of zony) {
+    const h = vyskaZony(z), cx = X(z.x + z.w / 2), cz = Zz(z.y + z.h / 2);
+    if (z.tvar === 'kulaty') {
+      const k = new T3.Mesh(new T3.CylinderGeometry(z.w / 2 * cm, z.w / 2 * .75 * cm, h, 28), mat('#c8683c')); k.position.set(cx, h / 2, cz); k.castShadow = k.receiveShadow = true; S.add(k);
+      const p = new T3.Mesh(new T3.CircleGeometry(z.w / 2 * .9 * cm, 28), mat('#5c3b26')); p.rotation.x = -Math.PI / 2; p.position.set(cx, h + .002, cz); p.receiveShadow = true; S.add(p);
+    } else {
+      const b = z.tvar ? '#8a9a5b' : m.typ === 'vyvyseny' ? '#b5824b' : '#6b4630';
+      kvadr(cx, h / 2, cz, z.w * cm, h, z.h * cm, b); kvadr(cx, h + .003, cz, (z.w - (b === '#6b4630' ? 0 : 5)) * cm, .008, (z.h - (b === '#6b4630' ? 0 : 5)) * cm, '#5c3b26');
+    }
+  }
+  if (m.typ === 'sklenik') {
+    const h = 1.9, st = .6, sklo = { transparent: true, opacity: .13, side: T3.DoubleSide, depthWrite: false }, w = W * cm, d = H * cm, sv = W <= H;
+    kvadr(-w / 2, h / 2, 0, .01, h, d, '#bfe3e6', sklo); kvadr(w / 2, h / 2, 0, .01, h, d, '#bfe3e6', sklo); kvadr(0, h / 2, -d / 2, w, h, .01, '#bfe3e6', sklo); kvadr(0, h / 2, d / 2, w, h, .01, '#bfe3e6', sklo);
+    const k = (sv ? w : d) / 2, del = sv ? d : w, sikmo = Math.hypot(k, st), u = Math.atan2(st, k);
+    for (const p of [-1, 1]) { const q = sv ? kvadr(p * k / 2, h + st / 2, 0, sikmo, .01, del, '#bfe3e6', sklo) : kvadr(0, h + st / 2, p * k / 2, del, .01, sikmo, '#bfe3e6', sklo); if (sv) q.rotation.z = -p * u; else q.rotation.x = p * u; }
+    for (const a of [-1, 1]) for (const b of [-1, 1]) kvadr(a * w / 2, h / 2, b * d / 2, .04, h, .04, '#3d6b58');
+    for (const a of [-1, 1]) { kvadr(a * w / 2, h, 0, .04, .04, d, '#3d6b58'); kvadr(0, h, a * d / 2, w, .04, .04, '#3d6b58'); }
+    sv ? kvadr(0, h + st, 0, .05, .05, d, '#3d6b58') : kvadr(0, h + st, 0, w, .05, .05, '#3d6b58');
+  }
+  const koule = new T3.IcosahedronGeometry(1, 2), listek = new T3.IcosahedronGeometry(1, 1), steblo = new T3.ConeGeometry(.055, 1, 5); steblo.translate(0, .5, 0);
+  const tyc = new T3.CylinderGeometry(.012, .012, 1, 6); tyc.translate(0, .5, 0);
+  const druhy = {}; for (const r of plan.rostliny) (druhy[r.id] ||= []).push(r);
+  let skupina = new T3.Group(); S.add(skupina);
+  function rust(mes) { // velikost rostlin v daném měsíci
+    skupina.traverse(o => { if (o.isInstancedMesh) { o.material.dispose(); o.dispose(); } }); S.remove(skupina); skupina = new T3.Group(); S.add(skupina);
+    const den = iso(new Date(plan.rok, mes, 20)), M = new T3.Object3D();
+    for (const [id, rs] of Object.entries(druhy)) {
+      const p = R[id], t = terminy(id, m, plan.rok, plan.zalozeno), od = (t.sazba || t.ven)[0];
+      if (!p.trvalka && (den < od || den > t.sklizen[1])) continue;
+      const podil = p.trvalka ? (mes < 2 || mes > 10 ? .45 : mes < 4 ? .7 : 1) : Math.min(1, .18 + .82 * (new Date(den) - new Date(od)) / Math.max(1, new Date(t.sklizen[0]) - new Date(od)));
+      const zraje = den >= t.sklizen[0];
+      const kusu = p.per > 1 ? Math.min(p.per, 5) : 1, mista = [];
+      rs.forEach((r, i) => { const z = zony.find(z => r.x >= z.x - 1 && r.x <= z.x + z.w + 1 && r.y >= z.y - 1 && r.y <= z.y + z.h + 1), nap = r.w >= r.h;
+        for (let k = 0; k < kusu; k++) { const o = kusu > 1 ? (k + .5) / kusu - .5 : 0; mista.push([X(r.x + (nap ? o * r.w : 0)), z ? vyskaZony(z) : 0, Zz(r.y + (nap ? 0 : o * r.h)), Math.min(nap ? r.w / kusu : r.w, nap ? r.h : r.h / kusu) * cm / 2, i * 7 + k]); } });
+      for (const c of STAVBA[id] || STEBLA) {
+        const [tvar, barva] = c, n = tvar === 'tyc' ? 1 : tvar === 'stebla' ? c[2] : c[4];
+        if (tvar === 'koule' && barva !== '#93c25b' && !zraje && !['zeli', 'kedluben', 'celer', 'repa'].includes(id)) continue;
+        const I = new T3.InstancedMesh(tvar === 'tyc' ? tyc : tvar === 'stebla' ? steblo : tvar === 'koule' ? koule : listek, mat(tvar === 'tyc' ? '#a77b4a' : barva), mista.length * n);
+        I.castShadow = true; I.receiveShadow = tvar !== 'stebla'; let q = 0; const v = p.v * cm * podil;
+        for (const [x, y, z, r0, sem] of mista) {
+          const r = Math.min(Math.max(r0 * 1.1, .03), p.v * cm * .9) * (.45 + .55 * podil);
+          for (let k = 0; k < n; k++) {
+            const f = n > 1 ? k / (n - 1) : 0, a = tvar === 'listy' ? k * 2.15 + sem * 1.3 + (k % 2) * 1.2 : k * 2.4 + sem;
+            if (tvar === 'tyc') { M.position.set(x + .03, y, z); M.scale.set(1, p.v * cm, 1); M.rotation.set(0, 0, 0); }
+            else if (tvar === 'stebla') { M.position.set(x, y, z); M.scale.set(Math.max(.25, r * 5), v, Math.max(.25, r * 5)); M.rotation.set(Math.cos(a) * .32, 0, Math.sin(a) * .32); }
+            else {
+              const [, , vel, od2, , roz] = c, od3 = r * roz * (tvar === 'listy' ? .5 : .85), rr = tvar === 'koule' && n > 1 ? Math.min(vel * r * 2, .1) : vel * r;
+              const vy = n === 1 ? v * od2 : tvar === 'listy' ? v * (.2 + .7 * f) : v * (od2 + (.85 - od2) * f);
+              M.position.set(x + (n > 1 ? Math.cos(a) * od3 : 0), y + Math.max(vy, rr * .5), z + (n > 1 ? Math.sin(a) * od3 : 0));
+              M.scale.set(rr, tvar === 'listy' ? Math.max(rr * .55, v / n * .8) : rr, rr); M.rotation.set(0, a, 0);
+            }
+            M.updateMatrix(); I.setMatrixAt(q++, M.matrix);
+          }
+        }
+        skupina.add(I);
+      }
+    }
+    kresli();
+  }
+  // ovládání: tažení otáčí, kolečko a dva prsty přibližují
+  let uh = sever[0] ? (sever[0] < 0 ? Math.PI / 2 : -Math.PI / 2) : (sever[1] < 0 ? 0 : Math.PI), nak = .75, dal = Math.max(velikost * 1.25, m.typ === 'sklenik' ? Math.max(4.2, velikost * 1.6) : Math.max(0, ...plan.rostliny.map(r => R[r.id].v)) * .016) + .7, konec = false, cekam = false;
+  uh += .5;
+  function kresli() { if (cekam || konec) return; cekam = true; requestAnimationFrame(() => { cekam = false; if (konec) return;
+    const uzky = Math.max(1, 1.25 / kam.aspect), D = dal * uzky;
+    kam.position.set(Math.sin(uh) * Math.cos(nak) * D, Math.sin(nak) * D + .3, Math.cos(uh) * Math.cos(nak) * D); kam.lookAt(0, m.typ === 'sklenik' ? .9 : .35, 0); ren.render(S, kam); }); }
+  const prsty = new Map(), c = ren.domElement; c.style.touchAction = 'none'; c.tabIndex = 0;
+  const priblizit = k => { dal = Math.min(velikost * 4, Math.max(velikost * .5, dal * k)); kresli(); };
+  c.addEventListener('pointerdown', e => { prsty.set(e.pointerId, [e.clientX, e.clientY]); c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', e => {
+    const p = prsty.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1];
+    if (prsty.size === 1) { uh -= dx * .008; nak = Math.min(1.5, Math.max(.12, nak + dy * .006)); kresli(); }
+    else { const [o] = [...prsty].filter(([k]) => k !== e.pointerId).map(x => x[1]); priblizit(Math.hypot(p[0] - o[0], p[1] - o[1]) / Math.max(1, Math.hypot(e.clientX - o[0], e.clientY - o[1]))); }
+    prsty.set(e.pointerId, [e.clientX, e.clientY]);
+  });
+  for (const u of ['pointerup', 'pointercancel']) c.addEventListener(u, e => prsty.delete(e.pointerId));
+  c.addEventListener('wheel', e => { e.preventDefault(); priblizit(e.deltaY > 0 ? 1.1 : .9); }, { passive: false });
+  c.addEventListener('keydown', e => { const k = { ArrowLeft: () => uh += .15, ArrowRight: () => uh -= .15, ArrowUp: () => nak = Math.min(1.5, nak + .1), ArrowDown: () => nak = Math.max(.12, nak - .1), '+': () => priblizit(.9), '-': () => priblizit(1.1) }[e.key]; if (k) { e.preventDefault(); k(); kresli(); } });
+  const vel = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; ren.setSize(w, h); kam.aspect = w / h; kam.updateProjectionMatrix(); kresli(); }); vel.observe(el);
+  rust(mesic);
+  return { rust, priblizit, zrus() { konec = true; vel.disconnect(); ren.dispose(); ren.forceContextLoss?.(); el.replaceChildren(); } };
+}

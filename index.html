@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Zahradníkův zápisník</title>
+<meta name="claude:search" content="Plánovač výsadby v češtině ve stylu botanického zápisníku s kreslenými rostlinami. Člověk zadá rozměry záhonu, skleníku nebo květináčů, vybere zeleninu, ovoce a bylinky a dostane dva návrhy rozmístění, kalendář výsevu a úkoly na týden. Plánek se dá upravovat přetažením a prohlížet ve 3D. Zahradní plánovač, osevní plán, garden planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kam, kdy a jak zasadit zeleninu, ovoce a bylinky.">
+<meta name="theme-color" content="#1f3b2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f3b2c'/%3E%3Cpath d='M16 27V14M16 18C8 18 6 12 7 7c6 0 9 4 9 9 0-6 3-9 9-10 1 7-3 12-9 12' fill='%2386b557' stroke='%2386b557' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="preskoc" href="#list">Přeskočit na obsah</a>
+<header id="hlava">
+  <div class="uvnitr">
+    <h1>Zahradníkův zápisník</h1>
+    <button id="ucet" class="tise" data-a="ucet">Účet a záloha</button>
+    <nav id="mista" aria-label="Moje místa"></nav>
+  </div>
+</header>
+<nav id="menu" aria-label="Stránky zápisníku"></nav>
+<main id="list" tabindex="-1"><p>Zápisník se otevírá…</p><noscript>Zápisník potřebuje zapnutý JavaScript.</noscript></main>
+<div id="zprava" role="status" aria-live="polite"></div>
+<dialog id="okno" aria-labelledby="okno-n"></dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

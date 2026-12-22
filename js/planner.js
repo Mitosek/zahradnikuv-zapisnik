@@ -54,9 +54,9 @@ export function plochy(m) {
     m.nadoby.forEach((n, typ) => {
       for (let i = 0; i < n.pocet; i++) {
         const w = n.tvar === 'truhlik' ? n.delka : n.prumer, h = n.tvar === 'truhlik' ? n.sirka : n.prumer;
-        if (x > 0 && x + w > sirka) { x = 0; y += rada + 20; rada = 0; }
+        if (x > 0 && x + w > sirka) { x = 0; y += rada + 50; rada = 0; }
         z.push({ x, y, w, h, tvar: n.tvar, typ, l: objem(n), hl: n.hloubka });
-        x += w + 20; rada = Math.max(rada, h); W = Math.max(W, x - 20);
+        x += w + 24; rada = Math.max(rada, h); W = Math.max(W, x - 24);
       }
     });
     return { W, H: y + rada, zony: z };
