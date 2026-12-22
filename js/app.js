@@ -1,6 +1,7 @@
+import { planRoku, rokyMista, pohledRoku, historie, srovnej, oznac, prepni, pridejPrazdny, pridejStejny, pridejVystridany, smazRok, preved, novyDen, zdroj, jednolete, zalozeno } from './roky.js';
 import { ROSTLINY, R, ZDROJE, CELEDI, doSadu, male } from './plants.js';
 import { CILE, TYPY, plochy, navrhy, kontrola, pocty, vhodnost, volneMisto, objem, mira } from './planner.js';
-import { iso, zIso, datum, rozmezi, MESICE, posun, mraz, sezona, terminy, postup, ukoly, tyden, vOhrozeni, zacatek, DRUHY } from './calendar.js';
+import { iso, zIso, datum, rozmezi, MESICE, posun, mraz, sezona, terminy, postup, ukoly, tyden, vOhrozeni, zacatek, DRUHY, vsechnyPlany } from './calendar.js';
 import { nacti, uloz, platny, obsah, noveId } from './store.js';
 import { obrazek, kresba, MISTA } from './art.js';
 import { najdiObec, predpoved, rada, stupenMrazu } from './weather.js';
@@ -23,6 +24,7 @@ let scena = null;
 const misto = () => st.mista.find(m => m.id === st.aktivni) || st.mista[0];
 let casSync = 0;
 function zmena() {
+  const m = misto(); if (m?.plan) srovnej(m);
   st.neulozeno = true; if (!uloz(st)) zprava('Zařízení nedovolilo uložit změny. Udělej si zálohu v části Účet a záloha.');
   if (ucet.kdo) { clearTimeout(casSync); casSync = setTimeout(() => synchronizuj(true), 4000); }
 }
@@ -37,7 +39,7 @@ function ukazka() {
   const vyber = ['rajce', 'mrkev', 'cibule', 'salat', 'fazol', 'redkvicka', 'bazalka'].map(id => ({ id, ks: null }));
   const n = navrhy(m, vyber, 'uroda', sezona())[0];
   m.vyber = vyber; m.cil = 'uroda'; m.plan = { ...plan(n), zalozeno: iso(new Date()) };
-  return m;
+  return preved(m);
 }
 const plan = n => ({ nazev: n.nazev, cil: n.cil, rok: n.rok, rostliny: n.rostliny, naslednost: n.naslednost });
 
@@ -125,16 +127,19 @@ function vykresli(naZacatek) {
   $('#mista').innerHTML = `<button data-a="domu" aria-current="${domu}">Přehled</button>` + st.mista.map(x => `<button data-a="misto" data-id="${e(x.id)}" aria-current="${!r && !domu && x.id === m?.id}">${e(x.nazev)}</button>`).join('') + `<button class="nove" data-a="nove">+ Přidat místo</button>`;
   $('#menu').innerHTML = r ? '' : Object.entries(STRANKY).filter(([k]) => domu ? ['domu', 'denik', 'rostliny'].includes(k) : k !== 'domu').map(([k, n]) => `<a href="#${k}" ${k === s ? 'aria-current="page"' : ''}>${innerWidth < 700 && k === 'tyden' ? 'Týden' : n}</a>`).join('');
   list.innerHTML = r ? pruvodce(r) : !m && !['rostliny', 'denik', 'domu'].includes(s) ? prazdno() : { domu: strDomu, planek: strPlanek, tyden: strTyden, kalendar: strKalendar, denik: strDenik, rostliny: strRostliny }[s](m);
+  const rada_ = $('.roky'), zvoleny = rada_?.querySelector('[data-a=rok][aria-pressed=true]'); if (zvoleny) rada_.scrollLeft = zvoleny.offsetLeft - rada_.offsetLeft - (rada_.clientWidth - zvoleny.offsetWidth) / 2;
   if (r?.krok === 1) obnovEditor();
   if (!r && s === 'planek' && m?.plan) kresliPlanek();
   if (!r && s === 'tyden' && m) nactiPocasi(m);
   if (naZacatek) { scrollTo(0, 0); list.focus({ preventScroll: true }); }
 }
+// plán, který platí teď: běžící sezóna, jinak ten otevřený
+const nynejsi = m => { const rok = new Date().getFullYear(); return [sezona(), rok].map(r => planRoku(m, r)).find(p => p?.rostliny.length) || planRoku(m, sezona()) || m.plan; };
 function strDomu() {
   const dnes = iso(new Date()), r = st.rozpracovano, jenUkazka = st.mista.every(m => m.ukazka);
   const karta = m => {
-    const p = m.plan, t = p && tyden(m), n = t ? t.jednou.concat(t.zmeskane).filter(u => !m.hotovo?.[u.klic]).length : 0, d = t?.dalsi[0], ks = p ? p.rostliny.length : 0;
-    return `<button class="misto-k" data-a="misto" data-id="${e(m.id)}">${planek(m, p, { stitky: false })}<span><b>${e(m.nazev)}</b><span class="male">${TYPY[m.typ]}${m.typ === 'nadoby' ? '' : `, ${c(m.w / 100)} × ${c(m.h / 100)} m`}</span>
+    const p = nynejsi(m), let_ = rokyMista(m), t = p && tyden(m), n = t ? t.jednou.concat(t.zmeskane).filter(u => !m.hotovo?.[u.klic]).length : 0, d = t?.dalsi[0], ks = p ? p.rostliny.length : 0;
+    return `<button class="misto-k" data-a="misto" data-id="${e(m.id)}">${planek(pohledRoku(m, p.rok), p, { stitky: false })}<span><b>${e(m.nazev)}</b><span class="male">${TYPY[m.typ]}${m.typ === 'nadoby' ? '' : `, ${c(m.w / 100)} × ${c(m.h / 100)} m`}${let_.length > 1 ? `, plány ${let_[0]} až ${let_.at(-1)}` : ''}</span>
 <span>${!p ? 'Zatím bez plánu' : !ks ? 'Prázdné, čeká na rostliny' : n ? `Tento týden: ${mn(n, 'úkol', 'úkoly', 'úkolů')}` : d ? `${DRUHY[d.typ]} (${e(male(R[d.id].n))}) od ${datum(d.od)}` : 'Tento týden nic'}</span></span></button>`;
   };
   const vse = st.mista.filter(m => m.plan && !m.ukazka).flatMap(m => { const t = tyden(m); return [...t.zmeskane, ...t.jednou].filter(u => !m.hotovo?.[u.klic]).map(u => ({ u, m, po: u.do < dnes })); });
@@ -143,23 +148,45 @@ ${r ? `<div class="pozn radek mezi"><p>Máš rozdělaný návrh: <b>${e(r.misto.
 ${st.mista.length ? `<div class="mista-k">${st.mista.map(karta).join('')}</div>` : prazdno()}
 ${vse.length ? `<div><h3>Co udělat tento týden</h3><ul>${vse.slice(0, 8).map(({ u, m, po }) => ukolRadek(u, m, po, m.nazev)).join('')}</ul>${vse.length > 8 ? `<p class="male">A ještě ${vse.length - 8}, najdeš je u jednotlivých míst.</p>` : ''}</div>` : ''}`;
 }
-const ukolRadek = (u, m, po, kde) => { const h = m.hotovo?.[u.klic], id = e(`u-${m.id}-${u.klic}`); return `<li class="ukol ${h ? 'hot' : ''}"><input type="checkbox" id="${id}" data-ukol="${e(u.klic)}" data-misto="${e(m.id)}" ${h ? 'checked' : ''}>${obrazek(u.id)}<div><label for="${id}"><span class="typ">${DRUHY[u.typ]}.</span> ${e(u.text)}</label><span class="male">${kde ? e(kde) + ', ' : ''}${po ? 'mělo být do ' + datum(u.do) : rozmezi(u.od, u.do)}</span> <button class="tise" data-a="detail" data-id="${u.id}">postup</button></div></li>`; };
+const ukolRadek = (u, m, po, kde) => { const h = m.hotovo?.[u.klic], id = e(`u-${m.id}-${u.klic}`); return `<li class="ukol ${h ? 'hot' : ''}"><input type="checkbox" id="${id}" data-ukol="${e(u.klic)}" data-misto="${e(m.id)}" ${h ? 'checked' : ''}>${obrazek(u.id)}<div><label for="${id}"><span class="typ">${DRUHY[u.typ]}.</span> ${e(u.text)}</label><span class="male">${kde ? e(kde) + ', ' : ''}${po ? 'mělo být do ' + datum(u.do) : rozmezi(u.od, u.do)}</span> <button class="tise" data-a="detail" data-id="${u.id}" data-rok="${u.klic.split(':')[0]}">postup</button></div></li>`; };
 const prazdno = () => `<h2>Zatím tu není žádné místo</h2><p>Přidej záhon, skleník, květináče nebo sad a vyber, co chceš pěstovat. Zápisník poradí, kam co dát a kdy to zasít.</p><button class="hlavni" data-a="nove">Přidat první místo</button>`;
 const pruhUkazky = m => m?.ukazka ? `<div class="pozn dobre radek mezi"><p>Tohle je ukázka, klidně si v ní vyzkoušej cokoli.</p><button class="hlavni" data-a="nove">Založit vlastní místo</button></div>` : '';
 
 function strPlanek(m) {
-  if (!m.plan) return `${pruhUkazky(m)}<h2>${e(m.nazev)}</h2><p>Pro sezónu ${dalsiRok(m)} tu ještě nemáš plán.${m.historie?.length ? ' Zápisník si pamatuje, co tu rostlo, a při návrhu to zohlední.' : ''}</p><div class="radek"><button class="hlavni" data-a="planovat">Naplánovat výsadbu</button><button class="tise" data-a="smazat-misto">Smazat místo</button></div>`;
+  if (ui.roky) return strRoky(m);
   const sazet = m.plan.rostliny.length ? '<button class="hlavni" data-a="navod">Jak to zasadit</button>' : '';
   return `${pruhUkazky(m)}
-<div class="radek mezi"><div><h2>${e(m.nazev)}</h2><p class="male">${TYPY[m.typ]}, sezóna ${m.plan.rok}, návrh „${e(m.plan.nazev)}“</p></div>
+<div class="radek mezi"><div><h2>${e(m.nazev)}</h2><p class="male">${TYPY[m.typ]}, ${e(m.plan.nazev)}</p></div>
 <div class="prepinac" role="group" aria-label="Pohled"><button data-a="pohled" data-v="2" aria-pressed="${!ui.tri}">Shora</button><button data-a="pohled" data-v="3" aria-pressed="${ui.tri}">Ve 3D</button></div></div>
+${ui.navod ? '' : listaRoku(m)}
 <div class="stul"><div>
 ${ui.navod ? navodPlatno() : ui.tri ? `<div class="platno tri" id="tri"><p style="padding:20px">Připravuju prostorový pohled…</p></div><div class="cas"><label for="mesic">Jak to bude vypadat: <b id="mesic-n">${MESICE[ui.mesic]}</b></label><input type="range" id="mesic" min="2" max="10" value="${ui.mesic}"></div><p class="male">Tažením otáčíš, dvěma prsty nebo kolečkem přibližuješ. Slunce svítí z jihu.</p>${sazet}`
     : `<div class="platno" id="platno" tabindex="0" aria-label="Plánek. Vybranou rostlinu posuneš šipkami."></div>
 <div class="radek" style="margin-top:12px">${sazet}<button data-a="zpet" ${ui.zpet.length ? '' : 'disabled'}>Zpět</button><button data-a="vpred" ${ui.vpred.length ? '' : 'disabled'}>Znovu</button><button data-a="pridat">Přidat rostlinu</button><button data-a="odebrat-vse" id="vse">Odebrat všechno</button><span class="dvojice"><button data-a="zoom" data-k="1.35" aria-label="Zvětšit plánek">+</button><button data-a="zoom" data-k="0.74" aria-label="Zmenšit plánek">−</button></span><button class="tise" data-a="planovat">Navrhnout znovu</button></div>
 ${m.typ === 'nadoby' ? '' : `<div class="radek smer"><span>${m.typ === 'sad' ? 'Řady' : 'Cesty a řádky'}:</span>${smery(m, 'smer')}</div>`}`}
 </div><aside class="bok" id="bok"></aside><div id="pod"></div></div>
-<details ${ui.navod ? 'hidden' : ''}><summary>Další možnosti</summary><div class="radek"><button data-a="uzavrit">Uzavřít sezónu ${m.plan.rok}</button><button data-a="smazat-misto">Smazat místo</button></div><p class="male" style="margin-top:8px">Uzavřením se plán uloží do historie. Zápisník pak příště ohlídá, co po čem nesázet.</p></details>`;
+<details ${ui.navod ? 'hidden' : ''}><summary>Další možnosti</summary><div class="radek">${rokyMista(m).length > 1 ? `<button data-a="smazat-rok">Smazat rok ${m.plan.rok}</button>` : ''}<button data-a="smazat-misto">Smazat celé místo</button></div></details>`;
+}
+// ---------- roky ----------
+const volnyRok = (m, k) => { let r = m.plan.rok + k; while (planRoku(m, r)) r += k; return r; }; // nejbližší rok, který ještě nemá plán
+const listaRoku = m => { const a = volnyRok(m, -1), b = volnyRok(m, 1), R_ = rokyMista(m); return `<div class="roky" role="group" aria-label="Rok"><button class="novy" data-a="novy-rok" data-k="-1" aria-label="Přidat dřívější rok ${a}">+ ${a}</button>${R_.map(r => `<button data-a="rok" data-rok="${r}" aria-pressed="${!ui.roky && r === m.plan.rok}">${r}</button>`).join('')}<button class="novy" data-a="novy-rok" data-k="1" aria-label="Přidat další rok ${b}">+ ${b}</button>${R_.length > 1 && stranka() === 'planek' ? `<button class="tise" data-a="roky" aria-pressed="${!!ui.roky}">Všechny roky</button>` : ''}</div>`; };
+function strRoky(m) {
+  return `${pruhUkazky(m)}<div><h2>${e(m.nazev)}</h2><p class="male">Jak se místo mění rok po roce. Klepnutím rok otevřeš.</p></div>${listaRoku(m)}<div class="mista-k">${rokyMista(m).map(rok => { const x = pohledRoku(m, rok), k = Object.entries(pocty(jednolete(x.plan))).sort((a, b) => b[1] - a[1]), t = new Set(x.plan.rostliny.filter(r => R[r.id].trvalka).map(r => r.id)).size;
+    return `<button class="misto-k" data-a="rok" data-rok="${rok}">${planek(x, x.plan, { stitky: false })}<span><b>${rok}</b><span>${k.length ? e(k.slice(0, 5).map(([id]) => male(kratce(id))).join(', ')) + (k.length > 5 ? ` a ještě ${k.length - 5}` : '') : t ? '' : 'Zatím prázdné'}</span>${t ? `<span class="male">${mn(t, 'trvalka nebo strom', 'trvalky a stromy', 'trvalek a stromů')}</span>` : ''}</span></button>`; }).join('')}</div>`;
+}
+const zapomen = () => Object.assign(ui, { navod: null, vybrana: null, druh: null, zpet: [], vpred: [] });
+function novyRok(jak, k, kolik = 1) {
+  const m = misto(), prvni = volnyRok(m, k), z = zdroj(m, prvni), pred = kopie(m); zavri(); let i = 0;
+  const vrat = () => { st.mista[st.mista.indexOf(m)] = pred; zapomen(); ui.roky = false; zmena(); vykresli(); };
+  const dalsi = () => {
+    if (misto() !== m) return; const rok = volnyRok(m, k);
+    ({ stridat: pridejVystridany, stejne: pridejStejny, nacisto: pridejPrazdny })[jak](m, rok);
+    if (++i < kolik) { prepni(m, rok); zprava(`Skládám rok ${rok + 1}…`); setTimeout(dalsi, 30); return; }
+    prepni(m, prvni); zapomen(); ui.roky = kolik > 1; zmena(); if (stranka() === 'planek') vykresli(true); else jdi('planek');
+    const a = pocty(jednolete(z)), b = pocty(jednolete(m.plan)), chybi = Object.keys(a).filter(id => (b[id] || 0) < a[id]).map(id => male(R[id].n)), st_ = kontrola(m, m.plan).filter(q => q.druh === 'stridani').length;
+    zprava(kolik > 1 ? `Přidáno: roky ${prvni} až ${rok}.` : jak === 'stridat' ? `Rok ${prvni} je připravený. ${chybi.length ? `Míň se vešlo: ${chybi.join(', ')}.` : st_ ? 'Všechno se vystřídat nepodařilo, podívej se na upozornění u plánku.' : 'Nic neroste po své čeledi.'}` : `Rok ${prvni} je přidaný.`, ['Vrátit', vrat]);
+  };
+  if (jak === 'stridat') { zprava(`Skládám rok ${prvni}…`); setTimeout(dalsi, 30); } else dalsi();
 }
 const navodPlatno = () => `${ui.tri ? '<div class="platno tri" id="tri"><p style="padding:20px">Připravuju prostorový pohled…</p></div>' : '<div class="platno" id="platno"></div>'}
 <div class="radek mezi prehravac"><button data-a="navod-krok" data-k="-1" id="nav-zpet">Předchozí</button><button class="tise" data-a="navod-hraj" id="nav-hraj"></button><button class="hlavni" data-a="navod-krok" data-k="1" id="nav-dal"></button></div>`;
@@ -207,7 +234,7 @@ const PAD4 = { paprika: 'papriku', okurka: 'okurku', okurka_nak: 'okurku naklád
 const vePadu = id => PAD4[id] || male(R[id].n);
 
 function kresliPlanek() {
-  const m = misto(); if (!m?.plan) return; if (ui.navod) { kresliNavod(true); return; }
+  const m = misto(); if (!m?.plan || ui.roky) return; if (ui.navod) { kresliNavod(true); return; }
   $('#bok').innerHTML = bok(m); $('#pod').innerHTML = podPlankem(m);
   if (ui.tri) {
     nactiScenu(m); return;
@@ -220,16 +247,15 @@ function kresliPlanek() {
 const snimek = m => kopie({ plan: m.plan, smer: m.smer || '' });
 const nahraj = (m, s) => { m.plan = s.plan; m.smer = s.smer; ui.vybrana = null; zmena(); if (stranka() === 'planek' && $('#platno')) vykresli(); };
 const kopie = x => JSON.parse(JSON.stringify(x));
-function uprav(f) { const m = misto(); ui.zpet.push(snimek(m)); if (ui.zpet.length > 60) ui.zpet.shift(); ui.vpred = []; f(m.plan, m); zmena(); kresliPlanek(); }
+function uprav(f) { const m = misto(); ui.zpet.push(snimek(m)); if (ui.zpet.length > 60) ui.zpet.shift(); ui.vpred = []; const stary = kopie(m.plan); f(m.plan, m); oznac(stary, m.plan); zmena(); kresliPlanek(); }
 
 function strTyden(m) {
-  if (!m.plan) return strPlanek(m);
   const t = tyden(m), dnes = iso(new Date()), radek = (u, po) => ukolRadek(u, m, po);
   const potom = t.dalsi.length ? `<div><h3>Co přijde potom</h3><ul>${t.dalsi.map(u => `<li class="ukol bez">${obrazek(u.id)}<div><b>${DRUHY[u.typ]}</b><br>${e(R[u.id].n)}, od ${datum(u.od)}</div></li>`).join('')}</ul></div>` : '';
-  return `${pruhUkazky(m)}<div><h2>${m.plan.rok > zIso(dnes).getFullYear() && !t.jednou.length ? 'Zahrada odpočívá' : 'Co udělat tento týden'}</h2><p class="male">${e(m.nazev)}, ${rozmezi(dnes, t.konec)}</p></div>
+  return `${pruhUkazky(m)}<div><h2>${rokyMista(m)[0] > zIso(dnes).getFullYear() && !t.jednou.length ? 'Zahrada odpočívá' : 'Co udělat tento týden'}</h2><p class="male">${e(m.nazev)}, ${rozmezi(dnes, t.konec)}</p></div>
 <div class="dva"><div>
 ${t.zmeskane.length ? `<div><h3>Tohle už mělo být hotové</h3><ul>${t.zmeskane.map(u => radek(u, 1)).join('')}</ul></div>` : ''}
-${t.jednou.length ? `<ul>${t.jednou.map(u => radek(u)).join('')}</ul>` : `<p>Tento týden není potřeba nic sít, sázet ani sklízet.${m.plan.rok > zIso(dnes).getFullYear() ? ' Je čas objednat semínka a promyslet plán.' : ''}</p>${potom}`}
+${t.jednou.length ? `<ul>${t.jednou.map(u => radek(u)).join('')}</ul>` : `<p>Tento týden není potřeba nic sít, sázet ani sklízet.${rokyMista(m)[0] > zIso(dnes).getFullYear() ? ' Je čas objednat semínka a promyslet plán.' : ''}</p>${potom}`}
 ${t.pece.length ? `<div><h3>Průběžná péče</h3><ul>${t.pece.map(u => `<li class="ukol bez">${obrazek(u.id)}<p>${e(u.text)}</p></li>`).join('')}</ul></div>` : ''}
 </div><aside><div id="pocasi"></div>
 ${t.jednou.length ? potom : ''}</aside></div>`;
@@ -251,12 +277,12 @@ ${rada(dny, ohr).map(v => `<p class="pozn ${v.druh === 'mraz' ? 'zle' : v.druh =
 }
 
 function strKalendar(m) {
-  if (!m.plan) return strPlanek(m);
   const rok = m.plan.rok, z0 = new Date(rok, 0, 1), dni = (new Date(rok + 1, 0, 1) - z0) / 864e5, poz = d => Math.max(0, Math.min(100, (zIso(d) - z0) / 864e5 / dni * 100));
   const dnes = iso(new Date()), k = Object.keys(pocty(m.plan.rostliny)).map(id => [id, terminy(id, m, rok, m.plan.zalozeno)]).sort((a, b) => zacatek(a[1], rok).localeCompare(zacatek(b[1], rok)));
   const pruh = (o, t, d) => o ? `<i class="t-${t} ${d ? 'dole' : ''}" style="left:${poz(o[0])}%;width:${Math.max(.8, poz(o[1]) - poz(o[0]))}%" title="${DRUHY[t]}: ${rozmezi(...o)}"></i>` : '';
   const mz = mraz(m.vyska ?? 300), nas = ukoly(m).filter(u => u.typ === 'pred' || u.typ === 'po');
   return `${pruhUkazky(m)}<div><h2>Kalendář ${rok}</h2><p class="male">${e(m.nazev)}, ${c(m.vyska ?? 300)} m n. m.${posun(m.vyska) ? `, termíny jsou o ${mn(Math.abs(posun(m.vyska)), 'den', 'dny', 'dní')} ${posun(m.vyska) > 0 ? 'později' : 'dřív'} než ve 300 metrech` : ''}</p></div>
+${listaRoku(m)}
 <p>${mz ? `V téhle výšce bývá poslední jarní mráz v průměru mezi ${zIso(rok + '-' + mz[0]).getDate()}. ${zIso(rok + '-' + mz[0]).getMonth() + 1}. a ${datum(rok + '-' + mz[1])}. Může ale přijít i později, proto se choulostivé rostliny sází až po polovině května.` : 'V téhle výšce mrzne i koncem května, choulostivé rostliny patří hlavně do skleníku.'}</p>
 <div class="klic"><span style="--b:#e3b33a">výsev doma</span><span style="--b:#c1783a">výsev ven</span><span style="--b:#4f8a3c">výsadba</span>${k.some(([, t]) => t.sklizen) ? '<span style="--b:#a3195b">sklizeň</span>' : ''}${k.some(([, t]) => t.kvet) ? '<span style="--b:#8a63b8">kvetení</span>' : ''}${k.some(([, t]) => t.rez) ? '<span style="--b:#3f6f9e">řez</span>' : ''}</div>
 <div class="kal"><div class="kal-r zahlavi"><span></span><div class="mesice">${MESICE.map(x => `<span>${innerWidth < 1000 ? x.slice(0, x.startsWith('červene') ? 0 : 2) || 'čc' : x}</span>`).join('')}</div></div>
@@ -320,7 +346,7 @@ const vybranych = r => { const n = Object.keys(r.vyber).length; return n ? `Vybr
 const cisloPole = (id, n, k, h, min, max, d = '') => `<div class="pole"><label for="${id}">${n}</label><input type="number" inputmode="decimal" id="${id}" data-pole="${k}" value="${h}" min="${min}" max="${max}" ${d}></div>`;
 function krokMisto(r) {
   const m = r.misto, volba = (k, v, t, p = '') => `<button class="volba" data-a="nastav" data-pole="${k}" data-v="${v}" aria-pressed="${String(m[k]) === String(v)}">${t}${p}</button>`;
-  const roky = [1, 2, 3], ted = dalsiRok(m);
+  const ted = st.rozpracovano.rok, roky = [1, 2, 3].filter(i => !planRoku(m, ted - i));
   return `<h2>Kam budeš sázet?</h2><div class="formular ${vlastni(m) ? 'vlastni' : ''}"><div>
 <div class="skupina"><div class="volby">${Object.entries(TYPY).map(([k, n]) => `<button class="volba" data-a="nastav" data-pole="typ" data-v="${k}" aria-pressed="${m.typ === k}"><svg class="kr" viewBox="0 0 64 64" aria-hidden="true">${MISTA[k]}</svg><b>${n}</b></button>`).join('')}</div>
 <div class="pole"><label for="p-nazev">Jméno místa</label><input id="p-nazev" data-pole="nazev" maxlength="40" value="${e(m.nazev)}" placeholder="${TYPY[m.typ]}"></div></div>
@@ -333,7 +359,7 @@ ${m.typ === 'nadoby' ? '' : `<fieldset class="skupina"><legend>Kudy povedou ${m.
 <fieldset class="skupina"><legend>Kolik tam svítí slunce?</legend><div class="volby uzke">${volba('slunce', 3, '<span><b>Plné slunce</b>6 a víc hodin denně</span>')}${volba('slunce', 2, '<span><b>Polostín</b>3 až 6 hodin</span>')}${volba('slunce', 1, '<span><b>Stín</b>míň než 3 hodiny</span>')}</div></fieldset>
 <fieldset class="skupina"><legend>Kde je na plánku sever?</legend><div class="stitky">${[['nahore', 'nahoře'], ['vpravo', 'vpravo'], ['dole', 'dole'], ['vlevo', 'vlevo']].map(([k, n]) => `<button data-a="nastav" data-pole="sever" data-v="${k}" aria-pressed="${m.sever === k}">${n}</button>`).join('')}</div><p class="male">Kompas máš v mobilu. V poledne svítí slunce z jihu, tedy z opačné strany.</p></fieldset>
 <div class="skupina"><div class="dvoj" style="align-items:start"><div class="pole"><label for="p-obec">Obec</label><div class="radek" style="flex-wrap:nowrap"><input id="p-obec" value="${e(m.obec)}" autocomplete="off"><button data-a="hledej-obec">Najít</button></div></div>${cisloPole('p-vyska', 'Nadmořská výška (m)', 'vyska', m.vyska, 100, 1200)}</div><div id="obce"></div><p class="male">Podle výšky se posunou termíny, podle obce se hlídá mráz.</p></div>
-${m.typ === 'sad' ? '' : `<details ${m.rucne && Object.values(m.rucne).some(x => x.length) ? 'open' : ''}><summary>Co tu rostlo minulé roky</summary><p class="male">Stejná čeleď by se na místo měla vrátit až za pár let. Tady stačí zhruba označit, co si pamatuješ.</p>${roky.map(i => `<fieldset class="skupina" style="margin-top:14px"><legend>${ted - i}</legend><div class="stitky">${[['lilkovite', 'rajčata, papriky, brambory'], ['tykvovite', 'okurky, cukety, dýně'], ['brukvovite', 'zelí, brokolice, kedlubny, ředkvičky'], ['mirikovite', 'mrkev, petržel, celer'], ['bobovite', 'hrách, fazole'], ['cibuloviny', 'cibule, česnek, pórek'], ['merlikovite', 'řepa, špenát']].map(([k, n]) => `<button data-a="rostlo" data-rok="${ted - i}" data-id="${k}" aria-pressed="${!!m.rucne?.[ted - i]?.includes(k)}">${n}</button>`).join('')}</div></fieldset>`).join('')}</details>`}
+${m.typ === 'sad' || !roky.length ? '' : `<details ${m.rucne && Object.values(m.rucne).some(x => x.length) ? 'open' : ''}><summary>Co tu rostlo minulé roky</summary><p class="male">Stejná čeleď by se na místo měla vrátit až za pár let. Tady stačí zhruba označit, co si pamatuješ.</p>${roky.map(i => `<fieldset class="skupina" style="margin-top:14px"><legend>${ted - i}</legend><div class="stitky">${[['lilkovite', 'rajčata, papriky, brambory'], ['tykvovite', 'okurky, cukety, dýně'], ['brukvovite', 'zelí, brokolice, kedlubny, ředkvičky'], ['mirikovite', 'mrkev, petržel, celer'], ['bobovite', 'hrách, fazole'], ['cibuloviny', 'cibule, česnek, pórek'], ['merlikovite', 'řepa, špenát']].map(([k, n]) => `<button data-a="rostlo" data-rok="${ted - i}" data-id="${k}" aria-pressed="${!!m.rucne?.[ted - i]?.includes(k)}">${n}</button>`).join('')}</div></fieldset>`).join('')}</details>`}
 </div><div class="nahled" id="nahled" ${vlastni(m) ? 'hidden' : ''}>${nahled(m)}</div></div>`;
 }
 // ---------- vlastní tvar ----------
@@ -398,7 +424,7 @@ async function naseptejUzemi(q) { try { const u = await najdiUzemi(q); ui.uzemi 
 
 const chcePesinky = m => m.typ !== 'sklenik' && (m.smer ? (m.smer === 'svisle' ? m.w : m.h) : Math.min(m.w, m.h)) > 150;
 const nahled = m => planek({ ...m, nazev: 'náhled' }, null);
-const krokRostliny = () => `<div><h2>Co chceš pěstovat?</h2><p class="male">Nahoře jsou rostliny, kterým se tu bude dařit nejlíp. Počet můžeš nechat na zápisníku.</p></div>${filtr()}<div class="herbar" id="karty">${karty()}</div>`;
+const krokRostliny = () => `<div><h2>Co chceš pěstovat v roce ${pr().rok}?</h2><p class="male">Nahoře jsou rostliny, kterým se tu bude dařit nejlíp. Počet můžeš nechat na zápisníku.</p></div>${filtr()}<div class="herbar" id="karty">${karty()}</div>`;
 const krokCil = r => `<h2>Na čem ti záleží nejvíc?</h2><div class="volby">${Object.entries(CILE).map(([k, x]) => `<button class="volba" data-a="cil" data-id="${k}" aria-pressed="${r.cil === k}"><span><b>${x.n}</b>${x.p}</span></button>`).join('')}</div>`;
 function krokNavrhy(r) {
   const n = ui.navrhy, pev = r.misto.pevne?.length || 0; if (!n) return '<h2>Počítám návrhy…</h2>';
@@ -408,14 +434,10 @@ function krokNavrhy(r) {
     return `<section class="navrh"><h3>${e(x.nazev)}</h3>${planek(r.misto, x)}<p>${Object.entries(k).map(([id, ks]) => `${ks}× ${e(male(R[id].n))}`).join(', ')}</p><ul class="odrazky">${x.proc.map(t => `<li>${e(t)}</li>`).join('')}</ul>
 ${x.chybi.length ? `<p class="pozn">Nevešlo se: ${x.chybi.map(q => `${e(male(R[q.id].n))}${q.je ? ` (${q.je} z ${q.chtel})` : ''}`).join(', ')}.</p>` : ''}${v.length ? `<p class="pozn">${v.slice(0, 3).map(q => e(q.text)).join(' ')}</p>` : ''}<button class="hlavni" data-a="vzit" data-i="${i}">Vybrat tenhle plán</button></section>`; }).join('')}</div>`;
 }
-// po uzavřené sezóně se plánuje až ta další
-const dalsiRok = m => Math.max(sezona(), ...(m.historie || []).filter(h => !h.rucne).map(h => h.rok + 1));
 function spocitej() {
   const r = st.rozpracovano; ui.navrhy = null; vykresli(true);
-  setTimeout(() => { if (pr() !== r || r.krok !== 4) return; ui.navrhy = navrhy(sHistorii(r.misto), Object.entries(r.vyber).map(([id, ks]) => ({ id, ks })), r.cil, dalsiRok(r.misto)); vykresli(); }, 30);
+  setTimeout(() => { if (pr() !== r || r.krok !== 4) return; r.misto.historie = historie(r.misto); ui.navrhy = navrhy(r.misto, Object.entries(r.vyber).map(([id, ks]) => ({ id, ks })), r.cil, r.rok); vykresli(); }, 30);
 }
-// ručně označené roky přidat k uzavřeným sezónám
-function sHistorii(m) { return { ...m, historie: [...(m.historie || []).filter(h => !h.rucne), ...Object.entries(m.rucne || {}).filter(([, x]) => x.length).map(([rok, celedi]) => ({ rok: +rok, celedi, rucne: true }))] }; }
 const MEZE = { w: [40, 1000], h: [40, 1000], hloubka: [8, 120], vyska: [100, 1200], prumer: [8, 120], delka: [20, 300], sirka: [10, 120], pocet: [1, 20] };
 const mez = (k, v, sad) => { const [a, b] = sad && (k === 'w' || k === 'h') ? [300, 10000] : MEZE[k]; return Math.min(b, Math.max(a, Math.round(+v) || a)); };
 
@@ -423,8 +445,8 @@ const mez = (k, v, sad) => { const [a, b] = sad && (k === 'w' || k === 'h') ? [3
 function otevri(html) { okno.innerHTML = `<div class="okno">${html}</div>`; if (!okno.open) okno.showModal(); okno.scrollTop = 0; }
 const zavri = () => okno.open && okno.close();
 const hlavicka = (n, obr = '', pod = '') => `<div class="okno-h ${obr ? '' : 'bez'}">${obr}<div><h2 id="okno-n">${n}</h2>${pod}</div><button data-a="zavri">Zavřít</button></div>`;
-function detail(id) {
-  const p = R[id], strom = p.druh === 'strom', m0 = pr()?.misto || misto() || noveMisto(), m = patri(p, m0) ? m0 : { ...noveMisto(), typ: strom ? 'sad' : 'zahon', vyska: m0.vyska }, rok = m.plan?.rok || sezona(), slovo = (n, a) => a[n - 1], t = terminy(id, m, rok, m.plan?.zalozeno || iso(new Date()));
+function detail(id, vRoce) {
+  const p = R[id], strom = p.druh === 'strom', m1 = pr()?.misto || misto() || noveMisto(), m0 = m1.plan && planRoku(m1, vRoce) ? pohledRoku(m1, vRoce) : m1, m = patri(p, m0) ? m0 : { ...noveMisto(), typ: strom ? 'sad' : 'zahon', vyska: m0.vyska }, rok = m.plan?.rok || pr()?.rok || sezona(), slovo = (n, a) => a[n - 1], t = terminy(id, m, rok, m.plan?.zalozeno || iso(new Date()));
   otevri(`${hlavicka(e(p.n), obrazek(id), `<i>${e(p.lat)}</i>, ${CELEDI[p.celed]}`)}
 <dl class="fakta">${[['Rozestup', roz(p, m) + (p.velky && m.vzrust !== 'velky' ? `, větší tvary ${roz({ ...p, ...p.velky, velky: null }, m)}` : '')], p.kat === 'bylina' && ['Hloubka', p.hloubka ? `${String(p.hloubka).replace('.', ',')} cm` : 'na povrch'], ['Světlo', slovo(p.slunce, ['snese stín', 'stačí polostín', 'plné slunce'])], ['Zálivka', slovo(p.voda, ['málo', 'středně', 'hodně'])], ['Výška', `asi ${delka(mira(p, m).v)}`], p.kat !== 'bylina' && p.sklizen && ['Opylení', p.opyl ? 'chce druhou odrůdu' : 'většinou samosprašná'], t.kvet && ['Kvete', rozmezi(...t.kvet)], p.plodi && ['První úroda', `asi za ${mn(p.plodi, 'rok', 'roky', 'let')}`], !strom && ['Nádoba', `od ${c(p.l)} l${p.per > 1 ? ` na ${p.per} ks` : ''}`], p.kat === 'bylina' && ['Skleník', ['nehodí se', 'může být', 'výborné místo'][p.sklenik]], p.trvalka ? ['Vydrží', `${p.kat === 'bylina' ? 'kolem' : 'aspoň'} ${mn(p.trvalka, 'rok', p.kat === 'bylina' ? 'let' : 'roky', 'let')}`] : ['Zpět na místo', p.odstup === 1 ? 'po roce' : `po ${p.odstup} letech`]].filter(Boolean).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
 <div><h3>Krok za krokem</h3><p class="male">Pro ${e(m.nazev || TYPY[m.typ])}, sezóna ${rok}</p></div><ol class="postup">${postup(id, m, rok, m.plan?.zalozeno || iso(new Date())).map(([a, b]) => `<li><b>${a}.</b> ${e(b)}</li>`).join('')}</ol>
@@ -440,7 +462,8 @@ function oknoUctu() {
 function potvrd(nadpis, text, tlac, f) { otevri(`${hlavicka(nadpis)}<p>${text}</p><div class="radek"><button class="hlavni" data-a="ano">${tlac}</button><button data-a="zavri">Nechat být</button></div>`); ui.ano = f; }
 
 // ---------- účet ----------
-const prevezmi = d => { st = { ...st, mista: d.mista, denik: d.denik, aktivni: d.aktivni, verze: 1, neulozeno: false }; if (!st.mista.length) { st.mista = [ukazka()]; } ui.zpet = []; ui.vpred = []; ui.vybrana = null; };
+const prevezmi = d => { st = { ...st, mista: d.mista, denik: d.denik, aktivni: d.aktivni, verze: 1, neulozeno: false }; if (!st.mista.length) { st.mista = [ukazka()]; } st.mista.forEach(priprav); zapomen(); ui.roky = false; };
+const priprav = m => { for (const p of vsechnyPlany(m)) p.rostliny = p.rostliny.filter(r => R[r.id]); novyDen(preved(m)); };
 let syncBezi = false;
 async function synchronizuj(potichu, silou) {
   if (!ucet.kdo || syncBezi) return; syncBezi = true;
@@ -462,10 +485,10 @@ const AKCE = {
   domu: () => jdi('domu'),
   pokracovat() { ui.navrhy = null; jdi('navrh'); },
   zahodit() { const r = st.rozpracovano; st.rozpracovano = null; uloz(st); vykresli(true); zprava('Návrh je zahozený.', ['Vrátit', () => { st.rozpracovano = r; uloz(st); vykresli(); }]); },
-  misto: d => { const jiny = st.aktivni !== d.id; st.aktivni = d.id; if (jiny) Object.assign(ui, { navod: null, vybrana: null, druh: null, zpet: [], vpred: [], zvetseni: 1, tri: false }); uloz(st); jdi(['tyden', 'kalendar'].includes(stranka()) ? stranka() : 'planek'); },
+  misto: d => { const jiny = st.aktivni !== d.id; st.aktivni = d.id; if (jiny) Object.assign(ui, { navod: null, vybrana: null, druh: null, zpet: [], vpred: [], zvetseni: 1, tri: false, roky: false }); uloz(st); jdi(['tyden', 'kalendar'].includes(stranka()) ? stranka() : 'planek'); },
   nove() { const r = st.rozpracovano; if (r?.novy && Object.keys(r.vyber).length && !pr()) potvrd('Zahodit rozdělaný návrh?', 'Máš rozdělané jiné místo. Když začneš nové, ztratí se.', 'Začít nové', AKCE['nove-hned']); else AKCE['nove-hned'](); },
-  'nove-hned'() { const p = misto(), m = noveMisto(); if (p && !p.ukazka) Object.assign(m, { obec: p.obec, lat: p.lat, lon: p.lon, vyska: p.vyska }); st.rozpracovano = { krok: 1, misto: m, vyber: {}, cil: 'pestrost', novy: true }; uloz(st); jdi('navrh'); },
-  planovat(d) { const m = misto(), v = {}, pevne = trvale(m), stoji = new Set(pevne.map(x => x.id)), pryc = new Set(m.plan?.odebrano); for (const x of m.vyber || []) if (!stoji.has(x.id) && !pryc.has(x.id)) v[x.id] = x.ks; ui.navrhy = null; st.rozpracovano = { krok: +d.krok || (m.ukazka ? 1 : 2), misto: { ...kopie(m), plan: null, pevne }, vyber: v, cil: m.cil || 'pestrost' }; uloz(st); jdi('navrh'); },
+  'nove-hned'() { const p = misto(), m = noveMisto(); if (p && !p.ukazka) Object.assign(m, { obec: p.obec, lat: p.lat, lon: p.lon, vyska: p.vyska }); st.rozpracovano = { krok: 1, rok: sezona(), misto: m, vyber: {}, cil: 'pestrost', novy: true }; uloz(st); jdi('navrh'); },
+  planovat(d) { const m = misto(), v = {}, pevne = trvale(m), stoji = new Set(pevne.map(x => x.id)), pryc = new Set(m.plan?.odebrano); for (const x of m.vyber || []) if (!stoji.has(x.id) && !pryc.has(x.id)) v[x.id] = x.ks; ui.navrhy = null; st.rozpracovano = { krok: +d.krok || (m.ukazka ? 1 : 2), rok: m.plan.rok, misto: { ...kopie(m), plan: null, pevne }, vyber: v, cil: m.cil || 'pestrost' }; uloz(st); jdi('navrh'); },
   zrusit() { const novy = st.rozpracovano.novy; st.rozpracovano = null; uloz(st); jdi(novy ? 'domu' : 'planek'); },
   nevybrat() { const r = pr(), stare = r.vyber; r.vyber = {}; obnovKarty('#hledat'); zprava('Výběr je zrušený.', ['Vrátit', () => { if (pr() === r) { r.vyber = stare; obnovKarty('#hledat'); } }]); },
   krok(d) { const r = st.rozpracovano; r.krok += +d.k; ui.hledat = ''; ui.filtr = 'vse'; uloz(st); if (r.krok === 4) spocitej(); else vykresli(true); },
@@ -512,11 +535,12 @@ const AKCE = {
   cil(d) { st.rozpracovano.cil = d.id; uloz(st); document.querySelectorAll('[data-a=cil]').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === d.id)); },
   vzit(d) {
     const r = st.rozpracovano, n = ui.navrhy[+d.i], i = st.mista.findIndex(m => m.id === r.misto.id), stare = st.mista[i], tvar = x => JSON.stringify([x.w, x.h, x.typ, x.typ === 'nadoby' && x.nadoby, x.pesinky, x.obrys, x.diry]);
-    const m = { ...sHistorii(r.misto), nazev: r.misto.nazev.trim() || TYPY[r.misto.typ], plan: { ...plan(n), zalozeno: iso(new Date()) }, vyber: Object.entries(r.vyber).map(([id, ks]) => ({ id, ks })), cil: r.cil };
+    const byl = stare && planRoku(stare, r.rok), plany = stare ? prepni(kopie(stare), r.rok).plany : {};
+    const m = { ...r.misto, plany, nazev: r.misto.nazev.trim() || TYPY[r.misto.typ], plan: { ...plan(n), zalozeno: zalozeno(r.rok), ...(byl?.vykopane && { vykopane: byl.vykopane }) }, vyber: Object.entries(r.vyber).map(([id, ks]) => ({ id, ks })), cil: r.cil };
     delete m.pevne; if (m.typ === 'sad' && m.stojiUz) for (const x of m.plan.rostliny) if (R[x.id].kat !== 'bylina') x.rok ??= m.plan.rok - 10;
     if (m.ukazka) { delete m.ukazka; m.id = noveId(); if (m.nazev === 'Ukázkový záhon') m.nazev = TYPY[m.typ]; }
     if (i >= 0 && !r.misto.ukazka) st.mista[i] = m; else st.mista = [...st.mista.filter(x => !x.ukazka), m];
-    st.aktivni = m.id; st.rozpracovano = null; Object.assign(ui, { vybrana: null, druh: null, navod: null, tri: false, zvetseni: 1, zpet: stare?.plan && !r.misto.ukazka && tvar(stare) === tvar(m) ? [snimek(stare)] : [], vpred: [] });
+    st.aktivni = m.id; st.rozpracovano = null; Object.assign(ui, { vybrana: null, druh: null, navod: null, tri: false, zvetseni: 1, roky: false, zpet: stare?.plan?.rok === r.rok && !r.misto.ukazka && tvar(stare) === tvar(m) ? [snimek(stare)] : [], vpred: [] });
     zmena(); jdi('planek'); zprava('Plán je uložený.');
   },
   pohled(d) { ui.tri = d.v === '3'; if (ui.tri) { const n = new Date(); ui.mesic = misto().plan.rok === n.getFullYear() && n.getMonth() >= 4 ? Math.min(9, n.getMonth()) : 6; } vykresli(); },
@@ -537,23 +561,33 @@ const AKCE = {
   },
   'odebrat-vse'() { const n = misto().plan.rostliny.length; if (!n) return; uprav(p => { p.odebrano = [...new Set([...(p.odebrano || []), ...p.rostliny.map(x => x.id), ...(misto().vyber || []).map(x => x.id)])]; p.rostliny = []; ui.vybrana = ui.druh = null; }); zprava('Všechny rostliny jsou odebrané.', ['Vrátit', AKCE.zpet]); },
   'odebrat-druh'(d) { uprav(p => { p.rostliny = p.rostliny.filter(x => x.id !== d.id); p.odebrano = [...new Set([...(p.odebrano || []), d.id])]; ui.vybrana = ui.druh = null; }); zprava(`${R[d.id].n}: odebráno.`, ['Vrátit', AKCE.zpet]); },
-  odebrat() { const i = ui.vybrana; uprav(p => { const [r] = p.rostliny.splice(i, 1); if (r.popis) { const d = p.rostliny.find(x => x.id === r.id); if (d) d.popis = true; } ui.vybrana = null; }); zprava('Odebráno.', ['Vrátit', AKCE.zpet]); },
+  odebrat() { const i = ui.vybrana, byla = misto().plan.rostliny[i]; uprav(p => { const [r] = p.rostliny.splice(i, 1); if (r.popis) { const d = p.rostliny.find(x => x.id === r.id); if (d) d.popis = true; } ui.vybrana = null; }); zprava(byla.z ? `${R[byla.id].n}: od roku ${misto().plan.rok} tu už není.` : 'Odebráno.', ['Vrátit', AKCE.zpet]); },
   zpet() { const m = misto(); if (!ui.zpet.length || !m?.plan || pr() || ui.navod) return; ui.vpred.push(snimek(m)); nahraj(m, ui.zpet.pop()); },
   vpred() { const m = misto(); if (!ui.vpred.length) return; ui.zpet.push(snimek(m)); nahraj(m, ui.vpred.pop()); },
   pridat() { otevri(`${hlavicka('Přidat rostlinu')}<input type="search" id="hledat-pridat" placeholder="Najít rostlinu" aria-label="Najít rostlinu"><div class="herbar" id="pridat-karty" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))">${kartyPridat('')}</div>`); },
   'vic-karet'() { const n = ui.karet; ui.karet += DAVKA; $('#karty').innerHTML = karty(); document.querySelectorAll('#karty .rostlina>button:first-child')[n]?.focus({ preventScroll: true }); },
   pridej(d) { zavri(); let plno; uprav((p, m) => { const { plno: x, ...r } = volneMisto(m, p, d.id); plno = x; p.rostliny.push(r); p.odebrano = (p.odebrano || []).filter(x => x !== d.id); ui.vybrana = p.rostliny.length - 1; ui.druh = null; if (!(m.vyber ||= []).some(v => v.id === d.id)) m.vyber.push({ id: d.id, ks: null }); }); zprava(plno ? 'Volné místo už není, rostlina se překrývá. Přetáhni ji.' : `${R[d.id].n}: přidáno na volné místo.`, ['Vrátit', AKCE.zpet]); },
-  detail: d => detail(d.id), ucet: oknoUctu, zavri,
+  detail(d, b) { const x = b.closest('.ukol')?.querySelector('[data-misto]'); if (x && x.dataset.misto !== misto()?.id) { st.aktivni = x.dataset.misto; zapomen(); } detail(d.id, +d.rok); }, ucet: oknoUctu, zavri,
   ano() { const f = ui.ano; zavri(); f?.(); },
   'z-uctu'() { const v = ui.zUctu; zavri(); prevezmi(v.data); st.sync = v.videno; uloz(st); vykresli(true); },
-  uzavrit() { const m = misto(); potvrd(`Uzavřít sezónu ${m.plan.rok}?`, trvalky(m).length ? 'Plán se uloží do historie. Stromy, keře a další trvalky zůstanou na svém místě, zbytek se uvolní.' : 'Plán se uloží do historie a místo se uvolní pro další návrh.', 'Uzavřít', () => { const zustane = trvalky(m).map(x => ({ ...x, rok: x.rok ?? m.plan.rok })), stary = m.plan; m.historie = [...(m.historie || []), { rok: m.plan.rok, rostliny: m.plan.rostliny.filter(x => !R[x.id].trvalka).map(({ id, x, y, w, h }) => ({ id, x, y, w, h })) }]; m.plan = zustane.length ? { nazev: 'Pokračování', cil: stary.cil, rok: stary.rok + 1, rostliny: zustane, naslednost: [], zalozeno: iso(new Date()) } : null; m.hotovo = {}; m.vyber = (m.vyber || []).filter(x => !R[x.id].trvalka); ui.zpet = []; ui.vpred = []; zmena(); vykresli(true); }); },
-  'smazat-misto'() { const m = misto(); potvrd(`Smazat „${e(m.nazev)}“?`, 'Zmizí i plán a historie tohoto místa. Deník zůstane.', 'Smazat', () => { const i = st.mista.indexOf(m); st.mista.splice(i, 1); st.aktivni = null; ui.zpet = []; ui.vpred = []; ui.vybrana = null; zmena(); jdi('domu'); zprava('Místo je smazané.', ['Vrátit', () => { st.mista.splice(i, 0, m); st.aktivni = m.id; zmena(); vykresli(); }]); }); },
+  rok(d) { const m = misto(); ui.roky = false; zapomen(); prepni(m, +d.rok); zmena(); vykresli(); $(`[data-a=rok][data-rok="${d.rok}"]`)?.focus({ preventScroll: true }); },
+  roky() { ui.roky = !ui.roky; zapomen(); vykresli(); $('[data-a=roky]')?.focus({ preventScroll: true }); },
+  'novy-rok'(d) {
+    const m = misto(), k = +d.k, rok = volnyRok(m, k), z = zdroj(m, rok), trv = novyRokTrvalky(m, rok);
+    if (!jednolete(z).length) return novyRok('nacisto', k);
+    const v = (jak, n, p) => `<button class="volba" data-a="zaloz-rok" data-jak="${jak}" data-k="${k}"><span><b>${n}</b>${p}</span></button>`;
+    otevri(`${hlavicka(k > 0 ? `Plán na rok ${rok}` : `Co tu rostlo v roce ${rok}?`)}<div class="volby" style="grid-template-columns:1fr">${k > 0 ? v('stridat', `Vystřídat oproti roku ${z.rok}`, 'Stejné rostliny, ale na jiných místech, aby si půda odpočinula.') : ''}${v('nacisto', k > 0 ? 'Začít načisto' : 'Zakreslím to', `${k > 0 ? 'Prázdné místo' : 'Otevře se prázdné místo'}, rostliny si přidáš.${trv ? ' Stromy a trvalky zůstanou.' : ''}`)}${v('stejne', `Zkopírovat rok ${z.rok}`, 'Úplně stejné uspořádání, které si upravíš.')}</div>${k > 0 ? '<p class="popisek">Nebo rovnou víc let, každý rok vystřídaně</p><div class="stitky"><button data-a="zaloz-rok" data-jak="stridat" data-k="1" data-kolik="3">3 roky</button><button data-a="zaloz-rok" data-jak="stridat" data-k="1" data-kolik="5">5 let</button></div>' : ''}`);
+  },
+  'zaloz-rok': d => novyRok(d.jak, +d.k, +d.kolik || 1),
+  'smazat-rok'() { const m = misto(), rok = m.plan.rok; potvrd(`Smazat rok ${rok}?`, 'Zmizí jen uspořádání tohoto roku. Ostatní roky zůstanou.', 'Smazat', () => { const pred = kopie(m); zapomen(); smazRok(m, rok); zmena(); vykresli(true); zprava(`Rok ${rok} je smazaný.`, ['Vrátit', () => { st.mista[st.mista.indexOf(m)] = pred; zapomen(); zmena(); vykresli(); }]); }); },
+  'smazat-misto'() { const m = misto(); potvrd(`Smazat „${e(m.nazev)}“?`, 'Zmizí i plány všech let tohoto místa. Deník zůstane.', 'Smazat', () => { const i = st.mista.indexOf(m); st.mista.splice(i, 1); st.aktivni = null; ui.zpet = []; ui.vpred = []; ui.vybrana = null; zmena(); jdi('domu'); zprava('Místo je smazané.', ['Vrátit', () => { st.mista.splice(i, 0, m); st.aktivni = m.id; zmena(); vykresli(); }]); }); },
   'smazat-zapis'(d) { const i = st.denik.findIndex(z => z.id === d.id), [z] = st.denik.splice(i, 1); zmena(); vykresli(); zprava('Zápis je smazaný.', ['Vrátit', () => { st.denik.push(z); zmena(); vykresli(); }]); },
   async kopirovat() { const t = $('#zaloha'); t.value = JSON.stringify(obsah(st)); try { await navigator.clipboard.writeText(t.value); zpravaVOkne('Záloha je zkopírovaná.'); } catch { t.select(); zpravaVOkne('Text zálohy je označený, zkopíruj ho ručně.'); } },
-  obnovit() { let d; try { d = JSON.parse($('#zaloha').value); } catch { /* níž */ } if (!platny(d) || !d.mista.every(m => !m.plan || m.plan.rostliny.every(r => R[r.id]))) return zpravaVOkne('Tenhle text není platná záloha. Vlož ho prosím celý.'); potvrd('Nahradit současný zápisník?', `Záloha obsahuje: ${mn(d.mista.length, 'místo', 'místa', 'míst')} a ${mn(d.denik.length, 'zápis', 'zápisy', 'zápisů')} v deníku. Současný obsah se přepíše.`, 'Nahradit', () => { prevezmi(d); st.rozpracovano = null; zmena(); jdi('domu'); zprava('Zápisník je obnovený.'); }); },
+  obnovit() { let d; try { d = JSON.parse($('#zaloha').value); } catch { /* níž */ } if (!platny(d) || !d.mista.every(m => vsechnyPlany(m).every(p => p.rostliny.every(r => R[r.id])))) return zpravaVOkne('Tenhle text není platná záloha. Vlož ho prosím celý.'); potvrd('Nahradit současný zápisník?', `Záloha obsahuje: ${mn(d.mista.length, 'místo', 'místa', 'míst')} a ${mn(d.denik.length, 'zápis', 'zápisy', 'zápisů')} v deníku. Současný obsah se přepíše.`, 'Nahradit', () => { prevezmi(d); st.rozpracovano = null; zmena(); jdi('domu'); zprava('Zápisník je obnovený.'); }); },
   sync: () => synchronizuj(false),
   async odhlasit() { await ucet.odhlas(); st.sync = null; uloz(st); oknoUctu(); },
 };
+const novyRokTrvalky = (m, rok) => zdroj(m, rok).rostliny.some(x => R[x.id].trvalka);
 const trvalky = m => (m.plan?.rostliny || []).filter(x => R[x.id].trvalka);
 const trvale = m => trvalky(m).filter(x => (x.rok ?? m.plan.rok) < m.plan.rok); // už tu rostou, nesmí se hýbat
 const bezTvaru = m => { for (const k of ['obrys', 'rohy', 'diry', 'posun', 'severUhel']) delete m[k]; };
@@ -587,7 +621,7 @@ document.addEventListener('input', ev => {
 document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.id === 't-delka') { const m = st.rozpracovano.misto, v = +t.value * (m.typ === 'sad' ? 100 : 1); if (v >= 10) ulozTvar(delkaStrany(m.rohy, ui.strana, v)); }
-  else if (t.id === 'r-rok') { const i = ui.vybrana, rok = Math.min(misto().plan.rok, Math.max(1950, Math.round(+t.value) || misto().plan.rok)); uprav(p => { p.rostliny[i].rok = rok; }); }
+  else if (t.id === 'r-rok') { const m = misto(), i = ui.vybrana, u = m.plan.rostliny[i].u, kde = vsechnyPlany(m).filter(p => p.rostliny.some(r => r.u === u)), max = Math.min(...kde.map(p => p.rok)), rok = Math.min(max, Math.max(1950, Math.round(+t.value) || max)); uprav(() => { for (const p of kde) for (const r of p.rostliny) if (r.u === u) r.rok = rok; }); }
   else if (t.dataset.ukol) { const m = st.mista.find(x => x.id === t.dataset.misto); (m.hotovo ||= {}); if (t.checked) m.hotovo[t.dataset.ukol] = iso(new Date()); else delete m.hotovo[t.dataset.ukol]; t.closest('.ukol').classList.toggle('hot', t.checked); zmena(); }
   else if (t.dataset.pole && st.rozpracovano) {
     const m = st.rozpracovano.misto, k = t.dataset.pole;
@@ -647,7 +681,7 @@ let sirka = innerWidth, casR = 0;
 addEventListener('resize', () => { if (innerWidth === sirka) return; sirka = innerWidth; clearTimeout(casR); casR = setTimeout(() => { if (!scena && stranka() === 'planek' && $('#platno')) kresliPlanek(); }, 150); });
 
 // ---------- start ----------
-if (st.mista.some(m => m.plan?.rostliny.some(r => !R[r.id]))) for (const m of st.mista) if (m.plan) m.plan.rostliny = m.plan.rostliny.filter(r => R[r.id]);
+st.mista.forEach(priprav); if (st.rozpracovano) st.rozpracovano.rok ??= sezona();
 if (!st.mista.length && !st.denik.length && !st.rozpracovano && !st.navstiveno) { st.mista = [ukazka()]; st.aktivni = 'ukazka'; }
 st.navstiveno = true; uloz(st);
 if (pr()?.krok === 4) spocitej(); else vykresli();

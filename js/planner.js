@@ -504,7 +504,7 @@ export function kontrola(m, plan, iDobre = false) {
   for (const h of historieObdelniky(m, plan.rok)) rs.forEach((r, i) => {
     const p = R[r.id]; if (h.celed !== p.celed || h.pred >= p.odstup || p.trvalka) return;
     if (Math.abs(r.x - (h.x + h.w / 2)) < (r.w + h.w) / 2 - 3 && Math.abs(r.y - (h.y + h.h / 2)) < (r.h + h.h) / 2 - 3)
-      pridej('stridani', 2, `${p.n}: ${CELEDI[p.celed]} tu rostly ${h.pred === 0 ? 'loni' : h.pred === 1 ? 'předloni' : `před ${h.pred + 1} lety`}. Vrátit by se měly nejdřív po ${p.odstup} letech.`, [i]);
+      pridej('stridani', 2, `${p.n}: ${CELEDI[p.celed]} tu rostly v roce ${plan.rok - h.pred - 1}. Vrátit by se měly nejdřív po ${p.odstup} letech.`, [i]);
   });
   return out.sort((a, b) => b.vaha - a.vaha);
 }

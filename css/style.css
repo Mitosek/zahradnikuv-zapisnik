@@ -165,3 +165,8 @@ main{padding-bottom:30px}.lista #pocet{order:-1;width:100%;text-align:center}.li
 .kal-r{grid-template-columns:minmax(0,1fr);gap:2px}.mesice{font-size:14px}.kal-r.zahlavi>span:first-child{display:none}
 #zprava{bottom:78px}.okno-h{gap:10px}.okno-h .kr{width:64px;height:64px}.okno-h h2{font-size:26px;overflow-wrap:anywhere}.okno-h button{padding-inline:12px}.platno{max-height:62vh}}
 @media(prefers-reduced-motion:no-preference){#zprava:not(:empty){animation:n .18s ease-out}@keyframes n{from{opacity:0;transform:translate(-50%,8px)}}}
+/* roky */
+.roky{display:flex;gap:8px;overflow-x:auto;padding:4px;margin-inline:-4px;scrollbar-width:thin}
+.roky button{flex:none;padding-inline:14px}.roky button[aria-pressed=true]{background:var(--ink);color:var(--papir)}
+.roky .novy{border-style:dashed;font-weight:400}.roky .tise[aria-pressed=true]{text-decoration:none}
+.okno .popisek{margin-top:18px}

@@ -110,8 +110,10 @@ export function ukoly(m) {
   return out.sort((a, b) => a.od.localeCompare(b.od) || a.do.localeCompare(b.do));
 }
 
+// Úkoly ze všech let: česnek na příští rok se sází už letos na podzim.
+export const vsechnyPlany = m => [m.plan, ...Object.values(m.plany || {})].filter(Boolean);
 export function tyden(m, dnes = iso(new Date())) {
-  const konec = plusDny(dnes, 6), vse = ukoly(m), hot = m.hotovo || {};
+  const konec = plusDny(dnes, 6), vse = vsechnyPlany(m).flatMap(plan => ukoly({ ...m, plan })).sort((a, b) => a.od.localeCompare(b.od) || a.do.localeCompare(b.do)), hot = m.hotovo || {};
   const ted = vse.filter(u => u.od <= konec && u.do >= dnes);
   const zmeskane = vse.filter(u => !hot[u.klic] && u.do < dnes && u.do >= plusDny(dnes, -21) && ['doma', 'ven', 'sazba', 'rez'].includes(u.typ));
   const dalsi = vse.filter((u, i) => u.od > konec && u.typ !== 'pece' && vse.findIndex(x => x.typ === u.typ && x.id === u.id && x.od > konec) === i).slice(0, 6);
@@ -120,8 +122,8 @@ export function tyden(m, dnes = iso(new Date())) {
 }
 
 // Choulostivé rostliny, které jsou ten den venku
-export function vOhrozeni(m, den) {
-  if (!m.plan) return [];
+export function vOhrozeni(misto, den) {
+  const plan = vsechnyPlany(misto).find(p => p.rok === +den.slice(0, 4)), m = { ...misto, plan }; if (!plan) return [];
   return Object.keys(pocty(m.plan.rostliny)).filter(id => {
     const p = R[id]; if (!p.choulostive) return false;
     const t = terminy(id, m, m.plan.rok, m.plan.zalozeno); return zacatek({ ven: t.ven, sazba: t.sazba }, m.plan.rok) <= den && okraj(t, m.plan.rok)[1] >= den;

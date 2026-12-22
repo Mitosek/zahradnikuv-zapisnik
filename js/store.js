@@ -16,6 +16,7 @@ export function uloz(s) {
 }
 const TYPY = ['zahon', 'vyvyseny', 'sklenik', 'nadoby', 'sad'];
 const cislo = x => typeof x === 'number' && isFinite(x);
+const dobryPlan = p => Array.isArray(p.rostliny) && cislo(p.rok) && p.rostliny.every(r => r && typeof r.id === 'string' && [r.x, r.y, r.w, r.h].every(cislo));
 // Hlídá i zálohu vloženou ručně: špatná data nesmí rozbít celý zápisník.
 export function platny(s) {
   return !!s && s.verze === 1 && Array.isArray(s.mista) && Array.isArray(s.denik) && s.mista.every(m =>
@@ -23,7 +24,7 @@ export function platny(s) {
     && (m.typ === 'nadoby' ? Array.isArray(m.nadoby) && m.nadoby.length && m.nadoby.every(n => cislo(n.hloubka) && cislo(n.pocet) && (n.tvar === 'truhlik' ? cislo(n.delka) && cislo(n.sirka) : cislo(n.prumer))) : cislo(m.w) && cislo(m.h))
     && (!m.obrys || (Array.isArray(m.obrys) && m.obrys.length > 2 && [...m.obrys, ...(m.rohy || []), ...(m.diry || []).flat()].every(p => Array.isArray(p) && cislo(p[0]) && cislo(p[1]))))
     && (!m.severUhel || cislo(m.severUhel))
-    && (!m.plan || (Array.isArray(m.plan.rostliny) && cislo(m.plan.rok) && m.plan.rostliny.every(r => typeof r.id === 'string' && [r.x, r.y, r.w, r.h].every(cislo)))));
+    && (!m.plan || dobryPlan(m.plan)) && (!m.plany || (typeof m.plany === 'object' && Object.entries(m.plany).every(([rok, p]) => p && dobryPlan(p) && p.rok === +rok))));
 }
 // Co se posílá do účtu a do zálohy: bez ukázky a bez údajů o zařízení
 export const obsah = s => ({ verze: 1, mista: s.mista.filter(m => !m.ukazka), aktivni: s.aktivni, denik: s.denik });
