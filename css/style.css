@@ -131,7 +131,8 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 .osa{position:relative;height:46px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),var(--linka) calc(100%/12 - 1px) calc(100%/12))}
 .osa i{position:absolute;height:17px;border-radius:3px;top:4px;min-width:5px}.osa i.dole{top:25px}
 .osa .dnes{width:3px;min-width:0;height:100%;top:0;background:var(--repa);border-radius:0}
-.t-doma{background:#e3b33a}.t-ven{background:#c1783a}.t-sazba{background:#4f8a3c}.t-rez{background:#3f6f9e}.t-sklizen{background:var(--repa)}
+.t-doma{background:#e3b33a}.t-ven{background:#c1783a}.t-sazba{background:#4f8a3c}.t-rez{background:#3f6f9e}.t-sklizen{background:var(--repa)}.t-kvet{background:#8a63b8}
+.dalsi{grid-column:1/-1;text-align:center}#hledat-pridat{width:100%;margin-bottom:12px}
 .mesice{position:relative;height:28px;display:grid;grid-template-columns:repeat(12,1fr);font-size:16px;color:var(--ink2)}
 .klic{display:flex;flex-wrap:wrap;gap:6px 20px}.klic span::before{content:"";display:inline-block;width:20px;height:12px;border-radius:3px;margin-right:7px;background:var(--b)}
 

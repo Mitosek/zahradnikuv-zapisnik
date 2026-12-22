@@ -49,5 +49,5 @@ test('strom: první roky bez sklizně, vysazený už se nesází a řeže se', (
   assert.deepEqual([typy(s()).includes('sazba'), typy(s()).includes('sklizen'), typy(s()).includes('rez')], [true, false, false]);
   assert.deepEqual([typy(s(2025)).includes('sazba'), typy(s(2025)).includes('sklizen'), typy(s(2025)).includes('rez')], [false, false, true]);
   assert.ok(typy(s(2017)).includes('sklizen')); assert.equal(terminy('jablon', s(), 2027).prvni, 2030);
-  for (const p of ROSTLINY.filter(p => p.druh === 'strom')) assert.ok(postup(p.id, sad(), 2027, '2026-12-22').some(k => k[0] === 'Řez'), p.id);
+  for (const p of ROSTLINY.filter(p => p.druh === 'strom' && p.rez)) assert.ok(postup(p.id, sad(), 2027, '2026-12-22').some(k => k[0] === 'Řez'), p.id);
 });

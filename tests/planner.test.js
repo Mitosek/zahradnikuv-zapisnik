@@ -1,17 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ROSTLINY, R, vztah, ZDROJE } from '../js/plants.js';
+import { ROSTLINY, R, vztah, ZDROJE, CELEDI } from '../js/plants.js';
+import { kresba } from '../js/art.js';
 import { navrhy, plochy, kontrola, pocty, CILE, volneMisto, vhodnost } from '../js/planner.js';
 
 const zahon = o => ({ typ: 'zahon', w: 300, h: 120, slunce: 3, sever: 'nahore', vyska: 300, ...o });
 const v = (...ids) => ids.map(i => Array.isArray(i) ? { id: i[0], ks: i[1] } : { id: i, ks: null });
 
+test('100 bylin, 100 keřů a 100 stromů, každý jednou a s kresbou', () => {
+  for (const k of ['bylina', 'ker', 'strom']) assert.equal(ROSTLINY.filter(p => p.kat === k).length, 100, k);
+  assert.equal(new Set(ROSTLINY.map(p => p.id)).size, 300); assert.equal(new Set(ROSTLINY.map(p => p.n)).size, 300);
+  for (const p of ROSTLINY) { const s = kresba(p.id); assert.ok(s.length > 200 && !/undefined|NaN/.test(s), p.id); }
+});
 test('data jsou úplná', () => {
   for (const p of ROSTLINY) {
     assert.ok(p.r > 0 && p.b > 0 && p.v > 0 && p.l > 0 && p.hl > 0, p.id);
-    assert.ok(p.sazba || p.ven, p.id); assert.ok(p.zdroje.length && p.zdroje.every(z => ZDROJE[z]), p.id);
+    assert.ok(p.sazba || p.ven, p.id); assert.ok((p.obecne || p.zdroje.length) && p.zdroje.every(z => ZDROJE[z]), p.id); assert.ok(p.pece && p.vysad && (!p.sklizen || p.sber) && CELEDI[p.celed], p.id);
     assert.ok(!p.doma || p.sazba, p.id);
-    for (const k of ['doma', 'ven', 'sazba', 'podzim', 'sklizen']) if (p[k]) assert.ok(p[k][0] < p[k][1], p.id + k);
+    for (const k of ['doma', 'ven', 'sazba', 'podzim', 'sklizen', 'kvet', 'rez']) if (p[k]) assert.ok(p[k][0] < p[k][1], p.id + k);
   }
   assert.equal(vztah('rajce', 'brambory').body, -3); assert.equal(vztah('brambory', 'rajce').body, -3);
 });

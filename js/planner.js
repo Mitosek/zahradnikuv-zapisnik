@@ -1,7 +1,7 @@
 // Výpočet plánku. Bez DOM, dá se testovat v Node.
 // Souřadnice plánku: cm, x doprava, y dolů. Při skládání se plocha otočí tak,
 // aby sever byl nahoře: u = napříč, v = od severu k jihu.
-import { R, vztah, CELEDI, PREDPLODINY, NASLEDNE, doSadu } from './plants.js';
+import { R, vztah, CELEDI, PREDPLODINY, NASLEDNE, doSadu, male } from './plants.js';
 
 import { useky, uvnitr, obsahObrysu, sDirami } from './tvar.js';
 
@@ -11,7 +11,7 @@ export const CILE = {
   pestrost: { n: 'Co nejpestřejší', p: 'Od všeho trochu a sklizeň rozložená přes celou sezónu.' },
   sousede: { n: 'Nejlepší sousedé', p: 'Vedle sebe dá hlavně to, co se tradičně snáší.' },
 };
-export const TYPY = { zahon: 'Záhon', vyvyseny: 'Vyvýšený záhon', sklenik: 'Skleník', nadoby: 'Květináče a truhlíky', sad: 'Sad' };
+export const TYPY = { zahon: 'Záhon', vyvyseny: 'Vyvýšený záhon', sklenik: 'Skleník', nadoby: 'Květináče a truhlíky', sad: 'Sad a okrasná zahrada' };
 
 // Rozestupy a výška na daném místě: stromy v sadu jsou zákrsky, nebo větší tvary.
 export const mira = (p, m) => p.velky && m.vzrust === 'velky' ? p.velky : p;
@@ -113,7 +113,7 @@ export function vhodnost(p, m) {
     if (!z.some(n => n.l >= p.l * 0.95 && n.hl >= p.hl)) proti.push(`potřebuje nádobu aspoň ${cislo(p.l)} l a ${p.hl} cm hlubokou`);
   } else {
     if (p.samotna) proti.push('v záhonu se nekontrolovaně rozroste, dej ji do květináče');
-    if (p.kysela) proti.push('potřebuje kyselou půdu, jistější je velká nádoba');
+    if (p.kysela) (p.obecne ? pozor : proti).push(p.obecne ? 'chce kyselou půdu, přidej rašelinový substrát' : 'potřebuje kyselou půdu, jistější je velká nádoba');
     if (m.typ === 'vyvyseny' && m.hloubka < p.hl) pozor.push(`chce aspoň ${p.hl} cm zeminy`);
     if (!plochy(m).zony.some(z => (z.w >= r * 0.8 && z.h >= b * 0.55) || (z.h >= r * 0.8 && z.w >= b * 0.55))) proti.push('na tohle místo je moc velká');
   }
@@ -211,7 +211,8 @@ function body(s, styl, hist) {
 
 // ---------- množství ----------
 const policek = (p, ks) => Math.max(1, Math.round(ks / p.per));
-const delkaSklizne = p => (den(p.sklizen[1]) - den(p.sklizen[0]));
+const okno = p => p.sklizen || p.kvet || ['05-01', '06-30'];
+const delkaSklizne = p => (den(okno(p)[1]) - den(okno(p)[0]));
 const den = s => { const [m, d] = s.split('-').map(Number); return (m - 1) * 30.4 + d; };
 const VAHA = {
   uroda: p => p.uroda ** 1.6,
@@ -228,7 +229,7 @@ function polozky(vyber, zony, V, m, A) {
     // velká rostlina na úzkém záhonu smí přesahovat přes kraj
     const nejsirsi = Math.max(...zony.map(z => z.du)), nejdelsi = Math.max(...zony.map(z => z.dv));
     if (du > nejsirsi) du = nejsirsi; if (dv > nejdelsi) dv = nejdelsi;
-    return { id, p, ks, du, dv, vaha: VAHA[V.podil](p) * (p.druh === 'bylinka' || p.id === 'redkvicka' || ker ? 0.35 : 1), n: 1, cil: ks ? policek(p, ks) : 1, strop: ks ? policek(p, ks) : (p.max || (ker ? 10 : 9999)) };
+    return { id, p, ks, du, dv, vaha: VAHA[V.podil](p) * (p.druh === 'bylinka' || p.druh === 'kvetina' || p.id === 'redkvicka' || ker ? 0.35 : 1), n: 1, cil: ks ? policek(p, ks) : 1, strop: ks ? policek(p, ks) : (p.max || (ker ? 10 : 9999)) };
   });
   const pevne = e.filter(x => x.ks).reduce((s, x) => s + x.cil * x.du * x.dv, 0);
   const volne = e.filter(x => !x.ks), sv = volne.reduce((s, x) => s + x.vaha, 0);
@@ -381,7 +382,7 @@ export function naslednost(rostliny, vyber, m) {
   const mam = new Set(vyber.map(v => v.id)), out = [];
   for (const id of new Set(rostliny.map(r => r.id))) {
     const p = R[id]; if (p.trvalka) continue;
-    const zacatek = (p.sazba || p.ven)[0], konec = p.sklizen[1];
+    const zacatek = (p.sazba || p.ven)[0], konec = okno(p)[1];
     const vyberZ = (sez, ok) => sez.filter(ok).sort((a, b) => mam.has(b) - mam.has(a))[0];
     if (zacatek >= '05-10' && m.slunce > 1) {
       const q = vyberZ(PREDPLODINY, q => R[q].celed !== p.celed && !(vztah(q, id)?.body < 0));
@@ -438,7 +439,7 @@ export function pocty(rostliny) {
 
 function proc(m, plan, V, x, vynechano) {
   const t = [], ids = Object.keys(pocty(plan.rostliny));
-  const vys = ids.filter(i => R[i].v >= 120).map(i => R[i].n.toLowerCase());
+  const vys = ids.filter(i => R[i].v >= 120).map(i => male(R[i].n));
   if (m.typ !== 'nadoby') {
     const chyby = kontrola(m, plan).filter(k => k.druh === 'stin').length;
     if (vys.length && ids.length > vys.length && !chyby) t.push(`Vysoké rostliny (${vys.join(', ')}) nikomu nestíní, stojí na severní straně nebo dost daleko.`);
@@ -448,7 +449,7 @@ function proc(m, plan, V, x, vynechano) {
   } else t.push(V === VARIANTY[plan.cil][0] ? 'Každý druh má vlastní nádobu, zálivka se hlídá snadno.' : 'Do větších nádob se vejde víc druhů, které se spolu snesou.');
   const dobre = new Set(kontrola(m, plan, true).filter(k => k.druh === 'dobry').map(k => k.text));
   if (dobre.size) t.push(`Dobré dvojice vedle sebe: ${[...dobre].slice(0, 3).join(', ')}.`);
-  if (vynechano.length) t.push(`Vynechává náročnější druhy: ${vynechano.map(i => R[i].n.toLowerCase()).join(', ')}.`);
+  if (vynechano.length) t.push(`Vynechává náročnější druhy: ${vynechano.map(i => male(R[i].n)).join(', ')}.`);
   if (plan.naslednost.length) t.push('Prázdné místo na jaře nebo po sklizni využije další plodina.');
   return t;
 }

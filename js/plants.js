@@ -11,6 +11,8 @@
 // sklenik   0 nehodí se, 1 půjde, 2 výborné
 // kontrola  co se nepodařilo doložit nebo kde se zdroje rozcházejí
 
+import { rozbal } from './katalog.js';
+
 export const ZDROJE = {
   rhs_rajce: ['RHS: rajčata', 'https://www.rhs.org.uk/vegetables/tomatoes/grow-your-own'],
   rhs_paprika: ['RHS: papriky', 'https://www.rhs.org.uk/vegetables/peppers/grow-your-own'],
@@ -424,6 +426,10 @@ export const ROSTLINY = [
     zdroje: ['orech_cz', 'orech_rez'], kontrola: ['Doba do první úrody, výška a životnost jsou obecné odhady, záleží na podnoži a odrůdě.', 'Rozestup je odhad. Semenáč plodí až po 10 až 15 letech, roubovaný dřív.'] }),
 ];
 
+ROSTLINY.push(...rozbal(P, CELEDI));
+// Skupina pro výběr: bylina, keř, nebo strom. Líska a ovocné keře mají vlastní podrobné záznamy výš.
+for (const p of ROSTLINY) p.kat = p.druh === 'ker' || ['maliny', 'rybiz', 'boruvka', 'liska'].includes(p.id) ? 'ker' : p.druh === 'strom' ? 'strom' : 'bylina';
+
 export const R = Object.fromEntries(ROSTLINY.map(p => [p.id, p]));
 
 // Rychlé plodiny vhodné před hlavní plodinou nebo po ní (viz zdroj srpen_cz).
@@ -460,5 +466,7 @@ for (const [a, b, body, duvod] of dvojice)
   }
 export const vztah = (a, b) => mapa.get(a + '|' + b) || null;
 
-// Co patří do sadu: stromy a ovocné keře. Všude jinde se stromy nenabízejí.
-export const doSadu = p => p.druh === 'strom' || ['maliny', 'rybiz', 'boruvka'].includes(p.id);
+// Do sadu a okrasné zahrady patří stromy a keře. Stromy se jinde nenabízejí.
+export const doSadu = p => p.kat !== 'bylina';
+// Malé počáteční písmeno uprostřed věty, jména odrůd zůstanou velká.
+export const male = n => n[0].toLowerCase() + n.slice(1);

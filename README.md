@@ -9,6 +9,7 @@ Na web se nahrávají soubory `index.html`, `css`, `js`, `fonts` a `vendor`.
 
 ## Kde co je
 - `js/plants.js`: rostliny, zdroje, sousedé. Po změně spusť `node docs/kontrola.mjs`.
+- `js/katalog.js`: dalších 257 druhů v úsporných řádcích, dohromady 100 bylin, 100 keřů a 100 stromů
 - `js/planner.js`: rozmístění a kontrola plánu
 - `js/calendar.js`: termíny, postupy, úkoly
 - `js/view3d.js`: 3D pohled

@@ -8,11 +8,13 @@ test('posun podle výšky', () => { assert.equal(posun(300), 0); assert.equal(po
 test('okna jsou platná a navazují ve všech polohách', () => {
   for (const p of ROSTLINY) for (const typ of ['zahon', 'sklenik', 'nadoby']) for (const vyska of [150, 300, 500, 800]) {
     const t = terminy(p.id, m({ typ, vyska }), 2027, '2026-12-22');
-    for (const k of ['doma', 'ven', 'sazba', 'sklizen']) if (t[k]) assert.ok(t[k][0] < t[k][1], p.id + k);
+    for (const k of ['doma', 'ven', 'sazba', 'sklizen', 'kvet', 'rez']) if (t[k]) assert.ok(t[k][0] < t[k][1], p.id + k);
     if (t.doma) assert.ok(t.doma[0] < t.sazba[0], p.id);
-    assert.ok((t.sazba || t.ven)[0] < t.sklizen[0], p.id + vyska);
+    if (t.sklizen) assert.ok((t.sazba || t.ven)[0] < t.sklizen[0], p.id + vyska);
+    if (!p.trvalka && t.kvet) assert.ok((t.sazba || t.ven)[0] < t.kvet[0], p.id + vyska);
+    assert.doesNotThrow(() => ukoly(m({ typ, vyska, plan: { rok: 2027, zalozeno: '2026-12-22', rostliny: [{ id: p.id, x: 1, y: 1, w: 9, h: 9 }] } })), p.id);
     if (p.choulostive && p.sazba && !p.hlizy && typ === 'zahon' && vyska >= 300) assert.ok(t.sazba[0] >= '2027-05-10', p.id);
-    assert.ok(postup(p.id, m({ typ, vyska }), 2027, '2026-12-22').length >= 4);
+    assert.ok(postup(p.id, m({ typ, vyska }), 2027, '2026-12-22').length >= (p.kat === 'bylina' ? 4 : 3));
   }
 });
 test('česnek: v říjnu na podzim, v prosinci už na jaře', () => {
@@ -26,4 +28,9 @@ test('sezóna a úkoly', () => {
   assert.ok(tyden(x, '2027-03-15').jednou.some(a => a.typ === 'doma'));
   assert.deepEqual(vOhrozeni(x, '2027-05-25'), ['rajce']); assert.deepEqual(vOhrozeni(x, '2027-04-25'), []);
   assert.equal(plusDny('2027-03-27', 3), '2027-03-30');
+});
+test('cibule se po zmeškaném podzimu sází až další podzim a kvetou za rok', () => {
+  const pozde = terminy('tulipan', m(), 2027, '2026-12-22'), vcas = terminy('tulipan', m(), 2027, '2026-10-01');
+  assert.ok(pozde.sazba[0].startsWith('2027-1') || pozde.sazba[0].startsWith('2027-09')); assert.equal(pozde.prvni, 2028);
+  assert.ok(vcas.sazba[0].startsWith('2026')); assert.equal(vcas.prvni, undefined);
 });

@@ -2,7 +2,8 @@
 import { R } from './plants.js';
 import { plochy, mira } from './planner.js';
 import { orez } from './tvar.js';
-import { terminy, iso } from './calendar.js';
+import { terminy, iso, okraj } from './calendar.js';
+import { BARVY, LISTY } from './art.js';
 
 // Jak rostlinu poskládat: [tvar, barva, poloměr, výška středu 0–1, počet, rozptyl]
 const L = '#4f8a3c', T = '#35682c';
@@ -24,6 +25,25 @@ const STAVBA = {
   liska: [['listy', '#4f8a3c', .4, .5, 14, 1]],
 };
 const STEBLA = [['stebla', L, 7]];
+// Vlastní kresba bez modelu: květiny a zelenina, které se od svých příbuzných liší hlavně plodem nebo květem
+const kvet = (b, r, n, od = .85, listy = L) => [['stebla', listy, 7], ['koule', b, r, od, n, .6]];
+Object.assign(STAVBA, {
+  lilek: [['listy', L, .55, .55, 7, .8], plod('#4b2a63', .14, 4, .35)], chilli: [['listy', L, .5, .55, 7, .8], plod('#d0291f', .08, 10, .4)], patison: [STAVBA.cuketa[0], plod('#f2e6b4', .13, 3, .15)],
+  hokkaido: STAVBA.dyne, meloun_v: [STAVBA.dyne[0], ['koule', '#2f6b35', .14, .3, 3, .7]], meloun_c: [STAVBA.dyne[0], ['koule', '#d9b85e', .12, .3, 3, .7]], kukurice: [['tyc'], ['stebla', L, 9], ['koule', '#f2c531', .1, .5, 2, .3]],
+  kvetak: [['listy', '#5a8f55', .55, .4, 7, 1], ['koule', '#f8f1dc', .42, .7, 1, 0]], ruzickova: [['tyc'], ['listy', '#6f9f5a', .35, .5, 12, .4]], kaderavek: [['listy', '#2f6b45', .4, .6, 12, .9]], kapusta: [['koule', '#8fbb74', .6, .45, 1, 0], ['listy', '#3f7a4a', .5, .3, 6, .9]], pekinske: [['listy', '#a9cc6e', .55, .5, 6, .4]],
+  mangold: [['stebla', '#c9394b', 5], ['listy', T, .4, .7, 6, .8]], rebarbora: [['stebla', '#c93a4b', 6], ['listy', L, .5, .7, 7, 1]], bob: [['listy', L, .5, .5, 9, .6]], polnicek: [['listy', '#86b557', .5, .4, 6, .8]], batat: [['listy', L, .4, .4, 12, 1]],
+  slunecnice: [['tyc'], ['listy', L, .4, .45, 6, .7], ['koule', '#f2b91f', .5, .95, 1, 0]], hrachor: [['tyc'], ['listy', '#86b557', .6, .5, 8, .9], plod('#e78db0', .12, 9)],
+  tulipan: kvet('#d0312f', .3, 2), narcis: kvet('#f7d84a', .3, 2), krokus: kvet('#9a6cc0', .35, 2), snezenka: kvet('#fdfcf6', .25, 2), lilie: kvet('#f3a0ba', .3, 4, .75), kosatec: kvet('#7d52a6', .25, 4, .8, '#6f9f7a'), pivonka: [['listy', T, .55, .45, 8, .8], ['koule', '#e27aa4', .2, .8, 5, .9]], denivka: kvet('#ee9130', .2, 5), bohyska: [['listy', '#5f9a6a', .6, .4, 8, .9], ['koule', '#b9a2d6', .06, .9, 5, .4]],
+});
+function stavba(id) { // ostatní se skládají z popisu v katalogu
+  if (STAVBA[id]) return STAVBA[id];
+  const k = R[id].kresba; if (!k) return STEBLA;
+  const [b] = LISTY[k.list], f = BARVY[k.barva]?.[0], o = { k: [.05, 26], v: [.11, 10], h: [.15, 9], l: [.1, 14], p: [.05, 20], kvet: [.18, 6] }[k.ozdoba], ozdoba = o ? [['koule', f, o[0], k.ozdoba === 'kvet' && ['kop', 'kou', 'pom', 'okl', 'kla'].includes(k.tvar) ? .8 : .4, o[1], k.ozdoba === 'kvet' ? .75 : R[id].druh === 'strom' ? 1.1 : 1.05]] : [];
+  const telo = R[id].druh === 'strom' && !['kuz', 'slo'].includes(k.tvar) ? [['kmen'], ['listy', b, k.tvar === 'pre' ? .4 : .5, .5, 16, 1.3]]
+    : { kuz: [['kmen'], ['kuzel', b, 1, 0, 4, 0]], slo: [['kmen'], ['sloup', b, 1, 0, 1, 0]], jeh: [['sloup', b, 1, 0, 1, 0]], plo: [['kvadr', b, 1, 0, 1, 0]], lia: [['tyc'], ['listy', b, .4, .5, 16, .9]], pla: [['listy', b, .45, .4, 9, 1]], pol: [['listy', b, .45, .4, 8, .9]], byl: [['listy', b, .5, .5, 8, .8]], tru: [['listy', b, .5, .5, 8, .9]] }[k.tvar]
+    || (R[id].kat === 'ker' ? [['listy', b, .42, .5, 13, .95]] : [['stebla', b, 9], ['listy', b, .26, .3, 9, .7]]);
+  return STAVBA[id] = [...telo, ...ozdoba];
+}
 
 export async function pohled3d(el, m, plan, mesic, navod) {
   const T3 = await import('../vendor/three.module.min.js');
@@ -74,6 +94,7 @@ export async function pohled3d(el, m, plan, mesic, navod) {
   }
   const koule = new T3.IcosahedronGeometry(1, 2), listek = new T3.IcosahedronGeometry(1, 1), steblo = new T3.ConeGeometry(.055, 1, 5); steblo.translate(0, .5, 0);
   const tyc = new T3.CylinderGeometry(.012, .012, 1, 6); tyc.translate(0, .5, 0);
+  const kuzel = new T3.ConeGeometry(1, 1, 12), kostka = new T3.BoxGeometry(1, 1, 1); kuzel.translate(0, .5, 0); kostka.translate(0, .5, 0);
   const kmen = new T3.CylinderGeometry(.6, 1, 1, 8); kmen.translate(0, .5, 0);
   let skupina = new T3.Group(); S.add(skupina);
   let ziva = [], cisloBehu = 0;
@@ -84,17 +105,20 @@ export async function pohled3d(el, m, plan, mesic, navod) {
     const den = iso(new Date(plan.rok, mes, 20)), M = new T3.Object3D();
     for (const [klic, rs] of Object.entries(druhy)) {
       const id = klic.split('|')[0], zivy = klic !== id;
-      const p = R[id], t = terminy(id, m, plan.rok, plan.zalozeno), od = t.stoji ? `${plan.rok}-01-01` : (t.sazba || t.ven)[0], strom = p.druh === 'strom', vyska = mira(p, m).v;
-      if (!nav && !p.trvalka && (den < od || den > t.sklizen[1])) continue;
-      const podil = nav || strom ? 1 : p.trvalka ? (mes < 2 || mes > 10 ? .45 : mes < 4 ? .7 : 1) : Math.min(1, .18 + .82 * (new Date(den) - new Date(od)) / Math.max(1, new Date(t.sklizen[0]) - new Date(od)));
-      const zraje = nav || den >= t.sklizen[0] && (!strom || den <= t.sklizen[1]), holy = strom && (mes < 3 || mes > 9);
+      const p = R[id], t = terminy(id, m, plan.rok, plan.zalozeno), od = t.stoji ? `${plan.rok}-01-01` : (t.sazba || t.ven)[0], strom = p.druh === 'strom', drevina = p.kat !== 'bylina' && p.obecne, vyska = mira(p, m).v, zis = okraj(t, plan.rok);
+      if (!nav && !p.trvalka && (den < od || den > zis[1])) continue;
+      const podil = nav || strom || drevina ? 1 : p.trvalka ? (mes < 2 || mes > 10 ? .45 : mes < 4 ? .7 : 1) : Math.min(1, .18 + .82 * (new Date(den) - new Date(od)) / Math.max(1, new Date(zis[0]) - new Date(od)));
+      const zraje = nav || (p.kvet ? !(t.prvni > plan.rok) && t.kvet[1] >= `${plan.rok}-${String(mes + 1).padStart(2, '0')}-01` && t.kvet[0] <= `${plan.rok}-${String(mes + 1).padStart(2, '0')}-31` : t.sklizen && den >= t.sklizen[0] && (!strom || den <= t.sklizen[1]));
+      const zimni = !nav && !p.stalezeleny && (mes < 3 || mes > 9), vkvetu = !nav && zraje && drevina && p.kvet && p.kvet[0] < '05-10' && ['k', 'v'].includes(p.kresba.ozdoba), holy = zimni && strom && !vkvetu; // časně kvetoucí dřeviny jsou celé v květu
+      const rozmer = [rs[0].r.w, rs[0].r.h].map(q => q * cm * .98), hrana = Math.min(...rozmer); // živý plot: řádek se spojí v souvislou stěnu
+      rozmer[rozmer[0] > rozmer[1] ? 0 : 1] = Math.min(Math.max(...rozmer), Math.max(hrana, vyska * cm * .5));
       const kusu = p.per > 1 ? Math.min(p.per, 5) : 1, mista = [];
       rs.forEach(({ r, po }, i) => { const z = zony.find(z => r.x >= z.x - 1 && r.x <= z.x + z.w + 1 && r.y >= z.y - 1 && r.y <= z.y + z.h + 1), nap = r.w >= r.h;
         for (let k = 0; k < kusu; k++) { const o = kusu > 1 ? (k + .5) / kusu - .5 : 0; mista.push([X(r.x + (nap ? o * r.w : 0)), z ? vyskaZony(z) : 0, Zz(r.y + (nap ? 0 : o * r.h)), Math.min(nap ? r.w / kusu : r.w, nap ? r.h : r.h / kusu) * cm / 2, i * 7 + k, po]); } });
-      for (const c of STAVBA[id] || STEBLA) {
+      for (const c of stavba(id)) {
         const [tvar, barva] = c, n = tvar === 'tyc' || tvar === 'kmen' ? 1 : tvar === 'stebla' ? c[2] : c[4];
         if (tvar === 'koule' && barva !== '#93c25b' && !zraje && !['zeli', 'kedluben', 'celer', 'repa'].includes(id)) continue;
-        const I = new T3.InstancedMesh(tvar === 'kmen' ? kmen : tvar === 'tyc' ? tyc : tvar === 'stebla' ? steblo : tvar === 'koule' ? koule : listek, mat(tvar === 'kmen' ? '#7d5f3c' : tvar === 'tyc' ? '#a77b4a' : strom && tvar === 'listy' && mes === 3 && id !== 'orech' ? (id === 'broskvon' ? '#efb4c8' : '#f6eef0') : strom && tvar === 'listy' && mes === 9 ? '#c79a3c' : barva), mista.length * n);
+        const I = new T3.InstancedMesh(tvar === 'kuzel' ? kuzel : tvar === 'kvadr' ? kostka : tvar === 'sloup' ? koule : tvar === 'kmen' ? kmen : tvar === 'tyc' ? tyc : tvar === 'stebla' ? steblo : tvar === 'koule' ? koule : listek, mat(tvar === 'kmen' ? '#7d5f3c' : tvar === 'tyc' ? '#a77b4a' : strom && !p.obecne && tvar === 'listy' && mes === 3 && id !== 'orech' ? (id === 'broskvon' ? '#efb4c8' : '#f6eef0') : (strom || drevina) && !p.stalezeleny && tvar !== 'koule' && mes === 9 ? '#c79a3c' : drevina && zimni && !['koule', 'kmen'].includes(tvar) && !vkvetu ? '#94785a' : vkvetu && tvar === 'listy' ? BARVY[p.kresba.barva][0] : barva), mista.length * n);
         I.castShadow = true; I.receiveShadow = tvar !== 'stebla'; let q = 0; const v = vyska * cm * podil;
         for (const [x, y, z, r0, sem] of mista) {
           const r = Math.min(Math.max(r0 * 1.1, .03), vyska * cm * .9) * (.45 + .55 * podil);
@@ -103,6 +127,9 @@ export async function pohled3d(el, m, plan, mesic, navod) {
             if (tvar === 'kmen') { M.position.set(x, y, z); M.scale.set(vyska * cm * .025, vyska * cm * .75, vyska * cm * .025); M.rotation.set(0, a, 0); }
             else if (tvar === 'tyc') { M.position.set(x + .03, y, z); M.scale.set(1, p.v * cm, 1); M.rotation.set(0, 0, 0); }
             else if (tvar === 'stebla') { M.position.set(x, y, z); M.scale.set(Math.max(.25, r * 5), v, Math.max(.25, r * 5)); M.rotation.set(Math.cos(a) * .32, 0, Math.sin(a) * .32); }
+            else if (tvar === 'kuzel') { const w = Math.min(r0, vyska * cm * .5) * (1 - f * .62); M.position.set(x, y + v * (.08 + .6 * f), z); M.scale.set(w, v * (.42 - .1 * f), w); M.rotation.set(0, a, 0); }
+            else if (tvar === 'sloup') { const w = Math.min(r0, vyska * cm * .6) * .92; M.position.set(x, y + v * .52, z); M.scale.set(w, v * .48, w); M.rotation.set(0, 0, 0); }
+            else if (tvar === 'kvadr') { const [sx, sz] = rozmer; M.position.set(x, y, z); M.scale.set(sx, v, sz); M.rotation.set(0, 0, 0); }
             else {
               const [, , vel, od2, , roz] = c, od3 = r * roz * (tvar === 'listy' ? .5 : .85), rr = holy ? vel * r * .22 : strom && tvar === 'koule' ? Math.max(.05, vel * r) : tvar === 'koule' && n > 1 ? Math.min(vel * r * 2, .1) : vel * r;
               const vy = n === 1 ? v * od2 : strom ? v * (.5 + .44 * f) : tvar === 'listy' ? v * (.2 + .7 * f) : v * (od2 + (.85 - od2) * f);
@@ -142,13 +169,14 @@ export async function pohled3d(el, m, plan, mesic, navod) {
     S.add(c, s); cary.push(c, s);
   }
   // ovládání: tažení otáčí, kolečko a dva prsty přibližují
-  let uh = Math.atan2(-sever[0], -sever[1]), nak = m.typ === 'sad' ? .42 : .75, dal = Math.max(velikost * (m.typ === 'sad' ? 1.35 : 1.25), m.typ === 'sklenik' ? Math.max(4.2, velikost * 1.6) : Math.max(0, ...plan.rostliny.map(r => mira(R[r.id], m).v)) * .016) + .7, konec = false, cekam = false;
+  const nejvyssi = Math.max(0, ...plan.rostliny.map(r => mira(R[r.id], m).v)) * cm;
+  let uh = Math.atan2(-sever[0], -sever[1]), nak = m.typ === 'sad' ? .42 : .75, dal = Math.max(velikost * (m.typ === 'sad' ? 1.35 : 1.25), m.typ === 'sad' ? nejvyssi * 1.7 + velikost * .45 : 0, m.typ === 'sklenik' ? Math.max(4.2, velikost * 1.6) : Math.max(0, ...plan.rostliny.map(r => mira(R[r.id], m).v)) * .016) + .7, konec = false, cekam = false;
   uh += .5;
   function kresli() { if (cekam || konec) return; cekam = true; requestAnimationFrame(() => { cekam = false; if (konec) return;
     const uzky = Math.max(1, 1.25 / kam.aspect), D = dal * uzky;
-    kam.position.set(Math.sin(uh) * Math.cos(nak) * D, Math.sin(nak) * D + .3, Math.cos(uh) * Math.cos(nak) * D); kam.lookAt(0, m.typ === 'sklenik' ? .9 : m.typ === 'sad' ? 1.2 : .35, 0); ren.render(S, kam); }); }
+    kam.position.set(Math.sin(uh) * Math.cos(nak) * D, Math.sin(nak) * D + .3, Math.cos(uh) * Math.cos(nak) * D); kam.lookAt(0, m.typ === 'sklenik' ? .9 : m.typ === 'sad' ? Math.max(1.2, nejvyssi * .38) : .35, 0); ren.render(S, kam); }); }
   const prsty = new Map(), c = ren.domElement; c.style.touchAction = 'none'; c.tabIndex = 0;
-  const priblizit = k => { dal = Math.min(velikost * 4, Math.max(velikost * .5, dal * k)); kresli(); };
+  const priblizit = k => { dal = Math.min(Math.max(velikost * 4, nejvyssi * 4), Math.max(velikost * .5, dal * k)); kresli(); };
   c.addEventListener('pointerdown', e => { prsty.set(e.pointerId, [e.clientX, e.clientY]); c.setPointerCapture(e.pointerId); });
   c.addEventListener('pointermove', e => {
     const p = prsty.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1];
