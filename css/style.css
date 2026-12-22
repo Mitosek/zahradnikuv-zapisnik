@@ -116,7 +116,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:700;margin-bot
 .rostlina .kr{width:72px;height:72px}.rostlina b{font-size:19px;line-height:1.15;display:block}.rostlina i{color:var(--ink2);font-size:16px}
 .rostlina.vybrana{background:var(--list);border-color:var(--zel);box-shadow:inset 0 0 0 1.5px var(--zel)}
 .rostlina .kolik{display:flex;align-items:center;gap:6px;padding:0 12px 12px;flex-wrap:wrap}
-.kolik output{min-width:7ch;text-align:center;font-weight:700}.kolik button{padding:0;width:44px;font-size:22px;line-height:1}
+.rostlina .kolik input{width:128px;flex:0 1 auto;min-height:44px;padding:4px 6px;text-align:center;font-weight:700;appearance:textfield;-moz-appearance:textfield}.kolik input::-webkit-inner-spin-button{appearance:none;margin:0}.kolik input::placeholder{font-weight:400;color:var(--ink2);opacity:1}.kolik button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:0;width:44px;font-size:22px;line-height:1}
 .fit{font-size:16px;line-height:1.25;color:var(--ink2);display:block}.fit.f0{color:#94251c}.fit.f1{color:#7b4a00}.fit.f2{color:var(--zel)}
 .lista{position:sticky;bottom:0;background:var(--papir);border-top:1.5px solid var(--linka);padding:12px 0;margin-inline:-4px;padding-inline:4px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;z-index:2}
 .navrhy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}

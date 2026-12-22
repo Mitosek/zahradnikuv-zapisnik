@@ -337,7 +337,7 @@ const karty = () => {
   // vybrané se nesmí ztratit pod tlačítkem, proto jsou vždy vidět
   return f.map(p => ({ p, v: vhodnost(p, r.misto) })).sort((a, b) => b.v.stupen - a.v.stupen).filter(({ p }, i) => i < ui.karet || p.id in r.vyber).map(({ p, v }) => {
     const ma = p.id in r.vyber, ks = r.vyber[p.id];
-    return `<div class="rostlina ${ma ? 'vybrana' : ''}"><button data-a="vyber" data-id="${p.id}" aria-pressed="${ma}">${obrazek(p.id)}<span><b>${e(p.n)}</b><span class="fit f${v.stupen}">${v.stupen === 2 ? 'sem se hodí' : e(v.duvody[0])}</span></span></button>${ma ? `<div class="kolik"><button data-a="kolik" data-id="${p.id}" data-k="-1" aria-label="Méně" ${ks ? '' : 'disabled'}>−</button><output>${ks ? ks + ' ks' : 'kolik se vejde'}</output><button data-a="kolik" data-id="${p.id}" data-k="1" aria-label="Víc">+</button></div>` : ''}</div>`;
+    return `<div class="rostlina ${ma ? 'vybrana' : ''}"><button data-a="vyber" data-id="${p.id}" aria-pressed="${ma}">${obrazek(p.id)}<span><b>${e(p.n)}</b><span class="fit f${v.stupen}">${v.stupen === 2 ? 'sem se hodí' : e(v.duvody[0])}</span></span></button>${ma ? `<div class="kolik"><button data-a="kolik" data-id="${p.id}" data-k="-1" aria-label="Méně" ${ks ? '' : 'disabled'}>−</button><input type="number" inputmode="numeric" data-kolik-id="${p.id}" min="0" max="${p.per * 200}" step="${p.per}" value="${ks || ''}" placeholder="kolik se vejde" aria-label="Počet kusů: ${e(p.n)}"><span class="ks" ${ks ? '' : 'hidden'}>ks</span><button data-a="kolik" data-id="${p.id}" data-k="1" aria-label="Víc">+</button></div>` : ''}</div>`;
   }).join('') + dal;
 };
 
@@ -536,7 +536,7 @@ const AKCE = {
     catch { el.textContent = 'Hledání se tady nepodařilo spustit. Zadej prosím aspoň nadmořskou výšku ručně.'; } },
   obec(d) { const o = ui.obce[+d.i]; Object.assign(st.rozpracovano.misto, { obec: o.obec, lat: o.lat, lon: o.lon, vyska: Math.min(1200, Math.max(100, o.vyska)) }); uloz(st); $('#p-obec').value = o.obec; $('#p-vyska').value = st.rozpracovano.misto.vyska; $('#obce').textContent = `${o.obec}, ${o.kraj}`; },
   vyber(d) { const v = st.rozpracovano.vyber; if (d.id in v) delete v[d.id]; else v[d.id] = null; obnovKarty(`[data-a=vyber][data-id=${d.id}]`); },
-  kolik(d) { const v = st.rozpracovano.vyber, p = R[d.id], n = Math.max(0, (v[d.id] || 0) + d.k * p.per); v[d.id] = Math.min(n, p.per * 200) || null; obnovKarty(`[data-a=kolik][data-id=${d.id}][data-k="${d.k}"]`); },
+  kolik(d, b) { nastavKolik(d.id, (st.rozpracovano.vyber[d.id] || 0) + d.k * R[d.id].per, b.parentNode); uloz(st); },
   filtr(d) { ui.filtr = d.id; document.querySelectorAll('[data-a=filtr]').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === d.id)); $('#karty').innerHTML = karty(); },
   cil(d) { st.rozpracovano.cil = d.id; uloz(st); document.querySelectorAll('[data-a=cil]').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === d.id)); },
   vzit(d) {
@@ -600,9 +600,29 @@ const bezTvaru = m => { for (const k of ['obrys', 'rohy', 'diry', 'posun', 'seve
 function zpravaVOkne(t) { let p = $('#okno-zprava'); if (!p) { $('#okno .okno').insertAdjacentHTML('beforeend', '<p id="okno-zprava" class="pozn" role="status"></p>'); p = $('#okno-zprava'); } p.textContent = t; }
 function prekresliKrok(d) { const y = scrollY, otevreno = !!$('main details')?.open; vykresli(); if (otevreno) $('main details').open = true; scrollTo(0, y); $(`[data-a=nastav][data-pole=${d.pole}][data-v="${d.v}"]`)?.focus({ preventScroll: true }); }
 function obnovKarty(sel) { uloz(st); const y = scrollY; $('#karty').innerHTML = karty(); const nic = !Object.keys(st.rozpracovano.vyber).length; $('#pocet').textContent = vybranych(st.rozpracovano); $('.lista .hlavni').disabled = nic; $('#nevybrat').disabled = nic; scrollTo(0, y); $(sel)?.focus({ preventScroll: true }); }
+// Počet kusů se mění přímo v kartě: při držení tlačítka se nesmí překreslit.
+function nastavKolik(id, n, radek, pise) {
+  const max = R[id].per * 200, ks = Math.min(max, Math.max(0, n)) || null, pole = radek.querySelector('input'); st.rozpracovano.vyber[id] = ks;
+  if (!pise) pole.value = ks || ''; radek.querySelector('.ks').hidden = !ks; radek.querySelector('[data-k="-1"]').disabled = !ks; return ks;
+}
+// Podržení plus nebo minus: po chvíli se počet mění sám a postupně zrychluje.
+let drzi = null;
+const pust = () => { if (!drzi || drzi.konec) return; clearTimeout(drzi.cas); drzi.konec = true; if (drzi.n) uloz(st); };
+document.addEventListener('pointerdown', ev => {
+  pust(); drzi = null; const b = ev.target.closest?.('[data-a=kolik]'); if (!b || b.disabled || ev.button) return;
+  const { id, k } = b.dataset, d = drzi = { n: 0 }, tik = () => {
+    if (!b.isConnected || !pr()) return pust();
+    const krat = d.n++ < 12 ? 1 : d.n < 30 ? 2 : 5, ks = nastavKolik(id, (pr().vyber[id] || 0) + k * krat * R[id].per, b.parentNode);
+    if (!ks || ks === R[id].per * 200) return pust();
+    d.cas = setTimeout(tik, 90);
+  };
+  d.cas = setTimeout(tik, 400);
+});
+for (const u of ['pointerup', 'pointercancel', 'blur']) addEventListener(u, pust);
+document.addEventListener('contextmenu', ev => { if (ev.target.closest?.('[data-a=kolik]')) ev.preventDefault(); });
 function posunVybranou(dx, dy) { const i = ui.vybrana; if (i == null) return; const { W, H } = plochy(misto()); uprav(p => { const r = p.rostliny[i]; r.x = Math.min(W, Math.max(0, r.x + dx)); r.y = Math.min(H, Math.max(0, r.y + dy)); }); }
 
-document.addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); if (b && !b.disabled && AKCE[b.dataset.a]) { ev.preventDefault(); AKCE[b.dataset.a](b.dataset, b); } });
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); if (b?.dataset.a === 'kolik' && drzi?.n && ev.detail) return; if (b && !b.disabled && AKCE[b.dataset.a]) { ev.preventDefault(); AKCE[b.dataset.a](b.dataset, b); } });
 okno.addEventListener('click', ev => { if (ev.target === okno) zavri(); });
 addEventListener('hashchange', prejdi);
 
@@ -610,7 +630,8 @@ const cisloZ = (t, m) => m.typ === 'sad' && (t.dataset.pole === 'w' || t.dataset
 document.addEventListener('input', ev => {
   const t = ev.target;
   if (t.id === 'hledat-pridat') { $('#pridat-karty').innerHTML = kartyPridat(t.value); }
-  if (t.id === 'hledat') { ui.hledat = t.value; $('#karty').innerHTML = karty(); }
+  if (t.dataset.kolikId) { nastavKolik(t.dataset.kolikId, Math.round(+t.value) || 0, t.parentNode, true); uloz(st); }
+  else if (t.id === 'hledat') { ui.hledat = t.value; $('#karty').innerHTML = karty(); }
   else if (t.id === 'k-uz' || t.id === 'k-cis') { ui[t.id === 'k-uz' ? 'kUz' : 'kCis'] = t.value; if (t.id === 'k-uz') { clearTimeout(casU); if (t.value.trim().length > 2) casU = setTimeout(() => naseptejUzemi(t.value), 350); } }
   else if (t.id === 'mesic') { ui.mesic = +t.value; $('#mesic-n').textContent = MESICE[ui.mesic]; scena?.rust(ui.mesic); }
   else if (t.id === 'p-obec') { const m = st.rozpracovano.misto; if (t.value !== m.obec) { m.obec = ''; m.lat = m.lon = null; uloz(st); } }
@@ -626,7 +647,8 @@ document.addEventListener('input', ev => {
 });
 document.addEventListener('change', ev => {
   const t = ev.target;
-  if (t.id === 't-delka') { const m = st.rozpracovano.misto, v = +t.value * (m.typ === 'sad' ? 100 : 1); if (v >= 10) ulozTvar(delkaStrany(m.rohy, ui.strana, v)); }
+  if (t.dataset.kolikId) { const p = R[t.dataset.kolikId], chtel = Math.round(+t.value) || 0, ks = nastavKolik(p.id, Math.ceil(chtel / p.per) * p.per, t.parentNode); uloz(st); if (ks && ks !== chtel) zprava(ks < chtel ? `${p.n}: nejvíc jde zadat ${ks} ks.` : `${p.n} se počítá po ${p.per} ks, zaokrouhleno na ${ks}.`); }
+  else if (t.id === 't-delka') { const m = st.rozpracovano.misto, v = +t.value * (m.typ === 'sad' ? 100 : 1); if (v >= 10) ulozTvar(delkaStrany(m.rohy, ui.strana, v)); }
   else if (t.id === 'r-rok') { const m = misto(), i = ui.vybrana, u = m.plan.rostliny[i].u, kde = vsechnyPlany(m).filter(p => p.rostliny.some(r => r.u === u)), max = Math.min(...kde.map(p => p.rok)), rok = Math.min(max, Math.max(1950, Math.round(+t.value) || max)); uprav(() => { for (const p of kde) for (const r of p.rostliny) if (r.u === u) r.rok = rok; }); }
   else if (t.dataset.ukol) { const m = st.mista.find(x => x.id === t.dataset.misto); (m.hotovo ||= {}); if (t.checked) m.hotovo[t.dataset.ukol] = iso(new Date()); else delete m.hotovo[t.dataset.ukol]; t.closest('.ukol').classList.toggle('hot', t.checked); zmena(); }
   else if (t.dataset.pole && st.rozpracovano) {
