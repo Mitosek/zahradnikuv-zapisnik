@@ -1,0 +1,6261 @@
+// Vygenerováno: názvy a definiční body částí obcí z RÚIAN (ČÚZK, CC BY 4.0), nadmořská výška z Terrain Tiles (AWS Open Data, EU-DEM a SRTM).
+// Řádek: obec|okres|šířka,délka,výška|část,šířka,délka,výška|… ; šířka a délka v tisícinách stupně od 48 a 12.
+export const OKRESY = ["Benešov", "Beroun", "Blansko", "Brno-město", "Brno-venkov", "Bruntál", "Břeclav", "Cheb", "Chomutov", "Chrudim", "Domažlice", "Děčín", "Frýdek-Místek", "Havlíčkův Brod", "Hodonín", "Hradec Králové", "Jablonec nad Nisou", "Jeseník", "Jihlava", "Jindřichův Hradec", "Jičín", "Karlovy Vary", "Karviná", "Kladno", "Klatovy", "Kolín", "Kroměříž", "Kutná Hora", "Liberec", "Litoměřice", "Louny", "Mladá Boleslav", "Most", "Mělník", "Nový Jičín", "Nymburk", "Náchod", "Olomouc", "Opava", "Ostrava-město", "Pardubice", "Pelhřimov", "Plzeň-jih", "Plzeň-město", "Plzeň-sever", "Prachatice", "Praha-východ", "Praha-západ", "Prostějov", "Písek", "Přerov", "Příbram", "Rakovník", "Rokycany", "Rychnov nad Kněžnou", "Semily", "Sokolov", "Strakonice", "Svitavy", "Tachov", "Teplice", "Trutnov", "Tábor", "Třebíč", "Uherské Hradiště", "Vsetín", "Vyškov", "Zlín", "Znojmo", "Ústí nad Labem", "Ústí nad Orlicí", "Česká Lípa", "České Budějovice", "Český Krumlov", "Šumperk", "Žďár nad Sázavou"];
+export const OBCE = `Abertamy|21|2369,818,894|Hřebečná,2384,830,918
+Adamov|72|1001,2540,479
+Adamov|2|1300,4659,299
+Adamov|27|1858,3409,309
+Adršpach|36|2619,4109,535|Dolní Adršpach,2619,4109,535|Horní Adršpach,2625,4082,562
+Albrechtice|70|1928,4645,397
+Albrechtice|22|1786,6524,257
+Albrechtice nad Orlicí|54|2140,4064,251
+Albrechtice nad Vltavou|49|1253,2303,438|Chřešťovice,1322,2289,403|Hladná,1259,2334,390|Jehnědno,1299,2308,392|Údraž,1282,2309,407|Újezd,1243,2353,373
+Albrechtice v Jizerských horách|16|2762,3276,574|Mariánská Hora,2769,3281,694
+Albrechtičky|34|1702,6096,238
+Alojzov|48|1423,5041,390
+Andělská Hora|21|2204,963,663
+Andělská Hora|5|2061,5389,683|Pustá Rudná,2078,5395,729
+Anenská Studánka|70|1850,4540,510|Helvíkov,1829,4548,549
+Archlebov|14|1044,5005,231
+Arneštovice|41|1532,3118,498
+Arnolec|18|1436,3822,540
+Arnoltice|11|2837,2264,351
+Aš|7|2224,195,675|Dolní Paseky,2235,236,558|Doubrava,2261,240,507|Horní Paseky,2222,259,684|Kopaniny,2261,226,542|Mokřiny,2209,213,650|Nebesa,2197,229,691|Nový Žďár,2197,214,651|Vernéřov,2220,235,602
+Babice|15|2192,3586,240
+Babice|45|1025,2238,442|Zvěřetice,1027,2246,446
+Babice|46|2008,2716,389
+Babice|63|1124,3769,537|Bolíkovice,1135,3769,490
+Babice|64|1122,5481,182
+Babice|37|1738,5261,246
+Babice nad Svitavou|4|1283,4696,448
+Babice u Rosic|4|1173,4358,370
+Babylon|10|1399,863,474
+Bakov nad Jizerou|31|2482,2941,221|Brejlov,2454,2945,338|Buda,2483,2988,227|Chudoplesy,2458,2931,242|Horka,2475,2967,224|Klokočka,2508,2904,264|Malá Bělá,2486,2924,227|Malý Rečkov,2495,2891,246|Podhradí,2468,2918,220|Studénka,2453,2972,248|Velký Rečkov,2495,2907,226|Zvířetice,2475,2910,272|Zájezdy,2474,2979,221
+Baliny|75|1335,3957,453
+Balkova Lhota|62|1452,2608,496
+Bantice|68|883,4182,212
+Banín|58|1666,4462,456
+Barchov|40|1999,3681,234
+Barchov|15|2198,3568,243
+Barchovice|25|1944,2969,342|Hryzely,1936,2984,363|Radlice,1934,2946,370
+Bartoušov|13|1581,3647,473
+Bartošovice|34|1669,6055,242|Hukovice,1651,6022,265
+Bartošovice v Orlických horách|54|2164,4548,586
+Batelov|18|1314,3395,554|Bezděčín,1321,3376,589|Lovětín,1289,3411,613|Nová Ves,1282,3358,630|Rácov,1285,3390,624
+Batňovice|61|2518,4037,357
+Bavorov|57|1122,2079,446|Blanice,1101,2073,446|Svinětice,1142,2095,418|Tourov,1122,2034,486|Útěšov,1138,2059,491|Čichtice,1099,2088,463
+Bavory|6|835,4622,231
+Bavoryně|1|1896,1961,279|Na Lhotkách,1897,1955,296|Pod Průhony,1897,1959,288|Průmyslová zóna,1894,1950,305|U Vodojemu,1893,1955,317
+Bačalky|20|2385,3153,353|Lično,2384,3173,312
+Bačetín|54|2300,4233,457|Sudín,2294,4241,469
+Bačice|63|1084,4027,425|Udeřice,1085,4019,430
+Bačkov|13|1733,3459,508
+Bačkovice|63|968,3589,427
+Bařice-Velké Těšany|26|1246,5403,257|Bařice,1245,5426,229|Velké Těšany,1246,5403,257
+Baška|12|1646,6372,311|Hodoňovice,1635,6354,324|Kunčičky u Bašky,1645,6364,310
+Bašnice|20|2334,3605,269
+Bašť|46|2205,2477,228
+Bdeněves|44|1770,1235,326
+Bdín|52|2214,1859,366
+Bechlín|29|2416,2341,218|Předonín,2438,2331,172
+Bechyně|62|1295,2468,408|Hvožďany,1286,2433,420|Senožaty,1319,2480,426
+Bedihošť|48|1448,5166,209
+Bednárec|19|1195,3093,529
+Bednáreček|19|1210,3144,548
+Bedřichov|2|1461,4465,601
+Bedřichov|16|2791,3142,721
+Benecko|55|2666,3548,789|Dolní Štěpanice,2633,3521,455|Horní Štěpanice,2644,3537,621|Mrklov,2646,3556,620|Rychlov,2662,3532,586|Zákoutí,2648,3519,609|Štěpanická Lhota,2655,3543,688|Žalý,2651,3577,823
+Benetice|63|1298,3867,574|Věstoňovice,1289,3866,569
+Benešov|0|1782,2687,357|Baba,1795,2712,333|Bedrč,1808,2718,313|Boušice,1775,2738,419|Buková Lhota,1815,2652,366|Chvojen,1768,2637,392|Dlouhé Pole,1782,2737,401|Konopiště,1782,2664,357|Mariánovice,1764,2683,409|Okrouhlice,1791,2752,415|Pomněnice,1802,2680,378|Radíkovice,1770,2708,358|Vidlákova Lhota,1814,2661,349|Úročnice,1806,2628,309|Červený Dvůr,1790,2732,391
+Benešov|2|1509,4771,677
+Benešov nad Ploučnicí|11|2742,2312,216|Ovesná,2750,2295,327
+Benešov nad Černou|73|729,2627,663|Daleké Popelice,758,2583,739|Dluhoště,738,2593,611|Děkanské Skaliny,744,2568,632|Hartunkov,737,2661,603|Klení,762,2622,632|Kuří,711,2624,708|Ličov,730,2565,594|Pusté Skaliny,755,2568,608|Valtéřov,744,2643,624|Velké Skaliny,746,2577,647|Velký Jindřichov,713,2670,765|Černé Údolí,700,2675,712
+Benešov u Semil|55|2603,3368,419
+Benešovice|59|1727,902,495|Lom u Stříbra,1742,888,452
+Benátky|15|2310,3736,270
+Benátky|58|1854,4327,349
+Benátky nad Jizerou|31|2291,2823,233|Benátky nad Jizerou I,2291,2823,233|Benátky nad Jizerou II,2287,2835,192|Benátky nad Jizerou III,2289,2816,212|Dražice,2308,2847,195|Kbel,2292,2846,196
+Bernardov|27|2014,3399,237
+Bernartice|49|1369,2381,461|Bilinka,1358,2378,449|Bojenice,1361,2359,468|Dvůr Leveč,1347,2359,473|Jestřebice,1388,2388,495|Kolišov,1378,2412,452|Rakov,1341,2353,484|Ráb,1389,2409,478|Srlín,1376,2449,413|Svatkovice,1343,2368,455|Zběšice,1360,2416,467
+Bernartice|17|2390,5078,256|Buková,2363,5074,302|Horní Heřmanice,2390,5121,243
+Bernartice|0|1676,3129,411|Borovsko,1697,3113,403
+Bernartice|61|2645,3966,488|Křenov,2644,3927,485
+Bernartice nad Odrou|34|1610,5948,282
+Beroun|1|1964,2072,228|Beroun-Centrum,1964,2072,228|Beroun-Hostim,1960,2129,242|Beroun-Jarov,1947,2064,320|Beroun-Město,1962,2068,245|Beroun-Zavadilka,1954,2073,239|Beroun-Zdejcina,1979,2033,402|Beroun-Závodí,1965,2085,228
+Besednice|73|790,2557,576|Malče,788,2525,537
+Bezdružice|59|1907,971,589|Dolní Polžice,1896,958,583|Horní Polžice,1900,931,615|Kamýk,1919,914,633|Kohoutov,1898,919,604|Křivce,1925,972,563|Pačín,1911,915,621|Zhořec,1910,905,631|Řešín,1910,951,564
+Bezdědovice|57|1444,1880,452|Dobšice,1455,1889,507|Paštiky,1442,1898,471
+Bezděkov|53|1824,1597,466
+Bezděkov|40|2009,3645,238
+Bezděkov|13|1733,3730,433|Hařilova Lhotka,1722,3748,457|Štěpánov,1735,3740,461
+Bezděkov|24|1381,1227,416|Koryta,1390,1215,431|Poborovice,1383,1243,399|Struhadlo,1390,1179,584|Tetětice,1406,1198,567|Vítaná,1378,1203,440
+Bezděkov nad Metují|36|2510,4229,485
+Bezděkov pod Třemšínem|51|1577,1878,551
+Bezděz|71|2534,2722,406
+Bezděčí u Trnávky|58|1692,4763,348|Unerázka,1701,4754,309
+Bezkov|68|871,3951,388
+Bezměrov|26|1330,5335,195
+Bezno|31|2367,2796,288
+Bezuchov|50|1463,5609,303
+Bezvěrov|44|1995,1059,691|Buč,2021,1086,599|Chudeč,1976,1083,671|Dolní Jamné,1974,1060,637|Krašov,1997,1098,669|Nová Víska,1981,1021,661|Potok,1998,1118,588|Služetín,2010,1088,637|Světec,1960,1038,625|Vlkošov,2012,1113,553|Žernovník,1976,1017,704
+Bečice|72|1216,2501,447
+Bečice|62|1383,2553,430
+Bečov|32|2450,1718,257|Milá,2431,1752,346|Zaječice,2464,1716,231
+Bečov nad Teplou|21|2083,838,522|Krásný Jez,2124,845,486|Vodná,2106,849,489
+Bečváry|25|1957,3080,328|Hatě,1918,3057,384|Horní Jelčany,1930,3051,384|Poďousy,1953,3099,340|Červený Hrádek,1942,3098,354
+Beňov|50|1417,5501,242|Prusy,1427,5515,228
+Beřovice|23|2269,2124,218|Bakov,2265,2096,226
+Biskoupky|4|1098,4281,274
+Biskupice|48|1460,5237,208
+Biskupice|58|1647,4758,352|Zálesí,1639,4769,458
+Biskupice|9|1873,3513,283
+Biskupice|67|1083,5710,237
+Biskupice-Pulkov|63|1038,4011,378|Biskupice,1038,4011,378|Pulkov,1038,3986,410
+Bitozeves|30|2373,1641,217|Bitozeves-Průmyslová zóna Triangle,2372,1597,272|Nehasice,2385,1597,230|Tatinná,2381,1608,231|Vidovle,2389,1648,250
+Biřkov|24|1518,1230,421|Zderaz,1501,1215,460
+Blanné|68|992,3883,385
+Blansko|2|1363,4643,277|Dolní Lhota,1385,4630,292|Horní Lhota,1384,4649,306|Hořice,1356,4623,507|Klepačov,1343,4660,366|Lažánky,1350,4709,405|Obůrka,1376,4691,512|Olešná,1338,4637,400|Skalní mlýn,1364,4708,356|Těchov,1369,4697,509|Češkovice,1377,4676,455|Žižlavice,1363,4674,441
+Blatce|71|2503,2603,357|Beškov,2517,2579,354|Blatečky,2496,2588,315|Houska,2491,2630,401|Konrádov,2478,2606,274|Tubož,2490,2595,313
+Blatec|37|1528,5239,225
+Blatnice|63|1070,3871,429
+Blatnice|44|1720,1156,357
+Blatnice pod Svatým Antonínkem|14|947,5466,212
+Blatnička|14|936,5530,264
+Blatno|8|2512,1358,665|Bečov,2509,1344,635|Hrádečná,2499,1385,547|Květnov,2519,1372,630|Mezihoří,2539,1367,728|Radenov,2527,1360,685|Zákoutí,2545,1350,780|Šerchov,2506,1385,573
+Blatno|30|2097,1390,417|Malměřice,2117,1385,407
+Blatná|57|1425,1882,441|Blatenka,1401,1856,479|Drahenický Málkov,1473,1901,492|Hněvkov,1401,1905,458|Jindřichovice,1388,1857,521|Milčice,1366,1871,519|Skaličany,1438,1916,449|Čekanice,1374,1884,507|Řečice,1431,1852,443
+Blazice|26|1442,5645,261
+Blažejov|19|1142,3096,513|Dvoreček,1149,3101,524|Malý Ratmírov,1143,3124,528|Mutyněves,1164,3126,534|Oldřiš,1158,3106,515
+Blažejovice|0|1620,3200,442|Vítonice,1620,3178,468
+Blažim|44|1916,1048,548
+Blažim|30|2407,1629,263
+Blažkov|75|1473,4185,514|Dolní Rozsíčka,1458,4193,501
+Blažovice|4|1166,4786,239
+Blevice|23|2210,2236,236
+Blešno|15|2214,3931,237
+Blovice|42|1582,1540,390|Bohušov,1579,1548,397|Hradiště,1577,1544,391|Hradišťská Lhotka,1567,1587,493|Hradišťský Újezd,1572,1580,461|Komorno,1571,1521,423|Stará Huť,1564,1556,394|Vlčice,1566,1546,409|Štítov,1601,1568,479
+Bludov|27|1807,3255,457
+Bludov|74|1941,4928,305
+Blučina|4|1055,4644,192
+Blízkov|75|1400,3909,494|Dědkov,1416,3912,561
+Blížejov|10|1500,989,385|Chotiměř,1504,1022,375|Františkov,1498,1017,406|Lštění,1483,1041,399|Malonice,1489,1019,408|Nahošice,1486,988,386|Přívozec,1500,1008,380|Výrov,1490,974,401
+Blíževedly|71|2608,2396,366|Hvězda,2602,2440,395|Litice,2613,2439,305|Skalka,2587,2415,395
+Blížkovice|68|1000,3835,402
+Blšany|30|2217,1471,285|Liběšovice,2245,1501,266|Malá Černoc,2204,1549,314|Siřem,2234,1506,280|Soběchleby,2216,1515,294|Stachov,2218,1492,312
+Blšany u Loun|30|2347,1853,201
+Bobnice|35|2220,3054,197|Kovansko,2206,3062,191
+Bobrová|75|1475,4119,500
+Bobrůvka|75|1449,4094,526
+Bocanovice|12|1569,6738,417
+Bochov|21|2151,1045,664|Dlouhá Lomnice,2158,988,612|Herstošice,2143,1100,607|Hlineč,2105,1063,620|Javorná,2133,960,682|Jesínky,2113,1059,667|Kozlov,2108,1027,614|Mirotice,2111,999,690|Nové Kounice,2133,937,661|Německý Chloumek,2145,983,654|Polom,2116,1089,611|Rybničná,2145,942,671|Sovolusky,2101,1056,612|Teleč,2121,1049,629|Těšetice,2162,1086,660|Údrč,2133,1087,618|Číhaná,2124,984,663
+Bochovice|63|1321,3896,520|Batouchovice,1312,3902,542
+Bochoř|50|1421,5428,205
+Boharyně|15|2204,3631,245|Budín,2213,3600,251|Homyle,2202,3641,237|Trnava,2192,3603,242|Zvíkov,2212,3609,253
+Bohatice|71|2669,2679,303
+Bohaté Málkovice|66|1189,5016,260
+Bohdalec|75|1474,4060,560
+Bohdalice-Pavlovice|66|1213,5028,305|Bohdalice,1213,5028,305|Manerov,1230,5027,324|Pavlovice,1212,5060,317
+Bohdalov|75|1479,3876,578|Chroustov,1455,3855,668
+Bohdalovice|73|743,2287,636|Kaliště,766,2264,757|Slavkov,764,2244,782|Slubice,729,2317,585|Suš,727,2270,647|Svéraz,721,2294,651
+Bohdalín|41|1308,3016,592
+Bohdaneč|27|1778,3223,462|Dvorecko,1764,3220,469|Kotoučov,1770,3231,505|Prostřední Ves,1791,3215,507|Řeplice,1792,3235,479|Šlechtín,1790,3222,491
+Bohdašín|54|2338,4225,478|Vanovka,2330,4201,406
+Bohdíkov|74|2010,4904,353|Komňátka,2015,4885,415|Raškov,2033,4899,367
+Bohostice|51|1602,2138,427|Kamenná,1592,2129,486
+Bohumilice|45|1096,1816,576
+Bohumín|22|1904,6358,201|Nový Bohumín,1904,6358,201|Pudlov,1895,6333,200|Skřečoň,1901,6382,205|Starý Bohumín,1918,6332,199|Vrbice,1883,6317,200|Záblatí,1885,6373,242|Šunychl,1922,6360,195
+Bohunice|45|1132,1973,480
+Bohuslavice|74|1826,4941,260
+Bohuslavice|18|1149,3576,544
+Bohuslavice|38|1942,6129,246
+Bohuslavice|36|2313,4089,287
+Bohuslavice|48|1621,4958,408
+Bohuslavice nad Vláří|67|1090,5926,329
+Bohuslavice u Zlína|67|1163,5637,253
+Bohuslávky|50|1555,5568,300
+Bohutice|68|991,4358,261
+Bohutín|51|1656,1944,556|Havírna,1659,1957,577|Tisová,1656,1960,596|Vysoká Pec,1665,1965,551
+Bohutín|74|1954,4882,324
+Bohuňov|58|1599,4464,405
+Bohuňov|75|1560,4202,622|Janovičky,1563,4216,635
+Bohuňovice|37|1663,5287,231
+Bohuňovice|58|1908,4263,346
+Bohušice|63|1085,3852,441
+Bohušov|5|2243,5714,235|Dolní Povelice,2233,5680,259|Karlov,2249,5681,274|Ostrá Hora,2234,5716,264
+Bohušovice nad Ohří|29|2493,2150,153|Hrdly,2484,2171,160
+Bohy|44|1938,1576,368|Rakolusky,1925,1596,309
+Boháňka|20|2366,3708,404|Chloumek,2366,3689,382|Skála,2356,3720,393|Votuz,2357,3699,341
+Bojanov|9|1841,3705,431|Holín,1857,3696,545|Horní Bezděkov,1837,3697,443|Hořelec,1836,3678,464|Hrbokov,1867,3690,532|Hůrka,1848,3711,477|Kovářov,1856,3690,535|Petrkov,1849,3723,470
+Bojanovice|68|968,3989,347
+Bojanovice|47|1854,2352,362|Malá Lečice,1823,2336,278|Senešnice,1835,2308,352
+Bojiště|13|1668,3287,474|Mstislavice,1660,3306,448|Veliká,1670,3305,422
+Bojkovice|64|1039,5815,279|Bzová,1002,5836,387|Krhov,1020,5832,335|Přečkovice,1073,5782,294
+Bolatice|38|1952,6084,252|Borová,1958,6104,277
+Boleboř|8|2540,1413,625|Orasín,2535,1400,574|Svahová,2555,1410,788
+Bolehošť|54|2214,4077,262|Bolehošťská Lhota,2206,4085,269|Lipiny,2208,4065,257
+Boleradice|6|967,4814,203
+Boletice|73|833,2203,584
+Bolešiny|24|1410,1362,422|Domažličky,1420,1381,429|Kroměždice,1408,1399,489|Pečetín,1419,1405,468|Slavošovice,1404,1333,417|Újezdec,1429,1370,452
+Bolkov|42|1534,1224,409
+Bor|59|1712,775,474|Bezděkov,1780,777,495|Boječnice,1685,815,485|Borovany,1694,852,511|Damnov,1788,796,536|Doly,1734,738,482|Hlupenov,1735,844,545|Holostřevy,1721,859,488|Kosov,1702,832,521|Kurojedy,1753,823,505|Lhota,1759,778,492|Lužná,1719,732,506|Malovice,1736,818,571|Muckov,1691,739,505|Málkovice,1742,837,510|Nová Hospoda,1750,783,497|Nový Dvůr,1686,793,489|Ostrov,1753,765,486|Skviřín,1715,814,468|Velká Ves,1775,806,525|Vysočany,1696,745,501|Čečkovice,1732,782,475
+Bor u Skutče|9|1822,4127,478
+Borač|4|1401,4361,282|Podolí,1401,4368,284
+Bordovice|34|1547,6153,404
+Borek|40|2127,3857,242
+Borek|72|1023,2501,420
+Borek|13|1792,3590,430|Ostružno,1805,3604,367
+Borek|46|2223,2647,170
+Borek|20|2439,3654,470|Bezník,2447,3646,456|Želejov,2431,3662,435
+Boreč|31|2407,2732,300|Žebice,2413,2713,308
+Borkovany|6|1028,4810,273
+Borkovice|62|1208,2643,418
+Borohrádek|54|2098,4093,261|Šachov,2097,4120,287
+Borotice|51|1735,2280,392|Cholín,1718,2334,280|Dražetice,1745,2295,440|Hubenov,1727,2293,347|Čelina,1733,2325,345
+Borotice|68|857,4243,195
+Borotín|62|1505,2613,521|Boratkov,1516,2583,588|Chomoutova Lhota,1496,2601,550|Hatov,1536,2588,624|Kamenná Lhota,1506,2588,591|Libenice,1527,2572,639|Nový Kostelec,1487,2611,540|Pejšova Lhota,1503,2599,537|Pikov,1490,2595,607|Předbojov,1532,2579,612|Sychrov,1517,2582,600
+Borotín|2|1581,4671,433
+Borovany|49|1343,2392,439
+Borovany|72|899,2642,518|Dvorec,880,2660,467|Hluboká u Borovan,899,2681,475|Radostice,907,2609,518|Trocnov,906,2595,534|Třebeč,872,2677,466|Vrcov,916,2664,477
+Borovnice|0|1649,3018,457
+Borovnice|72|912,2519,454
+Borovnice|61|2509,3617,489
+Borovnice|54|2063,4245,315|Homole,2053,4258,350|Přestavlky,2068,4231,307|Rájec,2052,4234,326
+Borovnice|75|1667,4203,515
+Borovnička|61|2501,3667,466
+Borovno|42|1622,1690,578
+Borovná|18|1165,3395,551
+Borovník|4|1356,4229,484
+Borovy|42|1525,1302,362
+Borová|36|2386,4253,614
+Borová|58|1742,4162,618
+Borová Lada|45|990,1660,902|Knížecí Pláně,957,1627,1002|Nový Svět,1007,1669,940|Paseka,1039,1668,976|Svinná Lada,998,1652,921|Zahrádky,972,1676,880|Černá Lada,994,1682,956|Šindlov,1026,1670,980
+Borušov|58|1776,4736,398|Svojanov,1783,4775,437
+Bory|75|1426,4028,525|Cyrilov,1414,4047,617|Dolní Bory,1426,4021,522|Horní Bory,1426,4028,525
+Boršice|64|1063,5351,210
+Boršice u Blatnice|64|932,5576,300
+Boršov|18|1404,3434,602
+Boršov nad Vltavou|72|922,2434,412|Jamné,906,2403,499|Poříčí,924,2439,406|Zahorčice,916,2403,475
+Boseň|31|2504,3023,279|Mužský,2524,3042,392|Zápudov,2511,3041,320|Zásadka,2514,3025,317
+Boskovice|2|1488,4660,384|Bačov,1527,4642,377|Hrádkov,1487,4697,425|Mladkov,1489,4617,311|Vratíkov,1497,4710,482
+Boskovštejn|68|983,3930,368
+Boudy|49|1448,2035,477
+Bousov|9|1902,3535,287|Tuchov,1909,3542,296
+Bousín|48|1455,4890,612|Repechy,1466,4877,584
+Bouzov|37|1704,4893,383|Bezděkov,1713,4870,327|Blažov,1684,4882,407|Doly,1708,4882,287|Hvozdečko,1689,4928,411|Jeřmaň,1716,4895,279|Kadeřín,1669,4892,449|Kovářov,1685,4951,441|Kozov,1704,4862,284|Obectov,1719,4933,337|Olešnice,1698,4936,404|Podolí,1708,4922,373|Svojanov,1692,4862,414
+Bozkov|55|2640,3337,490
+Boňkov|13|1547,3447,542
+Bořanovice|46|2178,2479,256|Pakoměřice,2182,2482,245
+Bořenovice|26|1362,5564,255
+Bořetice|41|1496,3110,501
+Bořetice|6|913,4853,194
+Bořetín|19|1189,3212,583
+Bořetín|41|1310,2948,583
+Bořice|9|1977,3925,244
+Bořislav|60|2579,1929,359|Bílka,2568,1933,492
+Bořitov|2|1425,4591,307
+Bošice|45|1089,1840,590|Budilov,1089,1852,616|Hradčany,1099,1841,582|Záhoří,1082,1832,641
+Bošilec|72|1149,2646,419
+Bošovice|66|1054,4837,267
+Bošín|70|2034,4203,284
+Božanov|36|2527,4365,402|Studená Voda,2508,4359,430
+Božejov|41|1362,3156,603|Nová Ves,1347,3139,654
+Božetice|49|1451,2444,443|Radihošť,1465,2468,481
+Božice|68|837,4289,189
+Božičany|21|2258,769,426
+Boží Dar|21|2410,924,1024|Ryžovna,2407,838,967|Zlatý Kopec,2437,845,753
+Brada-Rybníček|20|2458,3336,293|Brada,2467,3332,401|Rybníček,2458,3336,293
+Bradlec|31|2451,2910,302
+Bradlecká Lhota|55|2489,3396,356
+Bradáčov|62|1491,2871,670|Horní Světlá,1486,2882,632
+Brambory|27|1978,3470,233
+Brandov|32|2632,1391,549
+Brandýs nad Labem-Stará Boleslav|46|2187,2663,186|Brandýs nad Labem,2187,2663,186|Popovice,2178,2625,204|Stará Boleslav,2200,2679,174
+Brandýs nad Orlicí|70|2002,4285,311
+Brandýsek|23|2189,2162,277|Olšany,2190,2158,306
+Branice|49|1402,2340,490
+Branišov|72|979,2396,406
+Branišovice|4|963,4432,197
+Branka u Opavy|38|1888,5883,265
+Brankovice|66|1156,5135,248
+Branky|65|1461,5893,330
+Branná|74|2153,5011,638
+Branov|52|2013,1843,314
+Bransouze|63|1303,3752,429
+Brantice|5|2064,5629,345|Radim,2079,5597,391
+Braníškov|4|1294,4346,493
+Branžež|31|2508,3058,268|Nová Ves,2504,3067,264|Zakopaná,2512,3077,275
+Bratkovice|51|1740,1999,445|Dominikální Paseky,1754,1998,439
+Bratronice|23|2068,2014,428|Dolní Bezděkov,2085,2036,362
+Bratronice|57|1365,1842,545|Katovsko,1357,1826,537
+Bratrušov|74|2009,4950,405|Osikov,2026,4962,628
+Bratčice|27|1855,3430,321
+Bratčice|4|1065,4523,215
+Bratřejov|67|1222,5913,395
+Bratřice|41|1516,3001,573|Cetule,1511,3012,546
+Bratříkovice|38|1933,5688,417
+Bratřínov|47|1843,2340,329
+Bravantice|34|1757,6083,244
+Braňany|32|2543,1700,256|Kaňkov,2539,1736,358
+Braškov|23|2102,2101,421
+Bražec|21|2175,1047,705|Dolní Valov,2174,1087,694|Javorná,2186,1068,761
+Brloh|40|2001,3557,234|Benešovice,2015,3558,235
+Brloh|73|930,2219,564|Janské Údolí,908,2221,644|Jaronín,953,2208,628|Kovářov,921,2203,639|Rojšín,914,2249,550|Rychtářov,913,2218,661|Sedm Chalup,947,2216,604
+Brniště|71|2729,2703,302|Hlemýždí,2715,2712,294|Jáchymov,2721,2713,292|Luhov,2714,2741,312|Nový Luhov,2708,2748,321|Velký Grunov,2705,2711,290
+Brno|3|1192,4611,228|Bohunice,1168,4585,258|Bosonohy,1176,4525,262|Brno-město,1192,4611,228|Brněnské Ivanovice,1160,4654,227|Bystrc,1226,4529,216|Chrlice,1131,4653,197|Dolní Heršpice,1156,4619,195|Dvorska,1138,4700,227|Holásky,1144,4656,220|Horní Heršpice,1171,4616,199|Husovice,1212,4631,206|Ivanovice,1263,4567,285|Jehnice,1275,4594,325|Jundrov,1207,4547,249|Kníničky,1236,4525,234|Kohoutovice,1197,4540,373|Komárov,1178,4625,204|Komín,1220,4552,221|Královo Pole,1231,4593,239|Lesná,1226,4627,283|Líšeň,1206,4698,295|Maloměřice,1219,4641,207|Medlánky,1239,4567,293|Mokrá Hora,1262,4591,286|Nový Lískovec,1184,4560,306|Obřany,1229,4644,220|Ořešín,1280,4610,398|Pisárky,1196,4576,248|Ponava,1213,4597,237|Přízřenice,1145,4616,193|Sadová,1228,4609,260|Slatina,1176,4687,257|Soběšice,1253,4626,366|Staré Brno,1188,4599,203|Starý Lískovec,1170,4561,262|Stránice,1201,4579,303|Trnitá,1192,4618,204|Tuřany,1147,4663,228|Veveří,1202,4595,251|Zábrdovice,1200,4615,210|Útěchov,1288,4635,456|Černovice,1186,4644,214|Černá Pole,1212,4626,233|Řečkovice,1251,4579,287|Štýřice,1181,4597,214|Žabovřesky,1220,4574,247|Žebětín,1204,4499,334|Židenice,1190,4653,230
+Brníčko|74|1895,4968,301|Strupšín,1889,4996,375
+Brnířov|10|1383,1050,455
+Brněnec|58|1627,4522,377|Chrastová Lhota,1611,4537,410|Moravská Chrastová,1623,4526,375|Podlesí,1633,4516,386
+Brod nad Dyjí|6|875,4535,175
+Brod nad Tichou|59|1835,741,468
+Brodce|31|2331,2869,205
+Brodec|30|2295,1802,279
+Brodek u Konice|48|1549,4833,617|Lhota u Konice,1558,4857,564
+Brodek u Prostějova|48|1370,5090,235|Sněhotice,1370,5062,269
+Brodek u Přerova|50|1484,5338,207|Luková,1476,5367,212
+Brodeslavy|44|1954,1557,394
+Broumov|36|2586,4332,414|Benešov,2614,4348,445|Kolonie 5.května,2577,4330,398|Nové Město,2580,4332,400|Olivětín,2606,4331,398|Poříčí,2584,4336,389|Rožmitál,2604,4369,454|Velká Ves,2582,4341,383
+Broumov|59|1889,607,571
+Broumy|1|1955,1852,396
+Brozany nad Ohří|29|2454,2145,157|Hostěnice,2434,2149,164
+Brtnice|18|1307,3676,519|Dolní Smrčné,1324,3745,450|Jestřebí,1290,3642,584|Komárovice,1335,3670,572|Malé,1330,3704,501|Panská Lhota,1322,3720,517|Přímělkov,1341,3732,487|Příseka,1341,3646,569|Střížov,1342,3705,544|Uhřínovice,1320,3645,605
+Brtnička|18|1237,3624,602
+Brumov|4|1462,4426,545
+Brumov-Bylnice|67|1078,6016,318|Brumov,1091,6023,329|Bylnice,1078,6016,318|Sidonie,1044,6076,346|Svatý Štěpán,1041,6025,335
+Brumovice|38|2015,5750,328|Kolná,2010,5689,387|Pocheň,2032,5712,323|Pustý Mlýn,2022,5772,283|Skrochovice,2013,5784,286|Úblo,2023,5705,388
+Brumovice|6|961,4896,194
+Bruntál|5|1988,5465,549|Karlovec,1927,5498,498
+Brusné|26|1363,5661,316
+Bruzovice|12|1717,6410,300
+Brušperk|12|1700,6222,245
+Brzice|36|2444,3958,421|Běluň,2456,3938,463|Komárov,2467,3950,531|Proruby,2461,3960,490|Žďár,2434,3957,365
+Brzkov|18|1526,3727,514
+Brzánky|29|2462,2301,169
+Brázdim|46|2184,2591,207|Nový Brázdim,2183,2587,209|Starý Brázdim,2184,2591,207|Veliký Brázdim,2191,2592,198
+Brňany|29|2481,2142,153
+Brťov-Jeneč|2|1414,4516,438|Brťov u Černé Hory,1414,4516,438|Jeneč,1413,4508,462
+Bublava|56|2374,505,736
+Bubovice|1|1970,2166,383
+Buchlovice|64|1086,5339,251
+Budeč|19|1087,3590,489|Borová,1078,3593,519
+Budeč|75|1536,3912,588
+Budiměřice|35|2195,3099,187|Rašovice,2207,3117,189|Šlotava,2199,3096,187
+Budislav|62|1294,2837,449|Hlavňov,1306,2839,489|Záluží u Budislavě,1282,2853,522
+Budislav|58|1801,4175,520
+Budišov|63|1271,4004,485|Mihoukovice,1270,4028,471
+Budišov nad Budišovkou|38|1795,5630,510|Guntramovice,1798,5571,568|Podlesí,1764,5592,561|Staré Oldřůvky,1760,5638,503
+Budišovice|38|1861,6040,386
+Budkov|45|1070,2007,495
+Budkov|63|1054,3659,502
+Budyně|57|1146,2071,434
+Budyně nad Ohří|29|2404,2126,165|Břežany nad Ohří,2415,2122,163|Kostelec nad Ohří,2395,2094,174|Nížebohy,2413,2179,198|Písty,2424,2150,159|Roudníček,2390,2113,174|Vrbka,2391,2143,178
+Budíkov|41|1579,3363,500|Malý Budíkov,1588,3381,471|Pusté Lhotsko,1594,3351,564
+Budíškovice|19|1076,3531,518|Manešovice,1062,3519,508|Ostojkovice,1033,3502,483|Vesce,1080,3556,498
+Budčeves|20|2308,3255,217|Nečas,2296,3234,213
+Budětice|24|1283,1585,493|Lipová Lhota,1282,1552,554|Vlkonice,1300,1588,516
+Budětsko|48|1587,4927,434|Slavíkov,1584,4945,453|Zavadilka,1584,4913,456
+Bujanov|73|702,2430,671|Skoronice,711,2475,612|Suchdol,682,2446,652|Zdíky,707,2461,610
+Bujesily|53|1915,1574,349
+Buk|50|1504,5469,255
+Buk|45|1038,1845,823|Vyšovatka,1041,1832,844|Včelná pod Boubínem,1023,1859,883
+Bukov|75|1454,4224,521
+Bukovany|0|1823,2624,336
+Bukovany|56|2166,573,458
+Bukovany|51|1575,2103,520|Sedlečko,1569,2101,504
+Bukovany|37|1605,5343,264
+Bukovany|14|1042,5101,303
+Bukovec|12|1551,6827,452
+Bukovec|42|1586,995,435
+Bukovice|4|1407,4490,474
+Bukovice|36|2550,4228,460
+Bukovina|2|1298,4773,498
+Bukovina nad Labem|40|2125,3823,238
+Bukovina u Přelouče|40|1948,3563,344
+Bukovina u Čisté|55|2543,3584,423
+Bukovinka|2|1294,4805,521
+Bukovka|40|2101,3625,237|Habřinka,2103,3636,239
+Bukovno|31|2447,2841,313|Líny,2449,2817,303
+Bukovník|24|1222,1661,621
+Buková|42|1537,1159,435
+Buková|48|1510,4829,629
+Buková u Příbramě|51|1755,2067,490
+Bukvice|20|2412,3295,314|Křelina,2422,3285,371
+Bulhary|6|831,4749,170
+Bulovka|28|2971,3124,323|Arnoltice,2962,3096,289|Dolní Oldřiš,3008,3153,375
+Butoves|20|2386,3427,263
+Buzice|57|1423,1933,428|Václavov,1434,1956,463
+Bučina|70|1897,4193,323
+Bučovice|66|1149,5002,219|Kloboučky,1132,5010,233|Marefy,1147,4973,217|Vícemilice,1143,5021,230|Černčín,1156,5028,289
+Bučí|44|1885,1303,427
+Buřenice|41|1553,3066,577|Babice,1540,3055,576|Kyjov,1518,3077,515|Radějov,1536,3087,542
+Buš|47|1803,2384,349
+Bušanovice|45|1115,1935,536|Beneda,1109,1917,597|Dolní Nakvasovice,1100,1928,599|Horní Nakvasovice,1096,1920,688|Želibořice,1119,1934,535
+Bušovice|53|1796,1535,376|Sedlecko,1807,1527,350|Střapole,1808,1543,369
+Buštěhrad|23|2156,2189,321
+Bušín|74|1976,4838,358
+Bykoš|1|1883,2064,373
+Bylany|9|1957,3733,261
+Bynovec|11|2821,2264,380
+Bystrovany|37|1597,5324,230
+Bystročice|37|1536,5194,217|Žerůvky,1542,5186,217
+Bystrá|41|1508,3371,553
+Bystrá nad Jizerou|55|2605,3402,451
+Bystré|54|2321,4255,541
+Bystré|58|1628,4347,623|Hamry,1643,4373,537
+Bystřany|60|2629,1864,197|Nechvalice,2620,1889,234|Nové Dvory,2623,1875,207|Světice,2621,1860,248|Úpořiny,2614,1873,227
+Bystřec|70|2012,4619,505
+Bystřice|20|2393,3244,287|Važice,2404,3233,301
+Bystřice|12|1637,6720,350
+Bystřice|0|1732,2667,371|Božkovice,1693,2620,445|Drachkov,1714,2620,389|Hlivín,1685,2721,488|Hůrka,1764,2660,365|Jarkovice,1765,2654,357|Jeleneč,1675,2675,526|Jinošice,1705,2689,451|Jiřín,1678,2682,496|Jírovice,1757,2667,358|Kobylí a Plchov,1696,2709,550|Líšno,1734,2688,396|Líštěnec,1720,2692,425|Mlýny,1744,2612,345|Mokrá Lhota,1750,2694,401|Nesvačily,1734,2634,374|Opřetice,1713,2673,411|Ouběnice,1694,2687,448|Petrovice,1722,2647,398|Radošovice,1708,2647,438|Semovice,1753,2659,361|Strženec,1682,2704,511|Tožice,1699,2640,475|Tvoršovice,1750,2632,340|Vojslavice,1688,2724,482|Zahořany,1730,2611,366
+Bystřice nad Pernštejnem|75|1523,4261,532|Bratrušín,1515,4275,589|Divišov,1548,4157,595|Domanín,1542,4234,561|Domanínek,1528,4237,553|Dvořiště,1531,4293,546|Karasín,1559,4275,674|Kozlov,1505,4316,501|Lesoňovice,1519,4307,512|Pivonice,1532,4320,593|Rovné,1547,4168,601|Vítochov,1567,4255,595
+Bystřice pod Hostýnem|26|1399,5674,320|Bílavsko,1384,5646,305|Hlinsko pod Hostýnem,1371,5630,294|Rychlov,1404,5649,286|Sovadina,1433,5652,277
+Bystřice pod Lopeníkem|64|975,5764,361
+Bystřička|65|1415,5974,312
+Byzhradec|54|2216,4190,315
+Byšice|33|2310,2611,199
+Bzenec|14|973,5267,189
+Bzová|1|1898,1862,400
+Bácovice|41|1477,3167,550
+Bánov|64|988,5718,292
+Báňovice|19|1012,3490,519
+Bílence|8|2425,1506,266|Voděrady,2422,1517,258|Škrle,2416,1533,259
+Bílichov|23|2262,1916,366
+Bílina|60|2549,1775,211|Chudeřice,2563,1782,198|Mostecké Předměstí,2549,1772,206|Pražské Předměstí,2543,1779,232|Teplické Předměstí,2560,1777,201|Újezdské Předměstí,2542,1772,239
+Bílkovice|0|1760,2861,360|Moravsko,1771,2849,427|Takonín,1760,2840,410
+Bílov|44|2018,1425,557
+Bílov|34|1734,6002,349
+Bílovec|34|1756,6016,287|Bravinné,1753,5962,373|Lhotka,1777,6068,263|Lubojaty,1781,6051,334|Ohrada,1785,5957,362|Stará Ves,1768,5979,290|Výškovice,1808,5989,451
+Bílovice|64|1100,5550,191|Včelary,1099,5536,187
+Bílovice nad Svitavou|4|1247,4672,226
+Bílovice-Lutotín|48|1520,5032,259|Bílovice,1511,5040,252|Lutotín,1520,5032,259
+Bílsko|37|1645,5020,346
+Bílsko|57|1159,2059,459|Netonice,1184,2046,530|Záluží,1166,2031,527
+Bílsko u Hořic|20|2369,3600,293
+Bílá|28|2665,3035,376|Bohdánkov,2682,3053,398|Chvalčovice,2644,3034,395|Dehtáry,2639,3045,305|Domaslavice,2680,3009,350|Hradčany,2640,3016,385|Klamorna,2631,3041,324|Kocourov,2648,3062,346|Kohoutovice,2654,3057,335|Letařovice,2632,3003,355|Petrašovice,2667,3057,336|Trávníček,2630,3022,293|Vesec,2648,3053,328|Vlčetín,2683,3017,373
+Bílá|12|1442,6453,550
+Bílá Hlína|31|2532,2925,280
+Bílá Lhota|37|1710,4975,293|Hrabí,1712,4963,322|Hradečná,1693,4982,348|Měník,1711,4986,299|Pateřín,1700,4974,297|Červená Lhota,1716,4970,279|Řimice,1720,4984,257
+Bílá Třemešná|61|2445,3741,354|Nové Lesy,2440,3768,339
+Bílá Voda|17|2442,4916,308|Kamenička,2436,4931,308|Městys Bílá Voda,2442,4916,308|Ves Bílá Voda,2440,4894,372
+Bílé Podolí|27|1956,3491,231|Lovčice,1924,3512,257|Zaříčany,1958,3463,218
+Bílé Poličany|61|2391,3732,297
+Bílý Kostel nad Nisou|28|2823,2924,279|Panenská Hůrka,2807,2932,384|Pekařka,2832,2921,320
+Bílý Kámen|18|1436,3509,553
+Bílý Potok|28|2874,3222,434
+Bílý Újezd|54|2238,4225,336|Hroška,2232,4206,309|Masty,2251,4231,339|Roudné,2247,4240,352
+Bílčice|5|1870,5566,562|Májůvka,1854,5555,595
+Bítouchov|31|2476,2889,280|Dalešice,2459,2907,236|Dolánky,2486,2910,268
+Bítov|68|936,3729,427
+Bítov|34|1800,6047,357
+Bítovany|9|1897,3865,282|Bítovánky,1893,3876,295
+Bítovčice|18|1368,3734,455
+Býchory|25|2068,3273,216
+Býkev|33|2347,2418,164|Jenišovice,2347,2401,168
+Býkov-Láryšov|5|2053,5689,420|Býkov,2053,5689,420|Láryšov,2053,5662,425
+Býkovice|2|1430,4538,386
+Býčkovice|29|2560,2214,206|Velký Újezd,2545,2216,196
+Býškovice|50|1467,5714,276
+Býšovec|75|1475,4289,588|Smrček,1458,4302,480
+Býšť|40|2132,3911,250|Bělečko,2154,3953,268|Hoděšovice,2148,3920,294|Hrachoviště,2124,3884,243
+Běchary|20|2314,3293,231|Běchárky,2293,3288,221
+Běhařov|24|1345,1160,493|Úborsko,1332,1159,451
+Běhařovice|68|1004,4079,384|Ratišovice,996,4054,369|Stupešice,987,4076,358
+Běleč|23|2056,1993,430
+Běleč|4|1434,4383,395|Křeptov,1442,4378,462
+Běleč|62|1544,2837,448|Bzová,1556,2841,438|Elbančice,1548,2855,480
+Běleč nad Orlicí|15|2198,3943,241
+Bělkovice-Lašťany|37|1669,5317,255
+Běloky|23|2131,2221,308
+Bělotín|50|1591,5807,292|Kunčice,1566,5801,306|Lučice,1594,5832,320|Nejdek,1613,5780,333
+Bělov|67|1216,5485,221
+Bělušice|25|2069,3322,237
+Bělušice|32|2449,1763,333|Bedřichův Světec,2452,1752,325|Odolice,2442,1772,308
+Bělá|38|1972,6145,245
+Bělá|41|1313,3261,683
+Bělá|55|2534,3445,383
+Bělá|13|1752,3237,549|Tasice,1760,3251,529
+Bělá nad Radbuzou|10|1591,718,445|Bystřice,1570,702,544|Doubravka,1584,752,472|Hleďsebe,1572,712,513|Karlova Huť,1577,636,552|Nový Dvůr,1583,676,494|Pleš,1543,610,744|Smolov,1582,665,484|Újezd Svatého Kříže,1575,742,446|Černá Hora,1605,760,553|Čečín,1598,744,483|Železná,1586,588,526
+Bělá nad Svitavou|58|1640,4483,425
+Bělá pod Bezdězem|31|2501,2804,296|Bezdědice,2484,2697,353|Březinka,2478,2778,311|Hlínoviště,2513,2750,330|Vrchbělá,2526,2785,280
+Bělá pod Pradědem|17|2180,5199,511|Adolfovice,2199,5194,479|Bělá,2132,5216,658|Domašov,2180,5199,511|Filipovice,2160,5168,678
+Bělá u Jevíčka|58|1639,4646,400|Smolná,1628,4655,386
+Bělčice|57|1502,1876,522|Hostišovice,1490,1930,495|Podruhlí,1495,1914,496|Tisov,1516,1821,511|Záhrobí,1508,1849,522|Závišín,1485,1868,480|Újezdec,1501,1833,499
+Běrunice|35|2186,3334,219|Běruničky,2198,3334,214|Slibovice,2181,3369,220|Velké Výkleky,2188,3343,217|Vlkov nad Lesy,2205,3386,269
+Běstovice|70|2020,4211,287
+Běstvina|9|1837,3596,336|Pařížov,1835,3568,303|Rostejn,1814,3621,380|Spačice,1819,3597,350|Vestec,1843,3582,313
+Běšiny|24|1302,1313,482|Hořákov,1285,1299,575|Hubenov,1316,1316,522|Kozí,1307,1294,491|Rajské,1278,1330,598|Úloh,1290,1333,505
+Běštín|1|1807,2016,396
+Břasy|53|1837,1578,470|Darová,1833,1526,343|Kříše,1830,1554,417|Stupno,1825,1575,424|Vranovice,1845,1554,413
+Břeclav|6|759,4882,160|Charvátská Nová Ves,766,4847,163|Poštorná,748,4870,161
+Břehov|72|1022,2331,401
+Břehy|40|2052,3577,212
+Břest|26|1351,5441,200
+Břestek|64|1095,5356,234
+Břevnice|13|1631,3613,439
+Březejc|75|1346,4091,597
+Březina|19|1291,2910,559
+Březina|31|2549,3033,242|Honsob,2538,3022,250
+Březina|53|1808,1597,484
+Březina|20|2434,3313,268
+Březina|66|1368,4961,504
+Březina|58|1651,4614,423|Šnekov,1662,4631,427
+Březina|4|1282,4750,439
+Březina|4|1321,4421,251
+Březinky|58|1663,4787,410|Nectava,1657,4783,360
+Březiny|58|1691,4118,586
+Březnice|51|1558,1951,468|Bor,1556,1986,472|Dobrá Voda,1556,2001,465|Martinice,1541,1958,479|Přední Poříčí,1575,1939,478|Zadní Poříčí,1583,1938,481
+Březnice|67|1186,5663,300
+Březnice|62|1252,2514,426
+Březno|31|2406,3005,221|Dolánky,2394,3006,232
+Březno|8|2402,1421,281|Denětice,2382,1479,275|Holetice,2389,1457,263|Kopeček,2384,1430,306|Nechranice,2362,1421,248|Stranná,2370,1451,235|Střezov,2394,1437,271|Vičice,2371,1434,230
+Březník|63|1172,4194,370
+Březolupy|64|1121,5580,204
+Březovice|31|2471,2734,331|Víska,2473,2716,333
+Březová|21|2198,871,422
+Březová|38|1792,5866,518|Gručovice,1775,5871,512|Jančí,1767,5851,519|Leskovec,1791,5896,483|Lesní Albrechtice,1808,5863,503
+Březová|67|1260,5791,356
+Březová|56|2146,650,512|Arnoltov,2117,592,519|Kamenice,2131,647,656|Kostelní Bříza,2116,622,608|Lobzy,2135,684,745|Rudolec,2133,616,485|Tisová,2156,615,407
+Březová|64|925,5740,414
+Březová|1|1904,1883,355
+Březová nad Svitavou|58|1644,4518,382
+Březová-Oleško|47|1903,2410,332|Březová,1914,2416,366|Oleško,1903,2410,332
+Březsko|48|1609,4892,512
+Březské|75|1330,4238,475
+Březí|57|1508,1797,520
+Březí|46|2015,2699,342
+Březí|6|819,4567,196
+Březí|75|1343,4216,520|Ondrušky,1347,4193,551
+Březí nad Oslavou|75|1503,3936,553
+Březůvky|67|1153,5700,351
+Břežany|68|870,4342,194
+Břežany|52|2007,1583,446
+Břežany|24|1349,1617,496
+Břežany I|25|2035,3079,258|Chocenice,2029,3098,261
+Břežany II|25|2094,2804,242
+Břidličná|5|1912,5371,534|Albrechtice u Rýmařova,1907,5328,637|Vajglov,1897,5359,555
+Břvany|30|2401,1722,220
+Bříství|35|2134,2842,193
+Bříza|29|2361,2216,238
+Bříšťany|20|2316,3621,263
+Bžany|60|2589,1879,221|Bukovice,2578,1886,276|Hradiště,2594,1871,215|Lbín,2607,1857,189|Lhenice,2575,1865,308|Lysec,2604,1862,205|Mošnov,2580,1874,272|Pytlíkov,2611,1856,256
+Cebiv|59|1829,979,473|Bezemín,1842,996,452
+Cehnice|57|1215,2029,437|Dunovice,1204,2045,499
+Cejle|18|1369,3473,543|Hutě,1372,3438,710
+Cekov|53|1822,1764,463
+Cep|19|920,2807,463
+Cerekvice nad Bystřicí|20|2333,3724,279|Třebovětice,2333,3710,272|Čenice 2.díl,2342,3738,316
+Cerekvice nad Loučnou|58|1899,4215,295|Pekla,1916,4213,304
+Cerekvička-Rosice|18|1334,3587,581|Cerekvička,1334,3587,581|Rosice,1332,3612,615
+Cerhenice|25|2071,3072,212|Cerhýnky,2067,3054,214
+Cerhonice|49|1418,2056,447|Obora u Cerhonic,1405,2057,429
+Cerhovice|1|1850,1835,409|Třenice,1856,1827,427
+Cetechovice|26|1172,5261,330
+Cetenov|28|2644,2918,387|Dehtáry,2655,2924,394|Dolánky,2659,2917,375|Hrubý Lesnov,2650,2928,396|Těšnov,2652,2901,383|Vystrkov,2643,2923,410
+Cetkovice|2|1579,4721,402
+Cetoraz|41|1455,2957,591
+Cetyně|51|1600,2121,481
+Chabařovice|69|2673,1942,175|Roudníky,2650,1920,190
+Chabeřice|27|1750,3074,369|Brandýs,1763,3052,405|Holšice,1757,3050,362|Čížov,1750,3048,340
+Chaloupky|1|1791,1872,475|Neřežín,1787,1884,461
+Chanovice|24|1405,1717,553|Defurovy Lažany,1408,1674,547|Dobrotice,1391,1713,500|Holkovice,1383,1705,468|Újezd u Chanovic,1401,1698,537|Černice,1418,1678,592
+Charvatce|31|2323,2999,220
+Charváty|37|1518,5254,221|Drahlov,1512,5255,224|Čertoryje,1510,5259,218
+Chbany|8|2333,1430,287|Hořenice,2341,1343,338|Malé Krhovice,2337,1377,307|Poláky,2337,1354,335|Přeskaky,2330,1415,308|Roztyly,2344,1437,271|Soběsuky,2352,1428,252|Vadkovice,2341,1384,290|Vikletice,2350,1403,273
+Cheb|7|2080,374,446|Bříza,2092,282,464|Cetnov,2092,303,461|Chvoječná,2104,429,442|Dolní Dvory,2082,416,462|Dřenice,2077,446,461|Horní Dvory,2072,403,478|Hradiště,2085,398,461|Hrozňatov,2024,394,465|Háje,2058,371,490|Jindřichov,2106,400,436|Klest,2103,325,463|Loužek,2103,451,443|Pelhřimov,2063,344,487|Podhoří,2081,329,471|Podhrad,2057,398,457|Skalka,2094,337,473|Střížov,2104,363,447|Tršnice,2109,391,435
+Chelčice|57|1122,2169,458
+Cheznovice|53|1779,1785,474
+Chlebičov|38|1959,5967,276
+Chleby|0|1827,2557,307
+Chleby|35|2223,3089,192|Draho,2209,3089,191
+Chleny|54|2078,4244,368
+Chlistov|24|1320,1361,523
+Chlum|0|1693,2996,447
+Chlum|71|2578,2563,334|Drchlava,2577,2522,313|Hradiště,2580,2520,310|Maršovice,2587,2568,406
+Chlum|53|1936,1660,438
+Chlum|42|1605,1479,496
+Chlum|63|1313,3767,549
+Chlum|57|1447,1851,476
+Chlum Svaté Maří|56|2150,536,542
+Chlum u Třeboně|19|962,2928,483|Lutová,990,2910,459|Mirochov,1009,2941,478|Žíteč,1001,2916,478
+Chlum-Korouhvice|75|1576,4321,532|Chlum,1576,4321,532|Korouhvice,1579,4311,474
+Chlumany|45|1067,1965,520
+Chlumec|73|870,2396,528|Krnín,871,2406,522
+Chlumec|69|2700,1940,243|Hrbovice,2668,1969,172|Stradov,2693,1923,233|Střížovice,2679,1980,280|Český Újezd,2679,1965,195|Žandov,2706,1947,272
+Chlumec nad Cidlinou|15|2154,3460,222|Chlumec nad Cidlinou I,2154,3460,222|Chlumec nad Cidlinou II,2156,3465,219|Chlumec nad Cidlinou III,2153,3453,230|Chlumec nad Cidlinou IV,2163,3460,224|Kladruby,2149,3482,228|Lučice,2138,3462,216|Pamětník,2123,3449,212
+Chlumek|75|1374,3855,585
+Chlumy|42|1438,1639,522
+Chlumín|33|2289,2449,167
+Chlumčany|42|1633,1313,394|Hradčany,1628,1351,460
+Chlumčany|30|2335,1843,220|Vlčí,2333,1853,243
+Chlumětín|75|1727,4003,670
+Chlustina|1|1878,1920,339
+Chlístov|0|1802,2655,369|Racek,1804,2664,328|Žabovřesky,1795,2651,358
+Chlístov|54|2322,4169,353
+Chlístov|63|1202,3744,574
+Chlístovice|27|1886,3202,399|Chroustkov,1872,3185,422|Kralice,1865,3155,469|Kraličky,1867,3149,473|Pivnisko,1852,3136,529|Svatý Jan t. Krsovice,1856,3150,502|Vernýřov,1848,3158,507|Všesoky,1858,3169,461|Zdeslavice,1864,3194,430|Švábínov,1846,3181,464|Žandov,1859,3128,535
+Chmelná|0|1648,2988,485
+Chmelík|58|1773,4333,447
+Chobot|57|1462,1934,455|Újezd u Skaličan,1452,1925,480
+Chocenice|42|1548,1520,452|Chocenická Lhota,1568,1505,445|Kotousov,1556,1510,464|Zhůř,1535,1519,488
+Chocerady|0|1873,2802,296|Komorní Hrádek,1867,2797,362|Samechov,1881,2848,379|Vestec,1860,2825,386|Vlkovec,1872,2819,347
+Choceň|70|2002,4223,291|Březenice,2006,4240,362|Dvořisko,1978,4202,294|Hemže,2011,4246,363|Nová Ves,2060,4152,269|Plchůvky,2040,4165,278|Podrážek,1970,4210,287
+Chocnějovice|31|2577,2971,302|Buda,2601,2984,354|Buřínsko 1.díl,2593,2961,267|Buřínsko 2.díl,2592,2957,279|Drahotice,2581,2983,290|Ouč,2597,2942,371|Rostkov,2590,2946,375|Sovenice,2573,2993,273
+Chocomyšl|10|1467,1131,450
+Chodouny|29|2473,2250,155|Lounky,2481,2240,153
+Chodouň|1|1898,1987,271
+Chodov|56|2241,753,427|Stará Chodovská,2265,721,478
+Chodov|21|2069,863,705
+Chodov|10|1418,830,493
+Chodovlice|29|2463,1993,204
+Chodová Planá|59|1893,730,526|Boněnov,1911,803,645|Dolní Kramolín,1910,749,521|Holubín,1923,746,575|Hostíčkov,1902,821,638|Michalovy Hory,1900,783,515|Pístov,1922,766,623|Výškov,1892,769,608
+Chodská Lhota|10|1358,1083,496
+Chodský Újezd|59|1864,650,566|Dolní Jadruž,1865,687,510|Horní Jadruž,1867,669,521|Nahý Újezdec,1837,686,514|Neblažov,1852,674,494|Štokov,1848,624,569|Žďár,1857,580,698
+Cholenice|20|2325,3281,240
+Cholina|37|1656,5054,263
+Choltice|40|1988,3619,247|Ledec,1974,3594,279|Podhorky,1993,3597,257
+Chomle|53|1862,1634,457
+Chomutice|20|2359,3496,255|Chomutičky,2362,3487,251|Obora,2359,3507,255
+Chomutov|8|2460,1418,339
+Chomýž|26|1362,5645,298
+Choratice|0|1839,2875,446
+Chornice|58|1667,4743,334
+Chorušice|33|2391,2671,301|Choroušky,2399,2665,307|Velký Újezd,2410,2631,320|Zahájí,2374,2667,288
+Choryně|65|1496,5899,274
+Choteč|47|1987,2283,307
+Choteč|40|2083,3880,229
+Choteč|20|2433,3516,309
+Chotilsko|51|1770,2352,341|Cholín-Boubovny,1724,2340,288|Hněvšín,1754,2386,366|Knihy,1751,2396,348|Kobylníky,1740,2399,288|Křeničná,1766,2392,389|Lipí,1763,2357,403|Mokrsko,1745,2337,391|Prostřední Lhota,1755,2342,391|Sejcká Lhota,1753,2362,406|Smilovice,1727,2360,292|Záborná Lhota,1769,2325,372|Živohošť,1760,2418,289
+Chotiměř|29|2548,2001,271
+Chotiněves|29|2552,2279,258|Jištěrpy,2538,2288,263
+Chotovice|58|1851,4171,451
+Chotovice|71|2740,2559,305
+Chotoviny|62|1478,2677,551|Beranova Lhota,1481,2711,482|Broučkova Lhota,1466,2712,487|Jeníčkova Lhota,1457,2715,471|Liderovice,1471,2646,465|Moraveč,1483,2653,488|Polánka,1474,2701,496|Rzavá,1479,2656,484|Sedlečko,1494,2681,509|Vrážná,1459,2688,497|Červené Záhoří,1472,2675,515|Řevnov,1476,2633,481
+Chotusice|27|1949,3394,221|Druhanice,1946,3411,223
+Chotutice|25|2070,2990,211
+Chotyně|28|2836,2869,260|Grabštejn,2850,2877,312
+Chotíkov|44|1793,1318,392
+Chotýčany|72|1067,2521,526
+Chotýšany|0|1744,2815,450|Křemení,1746,2795,459|Městečko,1731,2817,384|Pařezí,1737,2833,390
+Chotěboř|13|1721,3670,525|Bílek,1703,3730,531|Dobkov,1696,3676,544|Klouzovy,1738,3618,514|Počátky,1680,3687,580|Příjemky,1697,3708,576|Rankov,1714,3616,563|Střížov,1678,3722,567|Svinný,1714,3634,554
+Chotěbudice|63|1058,3574,483
+Chotěbuz|22|1768,6569,348
+Chotěmice|62|1275,2877,524
+Chotěnov|58|1823,4190,501
+Chotětov|31|2337,2802,260|Hřivno,2323,2768,258
+Chotěvice|61|2521,3767,354
+Chotěšice|35|2279,3273,215|Břístev,2287,3229,213|Malá Strana,2268,3278,216|Nouzov,2272,3251,212|Nová Ves,2273,3299,219
+Chotěšov|29|2440,2085,198
+Chotěšov|42|1654,1203,333|Hoříkovice,1673,1181,357|Losina,1638,1218,341|Mantov,1647,1209,339|Týnec,1671,1195,354
+Choustník|62|1333,2838,554|Kajetín,1328,2823,512|Předboř,1318,2858,483
+Choustníkovo Hradiště|61|2426,3879,293
+Choťovice|25|2142,3320,205
+Choťánky|35|2138,3162,190
+Chožov|30|2399,1859,226|Mnichovský Týnec,2418,1842,290|Třtěno,2421,1874,194
+Chraberce|30|2408,1830,286
+Chrast|9|1902,3934,288|Chacholice,1884,3949,292|Podlažice,1895,3954,276|Skála,1867,3949,367
+Chrastava|28|2817,2969,298|Andělská Hora,2801,2957,316|Dolní Chrastava,2814,2951,289|Dolní Vítkov,2839,2961,351|Horní Chrastava,2823,2980,317|Horní Vítkov,2853,2972,413|Vysoká,2831,2979,387|Víska,2819,2992,333
+Chrastavec|58|1618,4503,471|Půlpecen,1617,4529,374
+Chrastavice|10|1454,957,451
+Chraštice|51|1577,2072,548|Chraštičky,1572,2079,532
+Chrbonín|62|1359,2864,591
+Chroboly|45|957,2067,761|Leptač,981,2043,673|Lučenice,964,2049,773|Ovesné,934,2058,793|Příslop,952,2126,795|Rohanov,973,2031,819|Záhoří,947,2104,699
+Chromeč|74|1934,4894,299
+Chropyně|26|1356,5365,197|Plešovec,1339,5382,191
+Chroustov|35|2287,3347,250|Dvořiště,2278,3356,237
+Chroustovice|9|1956,3991,258|Březovice,1959,3968,259|Holešovice,1957,3976,259|Lhota u Chroustovic,1943,4003,281|Mentour,1950,4032,286|Městec,1974,4008,263|Poděčely,1944,4021,272
+Chrtníky|40|1982,3605,260
+Chrtníč|13|1768,3444,469
+Chrudichromy|2|1503,4628,334
+Chrudim|9|1951,3796,270|Chrudim I,1951,3796,270|Chrudim II,1950,3805,289|Chrudim III,1942,3799,254|Chrudim IV,1954,3813,268|Medlešice,1980,3772,253|Topol,1961,3840,262|Vestec,1969,3808,262|Vlčnov,1931,3829,272
+Chrustenice|1|2006,2152,281
+Chrást|51|1595,1956,510|Lisovice,1591,1968,491|Namnice,1602,1924,513|Oslí,1595,1927,496
+Chrást|35|2119,2898,222
+Chrást|43|1793,1494,339
+Chrášťany|72|1296,2388,459|Doubrava,1271,2351,405|Doubravka,1282,2364,446|Koloměřice,1280,2399,413|Pašovice,1245,2359,390
+Chrášťany|47|2046,2261,388
+Chrášťany|25|2065,2930,258|Bylany,2064,2909,230|Chotouň,2067,2957,239
+Chrášťany|52|2146,1667,384|Nový Dvůr,2163,1679,399
+Chrášťany|0|1792,2582,303|Benice,1798,2556,356|Soběšovice,1796,2544,347|Černíkovice,1778,2575,354
+Chrášťovice|57|1333,1897,524|Klínovice,1313,1882,474
+Chržín|23|2295,2270,210|Budihostice,2295,2254,188|Dolní Kamenice,2293,2242,186
+Chuchelna|55|2602,3300,390|Komárov,2590,3277,665|Lhota,2585,3298,582
+Chuchelná|38|1987,6117,245
+Chudenice|24|1467,1174,492|Bezpravovice,1448,1144,539|Býšov,1482,1188,504|Lučice,1451,1163,495|Slatina,1446,1188,433
+Chudenín|24|1293,1101,480|Fleky,1290,1045,583|Hadrava,1311,1124,452|Liščí,1311,1044,525|Skelná Huť,1280,1116,514|Suchý Kámen,1268,1114,728|Svatá Kateřina,1273,1065,638|Uhliště,1281,1091,514
+Chuderov|69|2689,2046,347|Chuderovec,2699,2042,449|Libov,2706,2072,421|Lipová,2716,2088,451|Radešín,2702,2068,446|Žežice,2686,2071,379
+Chudeřice|15|2149,3551,236
+Chudoslavice|29|2583,2187,288|Myštice,2573,2183,312
+Chudíř|31|2309,3014,244
+Chudčice|4|1288,4459,250
+Chvalatice|68|948,3751,445
+Chvaletice|40|2034,3418,221|Hornická Čtvrť,2022,3435,271
+Chvaleč|61|2596,4039,499|Petříkovice,2596,3990,434
+Chvalkovice|36|2414,3978,313|Kopaniny,2429,3947,421|Malá Bukovina,2420,3962,364|Miskolezy,2409,3994,344|Střeziměřice,2408,3957,332|Velká Bukovina,2416,3955,342|Výhled,2426,3958,404
+Chvalkovice|66|1187,5110,337
+Chvalnov-Lísky|26|1167,5233,311|Chvalnov,1167,5233,311|Lísky,1169,5211,282
+Chvalovice|68|787,4082,217|Hatě,764,4064,235
+Chvalovice|45|1010,2232,462
+Chvalíkovice|38|1886,5911,298
+Chvalčov|26|1389,5711,379
+Chvalšiny|73|854,2211,572|Borová,878,2215,625|Hejdlov,859,2247,659|Červený Dvůr,846,2230,557
+Chvatěruby|33|2233,2343,196
+Chvojenec|40|2110,3937,246
+Chválenice|43|1643,1476,458|Chouzovy,1625,1475,435|Želčany,1629,1483,415
+Chyjice|20|2388,3295,267
+Chyňava|1|2027,2074,398|Lhotka u Berouna,1996,2100,406|Libečov,2027,2098,392|Malé Přílepy,2012,2115,383|Podkozí,2048,2113,382
+Chyše|21|2105,1249,461|Chýšky,2107,1259,474|Dvorec,2074,1280,444|Jablonná,2068,1283,440|Luby,2081,1273,449|Podštěly,2118,1265,528|Poříčí,2089,1276,442|Radotín,2072,1255,580|Čichořice,2097,1272,454|Číhání,2093,1286,470|Žďárek,2110,1289,553
+Chyšky|49|1523,2428,666|Branišov,1546,2438,642|Branišovice,1517,2373,561|Hněvanice,1515,2366,557|Hrachov,1530,2421,656|Kvašťov,1513,2444,634|Květuš,1521,2453,609|Mezný,1551,2411,595|Nosetín,1534,2445,652|Nová Ves,1533,2432,665|Nálesí,1537,2395,622|Podchýšská Lhota,1512,2420,566|Radíkovy,1541,2416,669|Ratiboř,1525,2386,575|Ratibořec,1529,2379,612|Rohozov,1501,2415,595|Růžená,1531,2458,629|Vilín,1537,2435,668|Voděrady,1534,2413,642|Záluží,1513,2393,601
+Chyšná|41|1586,3100,489
+Chářovice|0|1820,2578,320
+Chýnice|47|1996,2264,326
+Chýnov|62|1407,2811,485|Dobronice u Chýnova,1432,2775,503|Kloužovice,1421,2801,480|Velmovice,1427,2808,498|Záhostice,1399,2817,479
+Chýně|47|2061,2227,372
+Chýstovice|41|1586,3080,502|Jedlina,1582,3071,512
+Chýšť|40|2128,3541,255
+Chřenovice|13|1717,3216,462
+Chřibská|11|2863,2483,350|Dolní Chřibská,2866,2470,335|Horní Chřibská,2858,2497,388|Krásné Pole,2852,2502,402
+Chříč|44|1972,1646,380|Lhota,1989,1650,408
+Cidlina|63|1128,3736,551
+Cikháj|75|1645,3967,665
+Citice|56|2163,613,416|Hlavno,2149,598,418
+Citonice|68|884,3964,364
+Citov|50|1468,5325,202
+Cizkrajov|19|1031,3390,480|Dolní Bolíkov,1036,3369,486|Holešice,1026,3417,477|Mutná,1017,3404,473
+Cotkytle|70|1936,4724,625|Herbortice,1936,4705,534|Janoušov,1917,4734,555|Mezilesí,1933,4679,619
+Crhov|2|1545,4435,544
+Ctiboř|59|1827,610,594|Březí,1839,636,549
+Ctiboř|0|1737,2904,400|Hrádek,1738,2917,351
+Ctidružice|68|983,3860,392
+Ctiměřice|31|2378,2993,274
+Ctiněves|29|2375,2307,238
+Ctětín|9|1830,3839,509|Bratroňov,1839,3834,447|Strkov,1831,3852,487|Vranov,1818,3840,565
+Cvikov|71|2777,2633,360|Cvikov I,2777,2633,360|Cvikov II,2780,2626,372|Drnovec,2777,2657,369|Lindava,2749,2660,304|Naděje,2811,2651,418|Svitava,2732,2635,298|Trávník,2802,2651,407|Záhořín,2728,2618,352
+Cvrčovice|23|2180,2155,331
+Cvrčovice|4|994,4514,182
+Církvice|27|1946,3335,215|Jakub,1953,3337,226
+Církvice|25|1909,3016,389
+Císařov|50|1466,5353,202
+Cítoliby|30|2333,1812,238
+Cítov|33|2372,2398,180|Daminěves,2361,2385,169
+Daleké Dušníky|51|1727,2187,399|Druhlice,1728,2168,399
+Dalečín|75|1591,4240,478|Hluboké,1584,4294,570|Veselí,1591,4276,637
+Dalešice|16|2682,3185,566
+Dalešice|63|1129,4082,401
+Dalovice|21|2248,896,384|Vysoká,2255,902,398|Všeborovice,2246,905,439
+Dalovice|31|2426,2880,258|U Česany,2414,2897,215
+Dambořice|14|1038,4918,213
+Damnice|68|920,4374,197
+Damníkov|70|1871,4560,370
+Darkovice|38|1936,6222,246
+Daskabát|37|1579,5447,337
+Dasnice|56|2146,567,421
+Dasný|72|1019,2407,385
+Davle|47|1892,2400,212|Sloup,1887,2377,341|Sázava,1886,2397,228
+Dačice|19|1082,3437,469|Borek,1075,3461,485|Bílkov,1085,3479,481|Chlumec,1050,3463,502|Dačice I,1082,3437,469|Dačice II,1077,3435,465|Dačice III,1077,3440,466|Dačice IV,1080,3428,473|Dačice V,1083,3431,491|Dolní Němčice,1096,3395,508|Hostkovice,1082,3384,492|Hradišťko,1060,3440,475|Lipolec,1087,3358,518|Malý Pěčín,1107,3458,486|Prostřední Vydří,1123,3413,506|Toužín,1074,3419,465|Velký Pěčín,1121,3448,469
+Daňkovice|75|1654,4149,667
+Dašice|40|2028,3912,229|Malolánské,2032,3874,230|Pod Dubem,2027,3854,235|Prachovice,2024,3939,230|Velkolánské,2037,3904,227|Zminný,2028,3865,232
+Deblín|4|1320,4346,464
+Dehtáře|41|1486,3275,525|Milotice,1498,3277,495|Onšovice,1489,3288,495|Vadčice,1494,3269,532
+Desná|58|1808,4224,448
+Desná|16|2760,3303,524|Desná I,2760,3303,524|Desná II,2755,3320,554|Desná III,2765,3335,595
+Dešenice|24|1274,1171,507|Datelov,1249,1226,633|Divišovice,1266,1234,572|Děpoltice,1263,1217,634|Matějovice,1260,1178,645|Milence,1274,1158,494|Městiště,1247,1238,610|Oldřichovice,1264,1220,643|Žiznětice,1289,1190,583
+Dešná|67|1267,5846,348
+Dešná|19|958,3543,466|Bělčovice,985,3510,531|Chvalkovice,973,3503,522|Dančovice,957,3559,460|Hluboká,922,3522,483|Plačovice,964,3544,468|Rancířov,934,3527,472
+Dešov|63|986,3701,465
+Deštnice|30|2231,1610,349|Sádek,2242,1595,319
+Deštná|2|1613,4564,451|Rumberk,1609,4563,422
+Deštná|19|1265,2924,522|Lipovka,1286,2886,526
+Deštné v Orlických horách|54|2305,4351,653
+Divec|15|2240,3922,259
+Divišov|0|1788,2876,471|Dalovy,1795,2857,463|Křešice,1810,2846,406|Lbosín,1790,2834,463|Měchnov,1796,2900,481|Radonice,1785,2941,365|Zdebuzeves,1777,2959,447|Šternov,1804,2910,423
+Diváky|6|989,4792,228
+Dlažkovice|29|2466,1965,267
+Dlažov|24|1366,1166,511|Buková,1380,1167,495|Miletice,1356,1166,485|Nová Víska,1374,1152,559|Soustov,1377,1187,476|Vráž,1375,1169,533
+Dlouhomilov|74|1907,4991,317|Benkov,1893,5022,393
+Dlouhopolsko|35|2175,3306,233
+Dlouhoňovice|70|2070,4442,416
+Dlouhá Brtnice|18|1236,3604,612
+Dlouhá Lhota|62|1353,2789,438
+Dlouhá Lhota|2|1429,4510,470
+Dlouhá Lhota|51|1721,2121,429
+Dlouhá Lhota|31|2420,3054,227
+Dlouhá Loučka|58|1701,4641,405
+Dlouhá Loučka|37|1816,5180,265|Křivá,1836,5199,398|Plinkout,1838,5168,288
+Dlouhá Stráň|5|1960,5501,530
+Dlouhá Třebová|70|1940,4423,342
+Dlouhá Ves|24|1196,1509,513|Annín,1174,1513,532|Bohdašice,1180,1522,602|Janovice,1202,1515,550|Nové Městečko,1179,1498,521|Platoř,1196,1531,657|Rajsko,1173,1502,558
+Dlouhá Ves|13|1579,3675,467
+Dlouhé|75|1509,4123,556
+Dlouhý Most|28|2712,3076,494
+Dlouhý Újezd|59|1768,628,532
+Dnešice|42|1605,1265,365|Černotín,1619,1238,354
+Dobelice|68|1017,4279,257
+Dobev|49|1318,2072,450|Malé Nepodřice,1305,2094,413|Nová Dobev,1295,2039,399|Oldřichov,1317,2108,396|Stará Dobev,1296,2047,389|Velké Nepodřice,1318,2072,450
+Dobkovice|11|2715,2193,136|Poustka,2712,2163,235|Prosetín,2713,2166,226
+Dobratice|12|1660,6492,394
+Dobrkovice|67|1094,5670,272
+Dobrná|11|2770,2293,400|Brložec,2777,2312,475
+Dobrochov|48|1386,5106,233
+Dobrohošť|19|1078,3488,517
+Dobromilice|48|1358,5142,216
+Dobroměřice|30|2370,1795,183
+Dobronice u Bechyně|62|1343,2497,414
+Dobronín|18|1478,3650,481
+Dobroslavice|38|1880,6141,315
+Dobroutov|18|1462,3736,515
+Dobrovice|31|2369,2962,246|Bojetice,2378,2966,310|Chloumek,2382,2930,347|Holé Vrchy,2391,2979,287|Libichov,2353,2918,213|Sýčina,2367,2934,217|Týnec,2375,2980,306|Úherce,2370,2985,243
+Dobrovítov|27|1788,3329,491|Dědice,1783,3304,521
+Dobrovíz|47|2113,2218,351
+Dobročkovice|66|1163,5109,271
+Dobročovice|46|2056,2700,280
+Dobruška|54|2292,4160,295|Běstviny,2320,4147,303|Chábory,2272,4194,333|Domašín,2290,4201,385|Křovice,2303,4166,322|Mělčany,2276,4164,293|Pulice,2297,4134,275|Spáleniště,2280,4242,425
+Dobrá|12|1674,6414,331
+Dobrá Voda|41|1358,3270,644|Letny,1367,3281,624|Rohovka,1340,3270,659
+Dobrá Voda|75|1394,4065,554
+Dobrá Voda u Hořic|20|2348,3603,275
+Dobrá Voda u Pacova|41|1404,3028,628
+Dobrá Voda u Českých Budějovic|72|968,2525,422
+Dobré|54|2270,4264,444|Chmeliště,2272,4293,566|Hlinné,2254,4276,441|Kamenice,2277,4254,447|Rovné,2284,4286,566|Šediviny,2294,4311,693
+Dobré Pole|6|824,4535,184
+Dobrčice|50|1402,5480,243
+Dobršín|24|1261,1561,467
+Dobřany|42|1655,1293,327|Vodní Újezd,1658,1258,328|Šlovice,1677,1349,389
+Dobřany|54|2322,4285,634
+Dobřejovice|46|1982,2578,329
+Dobřenice|15|2148,3641,267
+Dobřeň|33|2479,2557,354|Jestřebice,2463,2571,344|Klučno,2467,2598,278|Střezivojice,2491,2557,379|Vlkov,2505,2572,353
+Dobřichov|25|2080,3032,195
+Dobřichovice|47|1927,2275,206
+Dobříkov|70|2003,4134,265|Rzy,2004,4119,257
+Dobřínsko|68|1052,4262,295
+Dobřív|53|1716,1687,418|Pavlovsko,1720,1665,423
+Dobříč|44|1885,1468,402|Čivice,1883,1512,341
+Dobříč|47|2020,2259,381
+Dobříň|29|2438,2294,156
+Dobříš|51|1781,2167,383|Trnová,1794,2132,412
+Dobšice|72|1216,2484,483
+Dobšice|68|848,4085,215
+Dobšice|35|2132,3269,202
+Dobšín|31|2483,3117,316|Kamenice,2490,3111,338
+Dohalice|15|2287,3694,255|Horní Dohalice,2284,3707,268
+Doksany|29|2455,2161,160
+Doksy|23|2119,2048,399
+Doksy|71|2565,2656,280|Břehyně,2576,2692,275|Kruh,2498,2660,341|Obora,2545,2672,280|Staré Splavy,2589,2632,274|Vojetín,2490,2648,368|Zbyny,2553,2617,302|Žďár,2504,2676,322
+Dolany|23|2115,2150,369
+Dolany|24|1443,1248,386|Andělice,1411,1242,425|Balkovy,1444,1217,411|Komošín,1439,1258,453|Malechov,1456,1259,384|Sekrýt,1431,1263,450|Svrčovec,1425,1245,391|Výrov,1454,1263,380|Řakom,1432,1223,487
+Dolany|37|1650,5322,252|Pohořany,1674,5381,548|Véska,1658,5355,355
+Dolany|44|1808,1472,343|Habrová,1807,1479,329
+Dolany|40|2113,3692,225
+Dolany|36|2380,3961,276|Krabčice,2395,3947,280|Sebuč,2395,3970,321|Svinišťany,2393,3985,297|Čáslavky,2376,3948,276
+Dolany nad Vltavou|33|2222,2350,187|Debrno,2217,2325,246
+Dolce|42|1553,1393,460
+Dolenice|68|909,4366,226
+Dolní Benešov|38|1921,6108,227|Zábřeh,1921,6083,231
+Dolní Bezděkov|9|1960,3884,246
+Dolní Bečva|65|1455,6194,432
+Dolní Beřkovice|33|2393,2450,162|Podvlčí,2398,2418,169|Vliněves,2373,2450,162
+Dolní Bojanovice|14|859,5029,175
+Dolní Bousov|31|2438,3128,241|Bechov,2440,3088,236|Horní Bousov,2461,3117,284|Ošťovice,2466,3132,261|Střehom,2474,3134,265|Svobodín,2435,3088,235|Vlčí Pole,2414,3135,255
+Dolní Branná|61|2593,3594,434
+Dolní Brusnice|61|2459,3727,366
+Dolní Bukovsko|72|1171,2581,447|Bzí,1182,2540,490|Horní Bukovsko,1187,2570,497|Hvozdno,1154,2558,491|Pelejovice,1151,2596,443|Popovice,1161,2563,482|Radonice,1143,2548,526|Sedlíkovice,1162,2617,425
+Dolní Bělá|44|1896,1273,460
+Dolní Břežany|47|1963,2458,336|Jarov,1954,2395,213|Lhota,1956,2432,348|Zálepy,1952,2406,315
+Dolní Cerekev|18|1344,3457,536|Nový Svět,1344,3470,526|Spělov,1332,3444,537
+Dolní Chvatliny|25|1980,3069,293|Horní Chvatliny,1975,3059,321|Mančice,1982,3092,316
+Dolní Dobrouč|70|1993,4498,365|Horní Dobrouč,1968,4511,389|Lanšperk,1996,4456,439
+Dolní Domaslavice|12|1710,6477,320
+Dolní Dubňany|68|1056,4227,310
+Dolní Dunajovice|6|854,4593,182
+Dolní Dvořiště|73|656,2452,619|Budákov,675,2503,644|Jenín,642,2404,675|Rybník,646,2432,669|Rychnov nad Malší,668,2484,606|Tichá,642,2521,653|Trojany,662,2433,688|Všeměřice,687,2475,626
+Dolní Dvůr|61|2652,3656,565
+Dolní Habartice|11|2747,2333,222
+Dolní Hbity|51|1657,2170,400|Horní Líšnice,1637,2163,398|Jelence,1671,2157,437|Kaliště,1649,2194,452|Káciň,1648,2121,452|Luhy,1661,2198,372|Nepřejov,1641,2174,485|Třtí,1656,2221,363
+Dolní Heřmanice|75|1305,4060,481|Oslava,1287,4061,394
+Dolní Hořice|62|1435,2851,553|Chotčiny,1447,2831,580|Hartvíkov,1453,2866,650|Horní Hořice,1434,2864,565|Kladruby,1418,2845,548|Lejčkov,1433,2882,583|Mašovice,1445,2814,558|Nové Dvory,1398,2885,514|Oblajovice,1443,2882,651|Pořín,1412,2880,566|Prasetín,1437,2897,621|Radostovice,1418,2864,533
+Dolní Hrachovice|62|1486,2797,514|Horní Hrachovice,1486,2806,535|Mostek,1494,2816,559
+Dolní Hradiště|44|1914,1496,344
+Dolní Kalná|61|2539,3639,380|Slemeno,2540,3664,367
+Dolní Kounice|4|1070,4465,197
+Dolní Kralovice|0|1645,3179,462|Libčice,1664,3201,451|Martinice u Dolních Kralovic,1641,3205,464|Střítež,1664,3157,420|Vraždovy Lhotice,1641,3180,466|Zahrádčice,1659,3195,429
+Dolní Krupá|31|2546,2867,279
+Dolní Krupá|13|1661,3603,478|Chrast,1646,3610,450
+Dolní Lažany|63|1100,3823,474
+Dolní Lhota|67|1137,5812,300
+Dolní Lhota|39|1842,6092,303
+Dolní Libochová|75|1408,4185,487
+Dolní Lochov|20|2453,3286,296
+Dolní Lomná|12|1548,6706,459
+Dolní Loučky|4|1361,4359,281|Střemchoví,1362,4369,305
+Dolní Lukavice|42|1602,1344,348|Krasavce,1598,1369,374|Lišice,1614,1354,353|Snopoušovy,1613,1385,366
+Dolní Lutyně|22|1899,6428,214|Věřňovice,1925,6414,199
+Dolní Lánov|61|2587,3664,411
+Dolní Morava|70|2123,4800,615|Horní Morava,2145,4803,734|Velká Morava,2130,4803,641
+Dolní Moravice|5|1977,5322,601|Horní Moravice,1982,5298,628|Nová Ves,1991,5275,721
+Dolní Město|13|1628,3382,439|Dobrá Voda Lipnická,1620,3326,561|Loukov,1629,3343,488|Meziklasí,1640,3354,456|Rejčkov,1624,3311,607|Smrčensko,1642,3363,466
+Dolní Nivy|56|2243,637,554|Boučí,2235,588,531|Horní Nivy,2248,625,603|Horní Rozmyšl,2252,658,578
+Dolní Novosedly|49|1329,2196,486|Chrastiny,1325,2211,482|Horní Novosedly,1322,2195,528
+Dolní Němčí|64|968,5586,258
+Dolní Nětčice|50|1476,5675,272
+Dolní Olešnice|61|2524,3712,354
+Dolní Podluží|11|2880,2595,395|Kateřina,2881,2576,411|Světliny 2.díl,2889,2584,503
+Dolní Pohleď|27|1743,3134,394|Měchonice,1746,3157,433
+Dolní Poustevna|11|2983,2287,311|Horní Poustevna,2998,2292,335|Karlín,2996,2306,346|Marketa,3003,2308,392|Nová Víska,3009,2283,399
+Dolní Pěna|19|1110,3022,479
+Dolní Přím|15|2240,3708,281|Horní Přím,2231,3714,300|Jehlice,2231,3681,256|Nový Přím,2228,3692,252|Probluz,2244,3716,300
+Dolní Radechová|36|2438,4151,362
+Dolní Roveň|40|2029,3968,231|Horní Roveň,2021,3994,235|Komárov,2041,3944,228|Litětiny,2021,4018,239
+Dolní Rožínka|75|1477,4210,517|Horní Rozsíčka,1454,4207,540
+Dolní Rychnov|56|2165,645,425
+Dolní Slivno|31|2309,2733,270|Slivínko,2303,2730,286
+Dolní Sokolovec|13|1727,3715,466|Horní Sokolovec,1723,3702,474
+Dolní Stakory|31|2437,2972,235
+Dolní Studénky|74|1935,4971,303|Králec,1938,4985,321
+Dolní Tošanovice|12|1684,6488,356
+Dolní Těšice|50|1495,5807,330
+Dolní Třebonín|73|855,2410,526|Dolní Svince,857,2432,516|Horní Svince,844,2442,541|Horní Třebonín,850,2411,540|Prostřední Svince,849,2437,537|Záluží,875,2381,522|Čertyně,883,2387,508|Štěkře,865,2379,533
+Dolní Vilémovice|63|1154,3977,475
+Dolní Vilímeč|18|1136,3520,541
+Dolní Věstonice|6|887,4644,169
+Dolní Zimoř|33|2427,2501,210
+Dolní Zálezly|69|2597,2043,162
+Dolní Újezd|50|1546,5535,291|Skoky,1552,5526,352|Staměřice,1559,5509,383
+Dolní Újezd|58|1826,4255,415|Jiříkov,1845,4254,375|Václavky,1851,4244,371
+Dolní Čermná|70|1980,4565,397|Jakubovice,1955,4562,433
+Dolní Řasnice|28|2946,3169,363
+Dolní Ředice|40|2078,3924,232
+Dolní Žandov|7|2018,551,537|Horní Žandov,2004,553,557|Podlesí,2044,564,524|Salajna,2028,511,496|Úbočí,2029,566,529
+Dolní Životice|38|1897,5780,305|Hertice,1908,5798,333
+Dolní Žďár|19|1101,2988,455|Horní Lhota,1093,2983,449
+Doloplazy|37|1567,5411,292
+Doloplazy|48|1350,5160,213|Poličky,1354,5165,219
+Dolánky nad Ohří|29|2473,2163,157
+Domamil|63|1083,3696,498
+Domanín|19|972,2740,453
+Domanín|14|1002,5285,229
+Domašov|4|1245,4344,469
+Domašov nad Bystřicí|37|1742,5445,501
+Domašov u Šternberka|37|1706,5338,438
+Domašín|8|2421,1172,571|Louchov,2426,1191,559|Nová Víska,2439,1186,720|Petlery,2413,1160,539
+Domaželice|50|1428,5546,231
+Domažlice|10|1439,919,435|Bezděkovské Předměstí,1436,919,430|Dolejší Předměstí,1441,936,423|Havlovice,1431,889,446|Hořejší Předměstí,1439,919,435|Město,1440,930,431|Týnské Předměstí,1443,931,437
+Domoraz|24|1251,1662,515
+Domousnice|31|2394,3102,271|Skyšice,2421,3104,242
+Domoušice|30|2234,1730,397|Solopysky,2261,1746,314
+Dománovice|25|2112,3323,233
+Doubek|46|2018,2738,409
+Doubice|11|2889,2462,395
+Doubrava|22|1859,6480,227
+Doubravice|72|936,2511,489
+Doubravice|57|1352,1862,538|Nahošín,1352,1840,527
+Doubravice|61|2405,3762,385|Velehrádek,2393,3759,327|Zálesí,2415,3780,447
+Doubravice nad Svitavou|2|1437,4629,311
+Doubravička|31|2395,2776,281
+Doubravník|4|1424,4353,315|Křížovice,1441,4363,493
+Doubravy|67|1142,5668,340
+Doubravčice|25|2022,2793,351
+Doudleby|72|894,2501,416|Straňany,890,2505,422
+Doudleby nad Orlicí|54|2107,4261,285|Vyhnánov,2101,4261,293
+Doupovské Hradiště|21|2231,1014,478|Dolní Lomnice,2264,1021,411|Lučiny,2231,1014,478|Svatobor,2244,1021,517|Činov,2196,1005,661
+Doupě|18|1237,3435,592
+Doňov|19|1213,2776,446
+Drachkov|57|1243,1842,453
+Drahanovice|37|1579,5077,245|Kníničky,1573,5059,265|Lhota pod Kosířem,1564,5050,341|Ludéřov,1579,5050,297|Střížov,1584,5056,277
+Drahany|48|1433,4897,626
+Drahelčice|47|2032,2203,372
+Drahenice|51|1521,1958,500
+Drahkov|42|1557,1472,443
+Drahlín|51|1732,1969,526
+Drahobudice|25|1937,3066,347
+Drahobuz|29|2525,2321,183|Břehoryje,2541,2309,210|Strážiště,2538,2335,268
+Drahonice|57|1201,2075,470|Albrechtice,1198,2098,445
+Drahonín|4|1414,4277,512
+Drahotín|10|1524,758,490
+Drahotěšice|72|1124,2547,529
+Drahouš|52|2080,1476,533|Svatý Hubert,2071,1512,567|Tlestky,2075,1464,526
+Drahov|62|1175,2754,433
+Drahoňův Újezd|53|1877,1726,413
+Drahňovice|0|1822,2902,426
+Draženov|10|1456,873,461
+Dražeň|44|1927,1288,537
+Dražice|62|1429,2590,472
+Dražičky|62|1399,2599,456
+Dražovice|24|1225,1607,496
+Dražovice|66|1195,4943,267
+Dražíč|72|1306,2384,449|Březí,1308,2361,442|Karlov-Nepomuk,1324,2386,445|Vranov,1304,2351,420
+Dražůvky|14|1031,5019,198
+Drevníky|51|1720,2274,324|Drhovce,1728,2233,428|Nechalov,1726,2249,402|Slovanská Lhota,1722,2261,345
+Drhovice|62|1433,2558,474
+Drhovle|49|1334,2041,459|Brloh,1327,2018,418|Chlaponice,1335,2074,452|Drhovle Ves,1334,2041,459|Drhovle Zámek,1338,2048,471|Dubí Hora,1349,2013,474|Mladotice,1338,2068,465|Pamětice,1341,2034,465
+Drhovy|51|1739,2232,410|Homole,1734,2265,419
+Drmoul|7|1939,666,567
+Drnek|23|2196,1972,419
+Drnholec|6|857,4486,182
+Drnovice|66|1276,4951,266
+Drnovice|67|1179,5957,417
+Drnovice|2|1469,4542,352
+Drobovice|27|1890,3413,261
+Droužetice|57|1289,1898,442|Černíkov,1303,1896,447
+Droužkovice|8|2431,1429,305
+Drozdov|1|1863,1841,396
+Drozdov|74|1908,4787,527
+Drslavice|64|1047,5600,203
+Drslavice|45|1025,1921,663|Chválov,1021,1906,715|Trpín,1017,1902,689|Škarez 1.díl,1029,1893,814|Švihov,1032,1909,720
+Druhanov|13|1699,3410,506
+Drunče|19|1297,2936,567|Annovice,1300,2937,576
+Druztová|44|1797,1449,337
+Družec|23|2103,2045,379
+Drysice|66|1335,5058,272
+Dráchov|62|1226,2707,421
+Drásov|51|1702,2118,435|Skalka,1707,2108,429
+Drásov|4|1332,4478,281
+Drážov|57|1167,1741,664|Dobrš,1156,1754,707|Kváskovice,1176,1737,717|Zálesí,1165,1724,731
+Držkov|16|2688,3303,504
+Držková|67|1319,5786,373
+Držovice|48|1491,5134,221
+Dub|45|1108,2012,478|Borčice,1109,2038,477|Dubská Lhota,1102,2027,466|Dvorec,1094,2044,463|Javornice,1122,2004,479
+Dub nad Moravou|37|1482,5277,213|Bolelouc,1495,5272,211|Tučapy,1490,5274,214
+Dubany|40|1993,3725,236
+Dubenec|61|2378,3795,299
+Dubenec|51|1696,2079,463
+Dubicko|74|1828,4963,273
+Dubičné|72|981,2539,482
+Dublovice|51|1672,2361,360|Břekova Lhota,1659,2365,390|Chramosty,1666,2324,371|Líchovy,1676,2320,350|Zvírotice,1698,2298,302
+Dubnice|71|2726,2809,320
+Dubno|51|1696,2052,487
+Dubné|72|976,2360,411|Jaronice,997,2354,398|Křenovice,986,2360,404|Třebín,967,2385,414
+Dubovice|41|1433,3175,567
+Dubá|71|2540,2540,270|Bukovec,2509,2487,252|Deštná,2522,2516,242|Dražejov,2510,2548,379|Dřevčice,2577,2497,356|Heřmánky,2589,2475,358|Horky,2546,2585,330|Horní Dubová Hora,2539,2508,359|Kluk,2511,2568,320|Korce,2538,2603,352|Křenov,2523,2568,311|Lhota,2569,2498,348|Nedamov,2528,2575,303|Nedvězí,2505,2532,421|Nový Berštejn,2549,2545,299|Panská Ves,2528,2565,309|Plešivec,2535,2580,319|Sušice,2594,2503,340|Zakšín,2526,2493,251|Zátyní,2557,2496,334
+Dubí|60|2681,1789,388|Bystřice,2668,1806,299|Běhánky,2680,1806,355|Cínovec,2732,1769,823|Drahůnky,2678,1814,316|Mstišov,2665,1781,292|Pozorka,2661,1795,311
+Dubčany|37|1649,5079,241
+Dubňany|14|917,5090,194
+Duchcov|60|2604,1746,220
+Dudín|18|1451,3398,625
+Dukovany|63|1081,4192,353
+Dunajovice|19|1035,2695,458
+Dunice|0|1603,3153,456
+Dušejov|18|1409,3433,612
+Dušníky|29|2425,2190,207
+Dvakačovice|9|1979,3894,251
+Dvorce|18|1375,3490,514
+Dvorce|5|1833,5548,554|Rejchartice,1808,5523,633
+Dvory|35|2212,2995,193|Veleliby,2211,3022,191
+Dvory|45|1039,1946,624
+Dvory nad Lužnicí|19|853,2901,460
+Dvůr Králové nad Labem|61|2432,3814,299|Lipnice,2422,3787,330|Verdek,2448,3789,307|Zboží,2431,3850,294|Žirecká Podstráň,2410,3829,292|Žireč,2414,3849,280
+Dyje|68|847,4116,224
+Dyjice|18|1175,3494,537|Dolní Dvorce,1191,3499,520|Dyjička,1188,3501,535|Rozsíčky,1176,3513,606|Stranná,1195,3511,551
+Dyjákovice|68|772,4301,194
+Dyjákovičky|68|782,4096,215
+Dymokury|35|2246,3203,211|Svídnice,2263,3182,201|Černá Hora,2250,3179,203
+Dynín|72|1137,2631,425|Lhota,1129,2660,430
+Dzbel|48|1613,4851,495
+Dílce|20|2467,3359,288
+Díly|10|1446,786,602
+Dírná|62|1243,2845,471|Lžín,1228,2797,443|Nová Ves,1266,2836,488|Závsí,1239,2820,477|Záříčí,1250,2827,458
+Dívčice|72|1109,2309,399|Dubenec,1115,2296,399|Novosedly,1092,2281,397|Zbudov,1092,2309,391|Česká Lhota,1100,2282,397
+Dívčí Hrad|5|2244,5634,310
+Dívčí Kopy|19|1260,3046,565
+Dýšina|43|1777,1492,362|Nová Huť,1780,1510,330
+Dědice|63|1030,3728,479
+Dědová|9|1761,3986,668
+Děhylov|38|1869,6163,297
+Děkanovice|0|1619,3149,474
+Děkov|52|2171,1554,374|Nová Ves,2172,1571,425|Vlkov,2184,1566,352
+Děpoltovice|21|2295,814,496|Nivy,2279,846,447
+Dětenice|20|2368,3171,226|Brodek,2357,3168,220|Osenice,2371,3158,256
+Dětkovice|48|1415,5082,248
+Dětkovice|66|1273,5144,270
+Dětmarovice|22|1894,6461,231|Koukolná,1886,6484,211
+Dětřichov|28|2893,3037,362
+Dětřichov|58|1800,4533,511
+Dětřichov nad Bystřicí|5|1834,5402,612|Krahulčí,1796,5385,629
+Dětřichov u Moravské Třebové|58|1787,4710,384
+Děčany|29|2439,1908,232|Lukohořany,2436,1934,206|Semeč,2446,1895,256|Solany,2453,1919,236
+Děčín|11|2775,2198,146|Děčín I-Děčín,2782,2215,140|Děčín II-Nové Město,2782,2235,202|Děčín III-Staré Město,2770,2217,140|Děčín IV-Podmokly,2775,2198,146|Děčín IX-Bynov,2782,2156,183|Děčín V-Rozbělesy,2765,2204,137|Děčín VI-Letná,2772,2190,164|Děčín VII-Chrochvice,2755,2182,180|Děčín VIII-Dolní Oldřichov,2781,2173,178|Děčín X-Bělá,2787,2171,246|Děčín XI-Horní Žleb,2791,2228,142|Děčín XII-Vilsnice,2748,2176,173|Děčín XIII-Loubí,2807,2237,161|Děčín XIV-Dolní Žleb,2842,2216,159|Děčín XIX-Čechy,2786,2168,243|Děčín XV-Prostřední Žleb,2806,2232,137|Děčín XVI-Přípeř,2786,2200,287|Děčín XVII-Jalůvčí,2789,2191,272|Děčín XVIII-Maxičky,2813,2180,438|Děčín XX-Nová Ves,2788,2152,249|Děčín XXI-Horní Oldřichov,2778,2164,226|Děčín XXII-Václavov,2766,2178,258|Děčín XXIII-Popovice,2768,2177,286|Děčín XXIV-Krásný Studenec,2763,2160,291|Děčín XXIX-Hoštice nad Labem,2722,2207,319|Děčín XXV-Chmelnice,2752,2171,249|Děčín XXVI-Bechlejovice,2761,2245,160|Děčín XXVII-Březiny,2764,2245,182|Děčín XXVIII-Folknáře,2780,2255,288|Děčín XXX-Velká Veleň,2731,2254,423|Děčín XXXI-Křešice,2750,2201,156|Děčín XXXII-Boletice nad Labem,2740,2191,147|Děčín XXXIII-Nebočady,2731,2190,145|Děčín XXXIV-Chlum,2750,2237,351|Děčín XXXV-Lesná,2724,2231,421
+Dřenice|9|1983,3745,242
+Dřetovice|23|2183,2210,263
+Dřevnovice|48|1328,5143,212
+Dřevohostice|50|1426,5592,240
+Dřevčice|46|2168,2628,228
+Dřevěnice|20|2452,3447,306|Dolánky,2452,3453,316
+Dřešín|57|1161,1776,575|Chvalšovice,1143,1758,615|Dřešínek,1168,1772,622|Hořejšice,1170,1768,650
+Dřínov|23|2276,2070,276|Drchkov,2266,2076,234
+Dřínov|33|2274,2398,198
+Dřínov|26|1293,5233,298
+Dřísy|46|2256,2644,173
+Dříteč|40|2105,3809,224
+Dříteň|72|1143,2346,436|Chvalešovice,1164,2306,424|Libív,1135,2361,460|Malešice,1161,2325,425|Radomilice,1123,2259,401|Strachovice,1149,2306,409|Velice,1123,2360,441|Záblatí,1134,2284,416|Záblatíčko,1130,2270,411
+Důl|41|1452,3030,527|Nová Ves,1463,3033,498
+Džbánice|68|1001,4211,328
+Džbánov|70|1916,4160,306
+Ejpovice|53|1746,1514,359
+Erpužice|59|1807,1036,465|Blahousty,1803,1084,396|Malovice,1790,1057,430
+Evaň|29|2384,2029,283|Horka,2383,1992,296
+Eš|41|1435,3001,553
+Felbabka|1|1813,1942,438
+Frahelž|19|1117,2732,424
+Francova Lhota|65|1202,6112,501|Pulčín,1220,6080,672
+Františkov nad Ploučnicí|11|2726,2327,219|Mlatce,2731,2306,263
+Františkovy Lázně|7|2120,352,450|Aleje-Zátiší,2124,367,454|Dlouhé Mosty,2110,377,433|Dolní Lomany,2125,343,449|Horní Lomany,2130,344,464|Krapice,2122,315,446|Slatina,2113,352,443|Žírovice,2139,356,459
+Frenštát pod Radhoštěm|34|1548,6211,392
+Frymburk|24|1250,1707,502|Damětice,1244,1690,537
+Frymburk|73|661,2166,733|Blatná,695,2196,768|Kovářov,690,2123,764|Milná,696,2149,779
+Fryčovice|12|1667,6223,265|Ptáčník,1687,6237,271
+Fryšava pod Žákovou horou|75|1630,4044,707
+Fryšták|67|1285,5683,270|Dolní Ves,1281,5680,252|Horní Ves,1290,5694,284|Vítová,1293,5707,309
+Frýdek-Místek|12|1676,6336,288|Chlebovice,1661,6277,334|Frýdek,1685,6348,321|Lysůvky,1668,6295,335|Lískovec,1710,6331,298|Místek,1676,6336,288|Skalice,1654,6403,356|Zelinkovice,1664,6294,323
+Frýdlant|28|2921,3080,295|Albrechtice u Frýdlantu,2860,3033,507|Větrov,2906,3071,370
+Frýdlant nad Ostravicí|12|1593,6360,356|Frýdlant,1593,6360,356|Lubno,1601,6376,383|Nová Ves,1578,6372,388
+Frýdštejn|16|2652,3159,487|Anděl Strážce,2659,3157,587|Bezděčín,2658,3131,404|Borek,2623,3172,368|Horky,2630,3165,402|Kaškovice,2637,3146,409|Ondříkovice,2625,3162,368|Roudný,2635,3154,401|Sestroňovice,2654,3140,435|Slapy,2620,3164,332|Voděrady,2637,3162,409
+Fulnek|34|1712,5903,290|Dolejší Kunčice,1744,5837,376|Děrné,1726,5926,352|Jerlochovice,1713,5886,295|Jestřabí,1690,5885,437|Jílovec,1730,5954,331|Kostelec,1723,5934,344|Lukavec,1752,5920,345|Pohořílky,1726,5973,323|Stachovice,1698,5931,263|Vlkovice,1722,5854,330
+Golčův Jeníkov|13|1816,3477,379|Kobylí Hlava,1784,3455,467|Nasavrky,1800,3492,403|Sirákovice,1827,3510,336|Stupárovice,1832,3483,337|Vrtěšice,1813,3502,358|Římovice,1805,3447,421
+Grešlové Mýto|68|981,3886,388
+Gruna|58|1763,4743,405|Žipotín,1772,4765,504
+Grunta|25|1974,3255,238
+Grygov|37|1538,5311,207
+Grymov|50|1481,5498,216
+Habartice|28|3019,3065,244|Háj,3012,3091,291
+Habartov|56|2183,551,507|Horní Částkov,2180,509,573|Kluč,2189,570,497|Lítov,2172,518,499|Úžlabí,2182,539,506
+Habrovany|69|2599,1982,239
+Habrovany|66|1233,4878,315
+Habry|13|1756,3485,474|Frýdnava,1781,3486,468|Lubno,1743,3449,477|Zboží,1719,3456,514
+Habrůvka|2|1304,4724,483
+Habřina|15|2326,3827,263
+Habří|72|948,2335,460
+Hadravova Rosička|19|1251,3047,543
+Hajany|57|1447,1836,458
+Hajany|4|1111,4555,257
+Hajnice|61|2475,3912,606|Horní Žďár,2490,3876,502|Výšinka,2482,3874,535
+Halenkov|65|1317,6147,424
+Halenkovice|67|1171,5472,297
+Haluzice|67|1138,5897,509
+Halámky|19|853,2915,463
+Halže|59|1831,579,595|Branka,1826,524,600|Horní Výšina,1825,553,606|Svobodka,1813,581,562
+Hamr|19|949,2913,450
+Hamr na Jezeře|71|2703,2838,326|Břevniště,2710,2865,333|Útěchovice,2709,2841,326
+Hamry|24|1215,1160,598
+Hamry|9|1739,3926,591
+Hamry nad Sázavou|75|1566,3902,557|Najdek,1568,3889,547|Šlakhamry,1573,3879,564
+Hanušovice|74|2080,4936,418|Hynčice nad Moravou,2071,4947,539|Potůčník,2065,4976,535|Vysoké Žibřidovice,2119,4924,546|Žleb,2103,4906,573
+Harrachov|16|2772,3431,688|Mýtiny,2771,3393,733|Nový Svět,2781,3421,680|Ryžoviště,2760,3446,754
+Hartinkov|58|1679,4814,523
+Hartmanice|72|1208,2565,478
+Hartmanice|24|1169,1455,715|Chlum,1183,1448,619|Dobrá Voda,1156,1437,889|Dolejší Krušec,1183,1476,633|Dolejší Těšov,1188,1426,740|Hořejší Krušec,1178,1456,683|Hořejší Těšov,1183,1432,758|Javoří,1197,1411,782|Keply,1201,1352,943|Kochánov,1198,1374,914|Kundratice,1160,1464,684|Kříženec,1150,1458,736|Loučová,1196,1458,652|Malý Radkov,1146,1481,733|Mochov,1188,1393,886|Palvinov,1166,1482,653|Prostřední Krušec,1185,1470,656|Světlá,1196,1450,585|Trpěšice,1175,1463,655|Vatětice,1161,1495,641|Vlastějov,1199,1428,688|Zálužice,1149,1472,719|Štěpanice,1155,1470,686
+Hartmanice|58|1625,4373,614
+Hartvíkovice|63|1171,4090,443
+Hatín|19|1109,2911,484|Jemčina,1097,2855,440|Stajka,1116,2915,496
+Havlovice|61|2488,4029,333
+Havlíčkova Borová|13|1636,3782,588|Peršíkov,1651,3776,565|Železné Horky,1635,3742,494
+Havlíčkův Brod|13|1608,3581,427|Březinka,1601,3498,455|Herlify,1589,3613,443|Jilemník,1636,3659,484|Klanečná,1610,3518,441|Květnov,1543,3594,574|Mírovka,1580,3619,432|Poděbaby,1602,3531,442|Suchá,1555,3576,495|Svatý Kříž,1567,3578,498|Termesivy,1601,3617,453|Veselice,1613,3538,431|Zbožice,1656,3564,545|Šmolovy,1587,3545,480
+Havraníky|68|811,4008,296
+Havraň|32|2450,1599,237|Moravěves,2425,1612,279|Saběnice,2446,1587,252
+Havířov|22|1780,6437,278|Bludovice,1762,6465,337|Dolní Datyně,1764,6408,269|Dolní Suchá,1805,6433,281|Město,1780,6437,278|Podlesí,1778,6454,297|Prostřední Suchá,1793,6452,278|Šumbark,1797,6417,272|Životice,1773,6478,323
+Hazlov|7|2156,272,542|Lipná,2157,249,536|Polná,2152,245,536|Skalka,2178,269,613|Vlastislav,2140,264,526|Výhledy,2189,270,675
+Hačky|48|1622,4938,471
+Haňovice|37|1681,5045,254|Kluzov,1680,5037,260
+Haškovcova Lhota|62|1332,2467,417
+Hať|38|1946,6239,217
+Hejnice|70|2056,4399,453|Křížánky,2047,4395,497
+Hejnice|28|2877,3182,377|Ferdinandov,2869,3174,417
+Hejná|24|1289,1675,483
+Hejtmánkovice|36|2599,4299,421
+Helvíkovice|70|2092,4431,398|Houkov,2110,4455,456
+Heraltice|63|1231,3731,563
+Herink|46|1967,2575,360
+Heroltice|4|1311,4413,297
+Herálec|13|1531,3457,563|Dubí,1533,3419,581|Kamenice,1522,3426,592|Koječín,1549,3478,530|Mikulášov,1509,3418,614|Pavlov u Herálce,1508,3438,583|Zdislavice,1538,3422,574
+Herálec|75|1689,3994,642|Brušovec,1675,4010,714|Kocanda,1679,3988,652|Kuchyně,1700,3975,645|Český Herálec,1691,3992,643
+Heršpice|66|1120,4914,251
+Hevlín|68|752,4381,179
+Heřmaneč|19|1130,3285,620
+Heřmanice|28|2897,3006,314
+Heřmanice|13|1824,3547,349|Bučovice,1836,3538,337
+Heřmanice|36|2380,3919,270|Brod,2387,3910,272|Běluň,2386,3930,274|Slotov,2395,3896,279
+Heřmanice u Oder|34|1714,5805,506|Véska,1722,5813,484
+Heřmaničky|0|1605,2582,505|Arnoštovice,1614,2604,538|Durdice,1621,2584,492|Dědkov,1619,2545,507|Jestřebice,1623,2616,551|Jiříkovec,1594,2583,537|Jíví,1591,2595,507|Karasova Lhota,1602,2597,522|Křenovičky,1624,2530,514|Loudilka,1598,2574,546|Peklo,1619,2579,469|Velké Heřmanice,1613,2567,526|Číšťovice,1599,2583,508
+Heřmanov|11|2726,2291,292|Blankartice,2701,2300,476|Fojtovice,2715,2272,367
+Heřmanov|75|1379,4181,589
+Heřmanova Huť|44|1712,1087,384|Dolní Sekyřany,1707,1101,367|Horní Sekyřany,1705,1088,382|Vlkýš,1712,1087,384|Vlkýš I,1716,1090,381
+Heřmanovice|5|2193,5398,627
+Heřmanův Městec|9|1947,3665,279|Chotěnice,1936,3693,334|Konopáč,1940,3645,323|Radlín,1928,3687,360
+Heřmaň|49|1232,2135,387
+Heřmaň|72|911,2504,470
+Heřmánkovice|36|2620,4324,432|Janovičky,2638,4359,585
+Heřmánky|34|1707,5768,326
+Hladké Životice|34|1683,5957,251
+Hladov|18|1215,3611,657
+Hlasivo|62|1498,2750,566|Hlasívko,1486,2761,543|Rašovice,1516,2744,538|Temešvár,1486,2780,545
+Hlavatce|62|1295,2621,478|Debrník,1276,2637,478|Vyhnanice,1305,2603,480
+Hlavatce|72|1067,2263,407
+Hlavenec|46|2238,2702,192
+Hlavečník|40|2075,3427,214
+Hlavice|28|2632,2925,397|Doleček,2635,2950,368|Lesnovek,2642,2935,377|Vápno,2625,2916,382
+Hlavnice|38|1924,5728,391
+Hlavňovice|24|1238,1395,688|Cihelna,1251,1428,690|Horní Staňkov,1257,1418,746|Javoříčko,1221,1372,801|Libětice,1237,1419,662|Milínov,1241,1389,668|Puchverk,1222,1409,621|Pích,1232,1417,611|Přestanice,1249,1413,716|Radostice,1244,1390,682|Suchá,1228,1404,686|Zvíkov,1221,1382,747|Zámyšl,1228,1375,791|Častonice,1239,1369,781|Čeletice,1229,1360,874
+Hlince|44|1948,1625,334
+Hlincová Hora|72|984,2564,549
+Hlinka|5|2280,5672,255
+Hlinná|29|2572,2107,411|Kundratice,2584,2105,461|Lbín,2582,2128,501|Tlučeň,2577,2086,330
+Hlinsko|9|1762,3908,561|Blatno,1760,3923,567|Chlum,1716,3867,614|Kouty,1754,3895,573|Srní,1782,3875,641|Čertovina,1777,3938,618
+Hlinsko|50|1495,5579,293
+Hlohovec|6|774,4762,177
+Hlohovice|53|1889,1643,441|Hlohovičky,1894,1673,406|Mostiště,1876,1630,446|Svinná,1895,1621,442
+Hlohová|10|1534,1075,408
+Hlohovčice|10|1521,1114,416
+Hluboká|9|1846,4072,446|Chlum,1861,4087,390|Dolany,1855,4101,357|Střítež,1852,4089,429
+Hluboká nad Vltavou|72|1052,2434,401|Bavorovice,1023,2442,377|Buzkov,1153,2452,373|Hroznějovice,1151,2482,476|Jaroslavice,1162,2457,382|Jeznice,1149,2444,389|Kostelec,1139,2475,496|Líšnice,1130,2487,434|Munice,1063,2406,389|Poněšice,1105,2482,446|Purkarec,1129,2452,376
+Hluboké|63|1226,4228,466
+Hluboké Dvory|4|1383,4514,412
+Hluboké Mašůvky|68|924,4026,317
+Hlubočany|66|1230,5000,267|Terešov,1244,5015,284
+Hlubočec|38|1841,5970,441
+Hlubočky|37|1628,5403,277|Hrubá Voda,1668,5417,322|Mariánské Údolí,1615,5394,263|Posluchov,1633,5394,383
+Hluboš|51|1746,2020,480|Kardavec,1731,2018,485
+Hlubyně|51|1560,1923,500
+Hluchov|48|1541,4997,322
+Hluk|64|988,5527,224
+Hlupín|57|1335,1807,459
+Hlučín|38|1898,6192,247|Bobrovníky,1871,6211,309|Darkovičky,1923,6206,251
+Hlušice|15|2265,3403,255|Hlušičky,2260,3395,247
+Hlušovice|37|1638,5277,219
+Hlásnice|37|1753,5295,381
+Hlásná Třebaň|1|1922,2199,218|Rovina,1923,2228,276
+Hlína|4|1114,4426,423
+Hlízov|27|1985,3295,202
+Hnanice|68|798,3987,266
+Hnačov|24|1362,1482,554
+Hnojice|37|1716,5224,231
+Hnojník|12|1682,6541,371
+Hnátnice|70|2020,4439,385
+Hněvkovice|13|1683,3200,452|Budeč,1666,3214,397|Chotěměřice,1685,3185,449|Habrovčice,1674,3208,407|Nová Ves u Dolních Kralovic,1698,3184,467|Velká Paseka,1705,3187,430|Zahájí,1695,3207,444|Štičí,1691,3220,441
+Hněvnice|44|1728,1103,422
+Hněvotín|37|1572,5180,244
+Hněvošice|38|2003,6008,257
+Hněvčeves|15|2315,3716,284
+Hobšovice|23|2271,2162,208|Skůry,2283,2165,206
+Hodice|18|1270,3480,559
+Hodkovice nad Mohelkou|28|2666,3090,375|Jílové,2653,3109,374|Radoňovice,2670,3114,470|Záskalí,2686,3088,535|Žďárek,2687,3069,465
+Hodonice|62|1269,2487,421
+Hodonice|68|837,4163,218
+Hodonín|2|1501,4410,499
+Hodonín|14|849,5132,164
+Hodonín|9|1837,3787,535
+Hodov|63|1294,3984,505
+Hodslavice|34|1539,6024,339
+Hodíškov|75|1503,4038,581
+Hodějice|66|1141,4914,207
+Hodětín|62|1252,2549,449|Blatec,1262,2535,440|Nová Ves,1263,2553,430
+Hojanovice|41|1597,3266,467
+Hojkov|18|1389,3414,658
+Hojovice|41|1328,2920,548
+Holany|71|2618,2493,268|Hostíkovice,2633,2473,283|Loubí,2596,2485,357|Oslovice,2635,2482,279|Rybnov,2621,2497,265
+Holasice|4|1076,4608,200
+Holasovice|38|1998,5808,281|Kamenec,1978,5770,328|Loděnice,1995,5785,302|Štemplovec,1980,5790,301
+Holedeč|30|2277,1563,223|Holedeček,2284,1561,228|Stránky,2289,1578,247|Veletice,2296,1574,221
+Holenice|55|2520,3300,369
+Holetín|9|1793,3924,548|Dolní Holetín,1802,3927,510|Horní Babákov,1788,3893,610|Horní Holetín,1793,3924,548
+Holešov|26|1333,5578,232|Dobrotice,1343,5603,248|Količín,1332,5526,204|Tučapy,1353,5578,246|Všetuly,1329,5556,217|Žopy,1333,5611,282
+Holice|40|2066,3986,253|Kamenec,2087,4001,295|Koudelka,2087,4026,315|Podhráz,2074,3973,243|Podlesí,2084,3982,258|Roveňsko,2055,3965,231|Staré Holice,2073,4016,265
+Holohlavy|15|2308,3860,259
+Holotín|40|1946,3580,351
+Holoubkov|53|1776,1692,436
+Holovousy|44|1968,1615,391
+Holovousy|20|2375,3577,309|Chloumky,2387,3578,407|Chodovice,2376,3587,319|Dolní Mezihoří,2386,3555,318
+Holubice|66|1177,4812,241
+Holubice|47|2203,2293,289|Kozinec,2196,2297,313
+Holubov|73|890,2321,514|Krasetín,882,2316,557|Třísov,883,2347,529
+Holín|20|2452,3321,294|Horní Lochov,2460,3296,333|Pařezská Lhota,2480,3284,401|Prachov,2464,3308,379
+Holýšov|42|1594,1101,365|Dolní Kamenice,1577,1094,365
+Holčovice|5|2157,5486,484|Dlouhá Ves,2138,5489,650|Hejnov,2166,5508,459|Jelení,2138,5479,589|Komora,2164,5470,503|Spálené,2158,5452,529
+Holštejn|2|1406,4778,467
+Homole|72|939,2429,413|Nové Homole,936,2404,420|Černý Dub,932,2410,419
+Homole u Panny|69|2629,2186,381|Babiny II,2643,2183,489|Bláhov,2633,2202,496|Byňov,2643,2153,284|Doubravice,2629,2211,524|Haslice,2623,2200,449|Lhota pod Pannou,2629,2172,325|Nová Ves u Pláně,2636,2187,436|Suletice,2642,2169,405
+Honbice|9|1933,3893,277|Libanice,1930,3882,267
+Honezovice|42|1638,1063,397|Hradišťany,1631,1031,400
+Honětice|26|1204,5253,265
+Hora Svaté Kateřiny|32|2606,1437,684|Malý Háj,2586,1420,845|Rudolice v Horách,2581,1415,823
+Hora Svatého Václava|10|1519,740,573|Načetín,1512,749,543|Šidlákov,1521,718,668
+Hora Svatého Šebestiána|8|2510,1251,842|Nová Ves,2500,1260,777
+Horažďovice|24|1321,1701,433|Babín,1347,1727,428|Boubín,1301,1696,475|Horažďovická Lhota,1355,1681,462|Komušín,1362,1764,480|Svaté Pole,1303,1717,491|Třebomyslice,1350,1670,481|Veřechov,1288,1712,470
+Horka|9|1887,3917,305|Hlína,1859,3918,384|Mezihoří,1874,3917,307|Silnice,1872,3906,368
+Horka I|27|1983,3440,214|Borek,1981,3423,211|Svobodná Ves,1981,3448,219
+Horka II|27|1732,3134,352|Buda,1736,3126,342|Hrádek,1718,3108,385|Onšovec,1717,3125,399|Čejtice,1713,3143,425
+Horka nad Moravou|37|1640,5211,224
+Horka u Staré Paky|55|2526,3576,498|Nedaříž,2529,3563,490
+Horky|27|1869,3440,301
+Horky|58|1921,4243,335
+Horky nad Jizerou|31|2327,2856,205
+Hornice|63|995,3680,446
+Hornosín|57|1483,1840,513
+Horní Benešov|5|1967,5603,569|Luhy,1975,5598,490
+Horní Bezděkov|23|2082,2067,422
+Horní Bečva|65|1432,6289,509
+Horní Beřkovice|29|2359,2346,223
+Horní Blatná|21|2390,771,896
+Horní Bludovice|22|1750,6437,265|Prostřední Bludovice,1755,6442,282
+Horní Bojanovice|6|950,4800,231
+Horní Bradlo|9|1802,3744,511|Dolní Bradlo,1803,3740,514|Javorné,1817,3767,593|Lipka,1798,3733,588|Travná,1802,3772,520|Velká Střítež,1786,3735,620|Vršov,1814,3720,543
+Horní Branná|55|2608,3571,463|Valteřice,2623,3555,533
+Horní Brusnice|61|2473,3681,453
+Horní Bukovina|31|2543,2926,300|Dolní Bukovina,2545,2935,244
+Horní Bělá|44|1889,1264,515|Hubenov,1888,1238,538|Tlucná,1879,1285,443
+Horní Břečkov|68|890,3898,405|Čížov,879,3873,427
+Horní Bříza|44|1840,1356,375
+Horní Cerekev|41|1320,3328,590|Chrástov,1354,3323,658|Hříběcí,1317,3295,619|Turovka,1307,3276,663|Těšenov,1349,3361,609
+Horní Domaslavice|12|1696,6459,312
+Horní Dubenky|18|1260,3317,670
+Horní Dubňany|68|1063,4201,349
+Horní Dunajovice|68|950,4162,241
+Horní Dvořiště|73|604,2406,655|Český Heršlák,599,2422,659
+Horní Habartice|11|2762,2341,238
+Horní Heřmanice|63|1329,3920,526
+Horní Heřmanice|70|1961,4711,575|Dolní Heřmanice,1964,4687,539|Rýdrovice,1972,4724,643
+Horní Jelení|40|2049,4084,307|Dolní Jelení,2050,4105,284|Rousínov,2049,4118,280
+Horní Jiřetín|32|2573,1547,270|Dolní Jiřetín,2559,1579,229|Jezeří,2554,1505,376|Mariánské Údolí,2587,1534,403|Černice,2567,1524,266
+Horní Kalná|61|2569,3613,408
+Horní Kamenice|42|1570,1101,381
+Horní Kněžeklady|72|1194,2481,494|Dolní Kněžeklady,1198,2490,472|Štipoklasy,1190,2508,455
+Horní Kounice|68|1026,4152,358
+Horní Kozolupy|59|1838,942,517|Očín,1844,948,527|Slavice,1820,949,509|Strahov,1853,956,533
+Horní Krupá|13|1672,3588,484|Lysá,1693,3587,557|Zálesí,1683,3607,540|Údolí,1676,3606,515
+Horní Kruty|25|1919,2960,410|Bohouňovice II,1914,2972,341|Dolní Kruty,1915,2954,369|Přestavlky,1911,2957,357|Újezdec,1900,2948,372
+Horní Lapač|26|1301,5617,262
+Horní Lhota|39|1853,6068,381
+Horní Lhota|67|1154,5804,342
+Horní Libchava|71|2713,2493,264
+Horní Libochová|75|1408,4149,497|Dolní Hlíny,1415,4141,508|Horní Hlíny,1414,4137,524
+Horní Lideč|65|1181,6061,462
+Horní Loděnice|37|1771,5377,546
+Horní Lomná|12|1528,6637,586
+Horní Loučky|4|1367,4341,338
+Horní Lukavice|42|1612,1327,377
+Horní Maršov|61|2659,3820,576|Dolní Albeřice,2683,3848,711|Dolní Lysečiny,2676,3831,641|Horní Albeřice,2695,3847,765|Horní Lysečiny,2701,3829,814|Temný Důl,2665,3799,636
+Horní Meziříčko|19|1157,3245,560
+Horní Moštěnice|50|1412,5459,207
+Horní Myslová|18|1165,3423,504
+Horní Město|5|1908,5211,683|Dobřečov,1918,5178,671|Rešov,1880,5221,539|Skály,1913,5224,654|Stříbrné Hory,1927,5227,679
+Horní Němčice|19|1158,3280,599
+Horní Němčí|64|933,5624,325
+Horní Nětčice|50|1470,5684,321
+Horní Olešnice|61|2533,3677,359|Ždírnice,2520,3660,388
+Horní Paseka|13|1630,3293,598
+Horní Planá|73|767,2033,773|Bližší Lhota,757,2013,735|Hodňov,782,2075,807|Hory,782,1981,736|Hůrka,752,2068,737|Olšina,777,2096,736|Pernek,792,1996,793|Žlábek,760,2086,780
+Horní Podluží|11|2881,2546,440|Ladečka,2883,2552,438|Světlík,2891,2557,485|Žofín,2882,2557,434
+Horní Police|71|2704,2404,242|Dvorsko,2714,2415,385|Na Výšině,2702,2408,258|Pod Školou,2711,2401,265|Podlesí,2693,2401,274
+Horní Počaply|33|2424,2390,162|Křivenice,2410,2428,161
+Horní Poříčí|2|1588,4477,388
+Horní Poříčí|57|1286,1783,413|Dolní Poříčí,1286,1793,412
+Horní Pěna|19|1104,3042,497|Malíkov nad Nežárkou,1095,3010,508
+Horní Radechová|36|2467,4145,422|Slavíkov,2461,4155,433
+Horní Radouň|19|1257,3006,563|Bukovka,1283,3014,648|Nový Bozděchov,1277,3002,643|Starý Bozděchov,1273,3010,611
+Horní Radslavice|75|1338,3902,518
+Horní Rožínka|75|1500,4193,532
+Horní Rápotice|41|1575,3320,554
+Horní Skrýchov|19|1173,3028,483
+Horní Slatina|19|1097,3559,523
+Horní Slavkov|56|2139,808,566
+Horní Slivno|31|2304,2705,296
+Horní Smrčné|63|1329,3756,520
+Horní Smržov|2|1618,4577,459
+Horní Stropnice|72|761,2735,560|Bedřichov,758,2721,584|Chlupatá Ves,749,2707,596|Dlouhá Stropnice,748,2746,574|Dobrá Voda,741,2723,698|Hlinov,796,2747,524|Hojná Voda,729,2727,798|Humenice,771,2738,552|Konratice,741,2686,636|Krčín,787,2751,524|Meziluží,767,2704,579|Olbramov,769,2713,570|Paseky,739,2740,626|Rychnov u Nových Hradů,756,2677,581|Staré Hutě,719,2713,802|Střeziměřice,781,2707,531|Svébohy,781,2722,534|Světví,770,2757,558|Vesce,773,2694,580|Vyhlídky,759,2767,574|Šejby,728,2774,613
+Horní Studénky|74|1953,4812,522
+Horní Suchá|22|1798,6482,277
+Horní Tošanovice|12|1692,6505,368
+Horní Těšice|50|1496,5786,336
+Horní Třešňovec|70|1939,4603,401
+Horní Ves|41|1293,3307,600
+Horní Vilémovice|63|1292,3881,569
+Horní Vltavice|45|957,1759,809|Březová Lada,959,1700,859|Polka,947,1711,836|Račí,955,1731,843|Slatina,957,1714,849|Žlíbky,922,1732,892
+Horní Věstonice|6|875,4626,200
+Horní Újezd|58|1803,4233,455
+Horní Újezd|50|1448,5727,329
+Horní Újezd|63|1143,3842,488
+Horní Čermná|70|1971,4608,434|Nepomuky,1959,4627,481
+Horní Řasnice|28|2965,3201,388|Srbská,2990,3231,319
+Horní Ředice|40|2077,3959,240
+Horní Řepčice|29|2557,2252,267
+Horní Štěpánov|48|1549,4791,596|Nové Sady,1559,4801,556|Pohora,1561,4758,579
+Horní Životice|5|1969,5641,481
+Horoměřice|47|2132,2339,319
+Horosedly|49|1513,2054,433
+Horoušany|46|2106,2741,215|Horoušánky,2098,2724,229
+Horská Kvilda|24|1058,1558,1070|Korýtko,1029,1528,1119
+Horušice|27|1996,3429,225
+Hory|21|2214,790,503
+Horčápsko|51|1584,1984,480|Stará Voda,1585,2003,480
+Horšice|42|1531,1386,431|Újezd,1537,1404,470
+Horšovský Týn|10|1539,917,390|Borovice,1567,942,477|Dolní Metelsko,1565,914,414|Hašov,1566,865,446|Horní Metelsko,1565,893,425|Horšov,1539,917,390|Kocourov,1555,921,403|Lazce,1506,966,437|Malé Předměstí,1529,933,379|Město,1530,944,387|Nová Ves,1529,924,377|Oplotec,1580,830,436|Plzeňské Předměstí,1534,951,380|Podhájí,1514,915,400|Podražnice,1555,963,419|Semošice,1538,982,377|Svatá Anna,1522,921,381|Svinná,1557,851,409|Tasnovice,1567,834,404|Valdorf,1504,934,429|Velké Předměstí,1525,948,385|Věvrov,1577,927,456
+Hoslovice|57|1191,1763,622|Hodějov,1207,1776,612|Škrobočov,1213,1782,649
+Hospozín|23|2307,2172,200|Hospozínek,2332,2187,238
+Hospříz|19|1129,3086,534|Hrutkov,1119,3058,524
+Hostašovice|34|1534,5997,358
+Hostim|68|1019,3895,388
+Hostinné|61|2541,3723,357
+Hostivice|47|2082,2259,347|Břve,2070,2243,356
+Hostišová|67|1254,5591,312|Hostišová - Horňák,1254,5592,319
+Hostomice|1|1825,2046,366|Bezdědice,1833,2029,337|Lštěň,1818,2063,398|Radouš,1840,2020,325
+Hostomice|60|2588,1808,194
+Hostouň|10|1560,771,450|Babice,1608,781,500|Holubeč,1598,783,479|Horoušany,1549,782,466|Mírkovice,1580,793,454|Mělnice,1593,815,478|Přes,1611,801,533|Skařez,1601,778,488|Slatina,1545,801,426|Svržno,1575,771,428|Sychrov,1619,792,543|Štítary,1565,817,413
+Hostouň|23|2114,2201,346
+Hostovlice|27|1860,3466,287
+Hosty|72|1260,2393,449
+Hostín|33|2340,2589,264
+Hostín u Vojkovic|33|2297,2397,169
+Hostějov|64|1040,5257,356
+Hostěnice|4|1237,4777,393|Lhotky,1287,4786,518
+Hostěradice|68|950,4259,214|Chlupice,951,4244,216|Míšovice,963,4262,219
+Hostěrádky-Rešov|66|1118,4784,201
+Hostětice|18|1192,3414,585|Částkovice,1198,3396,587
+Hostětín|64|1050,5879,377
+Hosín|72|1037,2476,484|Dobřejovice,1066,2486,407
+Hovorany|14|955,4993,194
+Hovorčovice|46|2179,2518,230
+Hovězí|65|1304,6061,385
+Hořany|35|2098,2946,218
+Hořenice|36|2369,3911,267
+Hořepník|41|1513,3106,462|Březina,1498,3090,478|Mašovice,1496,3128,581|Vítovice,1511,3111,449
+Hořesedly|52|2162,1603,384
+Hořešovice|23|2272,1967,288
+Hořešovičky|23|2275,1956,293
+Hořice|20|2366,3632,308|Březovice,2359,3669,290|Chlum,2381,3603,371|Chvalina,2353,3647,298|Doubrava,2373,3661,372|Libonice,2365,3618,291|Svatogothardská Lhota,2361,3662,300
+Hořice|41|1599,3185,470|Děkančice,1588,3199,461|Hroznětice,1587,3207,453
+Hořice na Šumavě|73|766,2178,669|Mýto,775,2163,706|Provodice,783,2208,617|Skláře,780,2191,680|Stěžerov,786,2173,674|Šebanov,770,2201,627
+Hořiněves|15|2310,3767,269|Jeřičky,2344,3768,267|Želkovice,2328,3750,291|Žíželeves,2332,3758,286
+Hořičky|36|2445,3994,444|Chlístov,2446,3982,420|Křižanov,2463,3997,468|Mečov,2465,4015,447|Nový Dvůr,2434,3984,400
+Hořovice|1|1836,1903,378
+Hořovičky|52|2156,1531,357|Bukov,2143,1503,403|Hokov,2156,1564,384|Vrbice,2169,1526,336
+Hořátev|35|2150,3040,187
+Hořín|33|2345,2464,165|Brozánky,2354,2460,163|Vrbno,2324,2451,163|Zelčín,2326,2439,163
+Hoštejn|74|1874,4775,319
+Hoštice|26|1209,5234,306
+Hoštice|57|1194,1909,516
+Hoštice-Heroltice|66|1287,5067,229|Heroltice,1286,5058,229|Hoštice,1287,5067,229
+Hoštka|29|2489,2335,184|Kochovice,2486,2328,187|Malešov,2510,2322,240|Velešice,2489,2360,192
+Hošťalovice|9|1935,3576,407|Březinka,1931,3567,402
+Hošťka|59|1696,597,562|Žebráky,1721,582,606
+Hošťálkovy|5|2112,5600,400|Křížová,2134,5535,562|Staré Purkartice,2126,5519,589|Vraclávek,2126,5562,474
+Hošťálková|65|1355,5869,380
+Hrabišín|74|1914,5036,360
+Hrabová|74|1845,4954,286
+Hrabyně|38|1882,6055,388|Josefovice,1873,6066,365
+Hrabětice|68|798,4393,202
+Hraběšice|74|1977,5080,535
+Hraběšín|27|1853,3332,362
+Hrabůvka|50|1579,5691,339
+Hracholusky|45|1059,2089,499|Obora,1050,2122,545|Vrbice,1030,2097,589|Žitná,1039,2129,527
+Hracholusky|52|2003,1774,409
+Hrachoviště|19|929,2771,457
+Hradce|72|934,2360,491
+Hradec|13|1707,3295,452|Hamry,1717,3292,400
+Hradec|42|1635,1121,349
+Hradec Králové|15|2209,3833,249|Březhrad,2175,3791,230|Kukleny,2204,3793,235|Malšova Lhota,2207,3881,234|Malšovice,2205,3857,233|Moravské Předměstí,2185,3838,236|Nový Hradec Králové,2177,3855,275|Piletice,2238,3867,235|Plačice,2193,3772,233|Plotiště nad Labem,2230,3803,238|Plácky,2230,3821,234|Pouchov,2231,3848,239|Pražské Předměstí,2214,3811,236|Roudnička,2169,3827,247|Rusek,2256,3855,239|Slatina,2234,3898,241|Slezské Předměstí,2220,3858,236|Svinary,2211,3904,236|Svobodné Dvory,2220,3798,238|Třebeš,2189,3828,230|Věkoše,2227,3838,235
+Hradec nad Moravicí|38|1871,5876,275|Benkovice,1868,5836,422|Bohučovice,1867,5902,379|Domoradovice,1846,5820,458|Filipovice,1841,5791,474|Jakubčovice,1846,5918,504|Kajlovec,1857,5879,305|Žimrovice,1855,5849,288
+Hradec nad Svitavou|58|1711,4481,422
+Hradec-Nová Ves|17|2283,5282,362
+Hradečno|23|2188,1991,371|Nová Studnice,2185,1973,424|Nová Ves,2189,2001,373
+Hradešice|24|1323,1596,485|Smrkovec,1341,1600,472|Černíč,1312,1588,470
+Hradešín|25|2039,2757,383
+Hradištko|35|2165,2935,181
+Hradištko|47|1868,2409,288|Brunšov,1856,2405,248|Pikovice,1874,2426,220|Rajchardov,1861,2406,268
+Hradiště|53|1963,1718,316
+Hradiště|0|1684,2849,402
+Hradiště|21|2177,1120,709
+Hradiště|42|1439,1756,487|Bezděkov,1415,1741,518|Zahorčičky,1427,1758,515
+Hradiště|10|1465,1052,423
+Hradčany|35|2158,3270,230
+Hradčany|50|1453,5572,243
+Hradčany|4|1328,4442,250
+Hradčany-Kobeřice|48|1364,5129,223|Hradčany,1364,5129,223|Kobeřice,1371,5113,227
+Hradčovice|64|1050,5582,204|Lhotka,1053,5590,252
+Hranice|50|1548,5735,259|Hranice I-Město,1548,5735,259|Hranice II-Lhotka,1588,5707,303|Hranice III-Velká,1569,5719,285|Hranice IV-Drahotuše,1550,5694,250|Hranice IX-Uhřínov,1586,5650,536|Hranice V-Rybáře,1534,5689,238|Hranice VI-Valšovice,1516,5710,391|Hranice VII-Slavíč,1543,5656,259|Hranice VIII-Středolesí,1600,5635,577
+Hranice|72|838,2868,473|Trpnouze,836,2870,475
+Hranice|7|2305,176,579|Pastviny,2275,152,633|Studánka,2276,186,649|Trojmezí,2309,145,595
+Hraničné Petrovice|37|1741,5405,593
+Hrazany|49|1523,2335,533|Dobrošov,1513,2324,542|Hrazánky,1516,2339,539|Klisinec,1506,2321,509
+Hrdibořice|48|1478,5220,215
+Hrdlořezy|31|2451,2875,271
+Hrdlív|23|2199,2072,295
+Hrdějovice|72|1019,2479,388|Opatovice,1035,2450,376
+Hrejkovice|49|1474,2291,469|Chlumek,1465,2303,499|Níkovice,1484,2301,494|Pechova Lhota,1496,2288,486
+Hrob|60|2659,1727,365|Křižanov,2651,1714,355|Mlýny,2661,1735,347|Verneřice,2661,1730,354
+Hrobce|29|2462,2231,156|Rohatce,2461,2202,178
+Hrobice|40|2103,3789,225
+Hrobice|67|1277,5788,386
+Hrobčice|60|2517,1786,296|Chouč,2512,1766,267|Kučlín,2532,1796,257|Mirošovice,2505,1782,345|Mrzlice,2512,1812,388|Mukov,2504,1837,510|Razice,2521,1809,331|Tvrdín,2503,1803,369|Červený Újezd,2490,1844,529
+Hrochův Týnec|9|1959,3911,243|Blansko,1948,3939,247|Blížňovice,1954,3952,250|Skalice,1954,3931,249|Stíčany,1968,3904,244
+Hromnice|44|1849,1441,356|Chotiná,1856,1486,336|Kostelec,1834,1510,340|Nynice,1846,1512,336|Planá,1857,1518,338|Žichlice,1840,1458,353
+Hronov|36|2480,4182,371|Malá Čermná,2448,4232,375|Rokytník,2499,4163,419|Velký Dřevíč,2498,4184,381|Zbečník,2480,4168,379|Žabokrky,2494,4195,383
+Hrotovice|63|1108,4061,412
+Hroubovice|9|1883,3991,321
+Hroznatín|63|1298,3908,603
+Hroznová Lhota|14|908,5417,200
+Hroznětín|21|2309,872,451|Bystřice,2312,896,429|Odeř,2308,839,501|Ruprechtov,2292,850,505|Velký Rybník,2288,869,477
+Hrubá Skála|55|2541,3203,336|Bohuslav,2522,3204,324|Borek,2537,3231,279|Doubravice,2546,3209,270|Hnanice,2544,3222,272|Krčkovice,2524,3186,360|Rokytnice,2527,3214,332|Želejov,2515,3204,286
+Hrubá Vrbka|14|872,5477,256
+Hrubý Jeseník|35|2251,3094,197
+Hrubčice|48|1450,5193,212|Otonovice,1439,5187,204
+Hrusice|46|1910,2738,370
+Hrutov|18|1255,3680,576
+Hruška|48|1359,5227,220
+Hrušky|6|793,4974,172
+Hrušky|66|1129,4833,200
+Hrušov|31|2345,2846,259
+Hrušovany|8|2387,1498,303|Lažany,2400,1511,307|Vysočany,2391,1528,303
+Hrušovany nad Jevišovkou|68|830,4403,180
+Hrušovany u Brna|4|1039,4594,185
+Hrušová|70|1914,4198,288
+Hrádek|70|1968,4338,392
+Hrádek|53|1710,1654,440|Nová Huť,1713,1643,421
+Hrádek|15|2219,3676,277
+Hrádek|12|1617,6737,354
+Hrádek|68|773,4268,193
+Hrádek|24|1261,1498,489|Kašovice,1276,1475,499|Odolenov,1244,1481,678|Tedražice,1265,1522,490|Zbynice,1287,1502,531|Čejkovy,1292,1517,536|Čermná,1288,1472,545
+Hrádek nad Nisou|28|2853,2845,257|Dolní Sedlo,2835,2835,341|Dolní Suchá,2826,2874,277|Donín,2845,2849,253|Horní Sedlo,2815,2840,467|Loučná,2851,2833,247|Oldřichov na Hranicích,2868,2855,264|Uhelná,2865,2900,340|Václavice,2858,2906,316
+Hrčava|12|1520,6833,603
+Hubenov|18|1392,3469,561
+Hudlice|1|1961,1971,415
+Hudčice|51|1532,1923,499|Slavětín,1527,1893,539
+Hukvaldy|12|1624,6222,343|Dolní Sklenov,1634,6217,294|Horní Sklenov,1621,6211,324|Krnalovice,1647,6239,341|Rychaltice,1644,6219,286
+Hulice|0|1710,3088,405|Rýzmburk,1719,3072,384
+Hulín|26|1317,5464,192|Chrášťany,1298,5495,196|Záhlinice,1291,5487,192
+Humburky|15|2226,3512,234
+Humpolec|41|1542,3359,528|Brunka,1562,3337,507|Hněvkovice,1530,3320,585|Kletečná,1506,3297,461|Krasoňov,1501,3399,568|Lhotka,1558,3275,541|Petrovice,1542,3279,543|Plačkov,1530,3397,577|Rozkoš,1541,3384,600|Světlice,1569,3353,498|Světlický Dvůr,1563,3346,503|Vilémov,1535,3383,599
+Huntířov|11|2789,2303,374|Františkův Vrch,2781,2307,460|Nová Oleška,2808,2320,251|Stará Oleška,2801,2333,265
+Hurtova Lhota|13|1596,3509,457
+Husinec|46|2174,2375,203|Řež,2172,2361,226
+Husinec|45|1055,1987,514|Horouty,1044,1957,564|Výrov,1049,1997,516
+Huslenky|65|1303,6090,392
+Hustopeče|6|941,4738,197
+Hustopeče nad Bečvou|50|1531,5870,274|Hranické Loučky,1550,5843,344|Poruba,1535,5901,278|Vysoká,1554,5882,324
+Husí Lhota|31|2436,3005,233
+Hutisko-Solanec|65|1431,6214,477|Hutisko,1431,6214,477|Solanec pod Soláněm,1424,6219,489
+Huzová|37|1820,5298,537|Arnoltice,1845,5355,625|Veveří,1848,5328,584
+Huštěnovice|64|1108,5464,188
+Hvozd|52|2052,1698,482|Žďáry,2059,1677,517
+Hvozd|44|1940,1263,576|Hodoviz,1955,1276,495
+Hvozd|48|1636,4910,501|Klužínek,1614,4916,453|Otročkov,1655,4889,522|Vojtěchov,1652,4908,420
+Hvozdec|1|1807,1880,523|Mrtník,1800,1874,433
+Hvozdec|72|992,2627,484
+Hvozdec|4|1247,4425,304
+Hvozdnice|15|2191,3711,279
+Hvozdnice|47|1872,2371,332
+Hvozdná|67|1248,5752,292
+Hvožďany|10|1506,771,508
+Hvožďany|51|1528,1805,538|Leletice,1525,1842,584|Planiny,1545,1779,633|Pozdyně,1519,1779,531|Roželov,1549,1795,602|Vacíkov,1544,1838,561
+Hvězdlice|66|1193,5084,307|Nové Hvězdlice,1193,5084,307|Staré Hvězdlice,1203,5076,311
+Hvězdonice|0|1873,2777,284
+Hvězdoňovice|63|1220,3762,494
+Hybrálec|18|1428,3559,508
+Hynčice|36|2624,4285,420
+Hynčina|74|1849,4793,565|Dlouhá Ves,1829,4795,554|Křižanov,1836,4795,549
+Háj u Duchcova|60|2631,1713,281|Domaslavice,2645,1709,352
+Háj ve Slezsku|38|1900,6093,231|Chabičov,1899,6095,232|Jilešovice,1895,6141,231|Lhota,1905,6046,241|Smolkov,1902,6075,239
+Háje|51|1673,2047,577
+Háje nad Jizerou|55|2612,3423,379|Dolní Sytová,2618,3431,393|Loukov,2614,3407,392|Rybnice,2618,3397,465
+Hájek|21|2283,920,472|Nová Víska,2272,927,447
+Hájek|57|1111,2061,463
+Hýskov|1|1991,2051,261
+Hýsly|14|1023,5180,218
+Hřebeč|23|2136,2164,351|Netřeby,2130,2152,365
+Hřebečníky|52|1985,1753,390|Novosedly,2009,1753,408|Týřovice,1980,1786,319|Újezdec,1995,1736,414|Šlovice,1971,1749,319
+Hředle|1|1904,1921,289
+Hředle|52|2188,1749,406
+Hřensko|11|2874,2242,174|Mezná,2869,2297,285
+Hřibiny-Ledská|54|2148,4174,323|Hřibiny,2148,4174,323|Ledská,2159,4180,329|Paseky,2142,4166,312
+Hřibojedy|61|2392,3835,392|Hvězda,2378,3825,322
+Hřiměždice|51|1687,2275,328|Háje,1697,2264,387|Vestec,1680,2266,287
+Hřivice|30|2288,1730,275|Markvarec,2277,1695,405|Touchovice,2303,1732,260
+Hřivínův Újezd|67|1124,5692,275
+Hříšice|19|1103,3495,527|Jersice,1106,3528,519
+Hříškov|30|2291,1864,394|Bedřichovice,2304,1881,377|Hvížďalka,2275,1856,427
+Hůrky|53|1746,1683,459
+Hůry|72|1006,2541,475
+Ivanovice na Hané|66|1305,5093,223|Chvalkovice na Hané,1319,5115,216
+Ivančice|4|1101,4378,212|Alexovice,1091,4356,211|Budkovice,1072,4346,273|Hrubšice,1093,4304,225|Letkovice,1094,4359,209|Němčice,1095,4369,209|Řeznovice,1085,4317,221
+Ivaň|4|930,4576,178
+Ivaň|48|1425,5251,211
+Jabkenice|31|2324,3015,231
+Jablonec nad Jizerou|55|2703,3430,453|Blansko,2706,3422,488|Bratrouchov,2701,3468,649|Buřany,2706,3450,529|Dolní Dušnice,2686,3453,478|Dolní Tříč,2690,3440,496|Horní Dušnice,2701,3491,634|Hradsko,2678,3451,450|Končiny,2714,3450,694|Stromkovice,2694,3487,590|Vojtěšice,2692,3448,518
+Jablonec nad Nisou|16|2724,3171,518|Jablonecké Paseky,2733,3194,548|Kokonín,2705,3186,594|Lukášov,2748,3135,521|Mšeno nad Nisou,2737,3166,507|Proseč nad Nisou,2728,3119,399|Rýnovice,2747,3145,521|Vrkoslavice,2708,3177,601
+Jablonná|51|1661,2138,462|Horní Hbity,1653,2150,418
+Jablonné nad Orlicí|70|2030,4601,431
+Jablonné v Podještědí|28|2765,2761,323|Heřmanice v Podještědí,2795,2724,363|Kněžice,2790,2772,342|Lada v Podještědí,2779,2745,328|Lvová,2782,2788,329|Markvartice,2769,2771,313|Petrovice,2809,2767,382|Pole,2744,2771,324|Postřelná,2736,2755,310|Valdov,2757,2785,379|Zámecká,2763,2754,311|Česká Ves,2759,2760,324
+Jabloňany|2|1465,4607,337
+Jabloňov|75|1324,4090,497
+Jablunkov|12|1577,6765,385
+Jablůnka|65|1384,5950,322
+Jahodov|54|2150,4333,440
+Jakartovice|38|1915,5684,365|Bohdanovice,1899,5638,443|Deštné,1895,5677,394|Hořejší Kunčice,1881,5641,455
+Jakubov u Moravských Budějovic|63|1081,3761,475
+Jakubovice|74|1994,4829,498
+Jakubčovice nad Odrou|34|1695,5788,316
+Jalubí|64|1116,5428,211
+Jamné|18|1431,3724,533|Lipina,1449,3744,547
+Jamné nad Orlicí|70|2040,4633,602
+Jamolice|68|1072,4254,347
+Jankov|0|1653,2731,513|Bedřichovice,1676,2776,520|Jankovská Lhota,1665,2719,539|Nosákov,1628,2748,483|Odlochovice,1629,2766,456|Otradovice,1649,2702,551|Pičín,1677,2736,484|Podolí,1619,2751,488|Čestín,1673,2763,542|Čečkov,1615,2745,519
+Jankov|72|966,2298,486|Holašovice,969,2272,508
+Jankov|41|1415,3386,665
+Jankovice|26|1356,5622,277
+Jankovice|64|1154,5388,274
+Jankovice|40|2008,3529,235|Kozašice,2012,3523,224|Seník,1998,3528,269
+Janoušov|74|2013,4845,563
+Janov|11|2860,2265,324
+Janov|52|2210,1640,422
+Janov|54|2332,4252,521|Tis,2339,4246,531
+Janov|58|1841,4385,463|Gajer,1823,4408,513|Mendryka,1834,4407,493
+Janov|5|2245,5481,416
+Janov nad Nisou|16|2772,3169,561|Hrabětice,2781,3189,756|Hraničná,2756,3155,569|Loučná nad Nisou,2764,3168,554
+Janovice|12|1621,6406,361
+Janovice nad Úhlavou|24|1345,1218,417|Dolní Lhota,1371,1240,410|Dubová Lhota,1337,1178,429|Hvízdalka,1323,1202,470|Ondřejovice,1320,1211,458|Petrovice nad Úhlavou,1322,1185,440|Plešiny,1368,1196,430|Rohozno,1362,1220,404|Spůle,1356,1198,420|Vacovy,1360,1254,433|Veselí,1350,1204,413
+Janovice v Podještědí|28|2763,2824,355
+Janová|65|1312,6020,362
+Janská|11|2805,2363,239
+Janské Lázně|61|2631,3782,640
+Janův Důl|28|2705,2940,406
+Janůvky|58|1672,4592,508
+Jarcová|65|1445,5966,326
+Jarohněvice|26|1267,5378,209
+Jaroměř|36|2356,3921,257|Cihelny,2356,3905,277|Dolní Dolce,2344,3899,260|Jakubské Předměstí,2357,3926,259|Jezbiny,2337,3898,259|Josefov,2339,3931,276|Pražské Předměstí,2352,3924,260|Semonice,2335,3886,264|Starý Ples,2336,3962,255
+Jaroměřice|58|1626,4752,364|Nový Dvůr,1605,4762,398
+Jaroměřice nad Rokytnou|63|1094,3893,423|Boňov,1118,3919,468|Ohrazenice,1056,3893,413|Popovice,1098,3860,432|Příložany,1103,3930,462|Ratibořice,1133,3908,472|Vacenovice,1122,3868,450
+Jaroslav|40|2012,4078,277
+Jaroslavice|68|757,4234,191
+Jarov|42|1521,1508,527
+Jarov|44|1872,1474,386
+Jarošov|58|1825,4163,488
+Jarošov nad Nežárkou|19|1190,3067,476|Hostějeves,1209,3094,508|Kruplov,1182,3065,482|Lovětín,1211,3053,496|Matějovec,1177,3085,514|Nekrasín,1215,3073,493|Pejdlova Rosička,1210,3104,507|Zdešov,1229,3126,552
+Jarpice|23|2322,2085,237|Budenice,2320,2098,223
+Jasenice|63|1258,4164,417
+Jasenná|36|2318,3991,270
+Jasenná|67|1253,5894,357
+Javor|24|1325,1247,514|Loučany,1331,1272,587
+Javorek|75|1650,4174,602
+Javornice|54|2171,4349,399|Jaroslav,2184,4322,423|Přím,2168,4392,515
+Javorník|0|1686,3027,451
+Javorník|70|1889,4156,400|Vysoká,1875,4148,476
+Javorník|17|2391,5003,303|Bílý Potok,2412,4995,287|Horní Hoštice,2420,4959,335|Travná,2373,4932,509|Zálesí,2360,4933,603
+Javorník|14|862,5533,319
+Javorník|58|1783,4427,483
+Javůrek|4|1256,4362,470
+Jedlany|62|1495,2716,486
+Jedlová|58|1661,4306,597
+Jedlá|13|1738,3234,519|Dobrá Voda,1721,3250,468
+Jedlí|74|1931,4795,490
+Jedomělice|23|2233,1972,335
+Jedousov|40|1995,3610,254|Loděnice,2004,3582,230
+Jedovnice|2|1345,4756,474
+Jehnědí|70|1971,4310,434
+Jemnice|63|1019,3570,483|Louka,1050,3555,470|Panenská,1002,3509,511
+Jemníky|23|2208,2119,251
+Jeneč|47|2087,2215,366
+Jenišov|21|2227,800,419|Pod Rohem,2214,799,467
+Jenišovice|16|2628,3137,383|Odolenovice,2634,3126,405
+Jenišovice|9|1930,4031,289|Martinice,1928,4023,277|Mravín,1942,4056,319|Zalažany,1933,4021,271|Štěnec,1932,4053,297
+Jeníkov|9|1742,3957,651
+Jeníkov|60|2629,1749,243|Oldřichov,2635,1755,248
+Jeníkovice|40|1981,3661,264
+Jeníkovice|15|2228,4003,277
+Jenčice|29|2483,2004,228
+Jenštejn|46|2153,2612,234|Dehtáry,2142,2632,246
+Jersín|18|1421,3831,520
+Jesenec|48|1608,4862,469
+Jesenice|47|1968,2514,352|Horní Jirčany,1951,2539,401|Osnice,1970,2552,342|Zdiměřice,1979,2532,334
+Jesenice|52|2097,1469,463|Bedlno,2122,1505,482|Chotěšov,2120,1482,450|Kosobody,2096,1515,517|Podbořánky,2052,1450,521|Soseň,2090,1530,551
+Jesenice|51|1608,2478,372|Boudy,1585,2479,437|Dobrošovice,1597,2495,392|Dolce,1619,2497,470|Doublovičky,1602,2482,394|Hulín,1617,2491,454|Martinice,1592,2478,408|Mezné,1619,2480,427|Vršovice,1601,2505,407
+Jesenný|55|2660,3338,431|Bohuňovsko,2653,3328,325
+Jeseník|17|2229,5205,437|Bukovice,2213,5202,458|Dětřichov,2210,5228,498
+Jeseník nad Odrou|34|1612,5905,257|Blahutovice,1586,5870,292|Hrabětice,1605,5883,290|Hůrka,1596,5935,281|Polouvsí,1586,5900,276
+Jestřabí|67|1068,5956,332
+Jestřabí Lhota|25|2090,3262,211
+Jestřabí v Krkonoších|55|2681,3492,750|Křížlice,2659,3514,640|Roudnice,2672,3502,721
+Jestřebí|74|1852,4869,375|Pobučí,1843,4852,449
+Jestřebí|36|2362,4182,445
+Jestřebí|71|2609,2585,260|Pavlovice,2597,2535,345|Újezd,2601,2565,287
+Jetětice|49|1386,2293,448|Červená,1372,2269,401
+Jetřichov|36|2615,4267,443
+Jetřichovice|11|2852,2394,234|Rynartice,2851,2423,355|Vysoká Lípa,2856,2349,314|Všemily,2838,2377,219
+Jevany|46|1971,2810,398
+Jeviněves|33|2345,2338,220
+Jevišovice|68|987,3990,364
+Jevišovka|6|829,4466,175
+Jevíčko|58|1632,4711,364|Zadní Arnoštov,1659,4667,449
+Jezbořice|40|1981,3695,268
+Jezdkovice|38|1923,5775,335
+Jezdovice|18|1323,3484,542
+Jezernice|50|1548,5625,261
+Jezeřany-Maršovice|68|1029,4437,220
+Jeřice|20|2345,3681,281|Dolní Černůtky,2329,3696,279
+Jeřišno|13|1792,3642,380|Chuchel,1805,3630,385|Heřmaň,1787,3643,376|Podhořice,1797,3655,462|Vestecká Lhotka,1796,3626,379
+Jeřmanice|28|2700,3094,461
+Ješetice|0|1581,2610,512|Báňov,1594,2630,557|Hlaváčkova Lhota,1592,2620,567|Radíč,1586,2591,503|Řikov,1567,2594,534
+Ježená|18|1416,3466,556
+Ježkovice|66|1298,4893,409
+Ježov|41|1613,3234,449
+Ježov|14|1027,5210,225
+Ježovy|24|1491,1228,455|Chlumská,1469,1226,537|Trnčí,1479,1214,484
+Jickovice|49|1451,2216,411|Varta,1444,2200,440
+Jihlava|18|1396,3591,529|Antonínův Důl,1467,3600,502|Helenín,1404,3624,503|Henčov,1414,3637,535|Heroltice,1433,3632,522|Horní Kosov,1401,3559,542|Hosov,1387,3538,582|Hruškové Dvory,1408,3610,501|Kosov,1387,3634,548|Popice,1351,3541,631|Pávov,1443,3604,494|Pístov,1382,3565,537|Sasov,1381,3600,510|Staré Hory,1417,3561,506|Vysoká,1371,3534,615|Zborná,1442,3574,584|Červený Kříž,1463,3602,498
+Jihlávka|18|1261,3292,652
+Jilem|13|1713,3583,559
+Jilem|19|1177,3269,613
+Jilemnice|55|2609,3507,462|Hrabačov,2622,3507,425|Javorek,2598,3536,473
+Jimlín|30|2318,1745,244|Zeměchy,2329,1751,233
+Jimramov|75|1637,4226,496|Benátky,1632,4226,500|Sedliště,1648,4228,504|Trhonice,1634,4249,592|Ubušín,1619,4260,606
+Jinačovice|4|1268,4529,308
+Jince|51|1786,1979,388|Běřín,1789,1993,489|Rejkovice,1808,1971,356|Velcí,1780,1985,414
+Jindřichov|74|2096,4985,460|Habartice,2110,4952,601|Nové Losiny,2113,5021,578|Pusté Žibřidovice,2091,4999,566
+Jindřichov|5|2252,5519,363|Arnultovice,2250,5559,328
+Jindřichov|50|1645,5748,461
+Jindřichovice|18|1138,3639,607
+Jindřichovice|56|2283,602,655|Háj,2252,604,688
+Jindřichovice pod Smrkem|28|2961,3250,382|Dětřichovec,2951,3276,428
+Jindřichův Hradec|19|1144,3003,481|Buk,1132,2964,485|Dolní Radouň,1200,3004,493|Dolní Skrýchov,1166,3016,477|Děbolín,1159,2958,511|Horní Žďár,1113,2994,458|Jindřichův Hradec I,1144,3003,481|Jindřichův Hradec II,1150,3003,473|Jindřichův Hradec III,1137,3019,482|Jindřichův Hradec IV,1140,2996,474|Jindřichův Hradec V,1132,3000,483|Matná,1143,2942,517|Otín,1133,3046,488|Políkno,1116,2965,528|Radouňka,1165,3002,473
+Jinolice|20|2479,3330,323
+Jinočany|47|2033,2269,364
+Jinošov|63|1231,4193,474
+Jinín|57|1228,1983,442
+Jiratice|63|983,3613,468
+Jirkov|8|2500,1448,307|Březenec,2495,1415,403|Jindřišská,2518,1420,529|Vinařice,2504,1431,381|Červený Hrádek,2512,1452,344
+Jirny|46|2116,2699,250|Nové Jirny,2103,2710,232
+Jistebnice|62|1486,2528,579|Alenina Lhota,1526,2522,629|Božejovice,1461,2485,519|Chlum,1511,2527,638|Cunkov,1533,2520,643|Drahnětice,1464,2509,537|Hodkov,1498,2500,591|Hůrka,1470,2547,567|Javoří,1529,2532,657|Jezviny,1457,2467,525|Křivošín,1499,2562,619|Makov,1459,2548,513|Nehonín,1507,2550,619|Orlov,1493,2568,622|Ostrý,1524,2543,626|Ounuz,1538,2509,705|Padařov,1452,2525,512|Plechov,1511,2515,626|Podol,1492,2577,619|Pohoří,1486,2499,548|Smrkov,1507,2573,611|Stružinec,1513,2540,629|Svoříž,1473,2493,571|Třemešná,1451,2565,488|Vlásenice,1465,2568,522|Zbelítov,1496,2505,590|Zvěstonín,1488,2504,560
+Jistebník|34|1754,6131,236
+Jitkov|13|1662,3727,549
+Jivina|1|1793,1838,493
+Jivina|31|2554,2947,312
+Jivno|72|996,2569,565
+Jizbice|35|2258,2994,234|Zavadilka,2257,2984,217
+Jizerní Vtelno|31|2369,2853,260
+Jičín|20|2438,3360,292|Dvorce,2438,3404,284|Holínské Předměstí,2443,3345,281|Hubálov,2399,3394,265|Moravčice,2426,3379,280|Nové Město,2430,3350,272|Popovice,2415,3373,265|Pražské Předměstí,2434,3350,274|Robousy,2433,3398,282|Sedličky,2449,3377,307|Soudná,2445,3367,292|Staré Město,2437,3352,286|Valdické Předměstí,2438,3360,292
+Jičíněves|20|2373,3337,262|Bartoušov,2356,3310,241|Dolany,2377,3315,253|Keteň,2368,3304,275|Labouň,2346,3329,255|Žitětín,2354,3331,244
+Jiřetín pod Bukovou|16|2756,3263,529
+Jiřetín pod Jedlovou|11|2874,2575,462|Jedlová,2863,2564,594|Lesné,2865,2588,446|Rozhled,2864,2575,510
+Jiřice|41|1553,3318,567|Močidla,1539,3295,504|Speřice,1571,3285,531
+Jiřice|35|2252,2837,241
+Jiřice u Miroslavi|68|921,4392,197
+Jiřice u Moravských Budějovic|68|994,3925,384
+Jiříkov|5|1854,5278,607|Kněžpole,1860,5311,616|Křížov,1839,5259,543|Sovinec,1836,5247,491|Těchanov,1850,5247,573
+Jiříkov|11|2992,2582,378|Filipov,2985,2595,387|Loučné,2992,2582,378|Nový Jiříkov,2991,2555,380|Starý Jiříkov,2995,2569,370
+Jiříkovice|4|1167,4758,229
+Josefov|14|839,5010,184
+Josefov|56|2212,579,520|Hřebeny,2219,573,509|Luh nad Svatavou,2219,588,435|Radvanov,2201,578,505
+Josefův Důl|31|2453,2894,220
+Josefův Důl|16|2782,3231,587|Antonínov,2773,3251,574|Dolní Maxov,2779,3238,584|Karlov,2780,3209,701
+Jáchymov|21|2358,935,608|Mariánská,2355,893,842|Nové Město,2370,894,949|Suchá,2370,956,813|Vršek,2374,863,954
+Jámy|75|1530,4006,593
+Jíkev|35|2264,3060,200
+Jílovice|15|2251,4013,267
+Jílovice|72|889,2727,493|Jiterní Ves,891,2758,506|Kojákovice,930,2740,480|Kramolín,910,2738,498|Lipnice,912,2765,470|Nepomuk,884,2757,506|Vlachnovice,910,2717,488|Šalmanovice,885,2774,475
+Jíloviště|47|1928,2343,353
+Jílové|11|2761,2104,267|Kamenec,2763,2072,329|Kamenná,2769,2110,308|Martiněves,2769,2122,237|Modrá,2761,2083,302|Sněžník,2791,2087,587
+Jílové u Držkova|16|2671,3295,519
+Jílové u Prahy|47|1895,2493,392|Borek,1879,2505,302|Kabáty,1880,2499,311|Luka pod Medníkem,1865,2465,292|Radlík,1908,2491,443|Studené,1878,2482,340|Žampach,1872,2490,246
+Jívka|61|2535,4109,476
+Jívová|37|1709,5395,569
+Jívoví|75|1405,4091,550
+Kacanovy|55|2551,3145,294
+Kaceřov|44|1871,1513,346
+Kaceřov|56|2149,504,438|Horní Pochlovice,2138,514,466
+Kacákova Lhota|20|2410,3419,268|Náchodsko,2409,3415,269
+Kadaň|8|2376,1271,303|Brodce,2351,1230,401|Kadaňská Jeseň,2367,1264,370|Meziříčí,2367,1226,357|Nová Víska,2432,1268,420|Pokutice,2372,1249,370|Prunéřov,2430,1259,395|Tušimice,2386,1335,298|Zásada u Kadaně,2373,1230,315|Úhošťany,2354,1259,392
+Kadlín|33|2399,2700,300|Ledce,2412,2689,318
+Kadolec|75|1375,4142,591
+Kadov|57|1403,1775,513|Lnářský Málkov,1392,1774,506|Mračov,1402,1828,486|Pole,1416,1780,490|Vrbno,1403,1808,482
+Kadov|75|1633,4079,674
+Kadov|68|983,4287,277
+Kakejcov|53|1667,1624,515
+Kalek|8|2578,1322,677|Jindřichova Ves,2569,1299,751|Načetín,2573,1293,739
+Kalenice|57|1272,1717,519
+Kalhov|18|1481,3441,661
+Kalivody|52|2208,1842,380
+Kaliště|41|1593,3304,605|Holušice,1578,3295,566|Háj,1579,3308,560|Podivice,1605,3282,572|Staré Hutě,1612,3319,569
+Kaliště|18|1241,3301,688|Býkovec,1232,3284,651
+Kaliště|46|1883,2775,392|Lensedly,1894,2753,395|Poddubí,1874,2759,289
+Kaly|4|1379,4352,433|Zahrada,1379,4359,407
+Kamberk|0|1597,2840,399|Hrajovice,1609,2850,442|Předbořice,1606,2830,404
+Kamenec|53|1881,1596,355
+Kamenec u Poličky|58|1708,4234,552|Jelínek,1689,4251,632
+Kamenice|18|1367,3780,521|Kamenička,1373,3802,577|Vržanov,1354,3750,512|Řehořov,1400,3789,579
+Kamenice|46|1902,2582,381|Ládeves,1883,2611,458|Ládví,1893,2616,450|Nová Hospoda,1910,2585,423|Olešovice,1905,2587,389|Skuheř,1902,2569,394|Struhařov,1909,2598,397|Těptín,1891,2565,442|Všedobrovice,1916,2612,411|Štiřín,1916,2602,407
+Kamenice nad Lipou|41|1303,3075,565|Antonka,1308,3104,644|Březí,1297,3054,584|Gabrielka,1289,3066,549|Johanka,1318,3080,608|Nová Ves,1314,3049,613|Pravíkov,1333,3099,591|Vodná,1276,3069,541
+Kamenický Šenov|71|2774,2473,529|Prácheň,2770,2494,568
+Kameničky|9|1736,3975,627|Filipov,1747,3989,648
+Kameničná|70|2120,4435,463
+Kamenná|18|1510,3653,464
+Kamenná|72|780,2671,560|Klažary,800,2666,530|Kondrač,782,2648,590
+Kamenná|74|1859,5031,390
+Kamenná|63|1272,4060,453|Klementice,1282,4050,441
+Kamenná Horka|58|1738,4524,508
+Kamenná Lhota|13|1644,3275,520|Dolní Paseka,1637,3264,466
+Kamenné Zboží|35|2193,2999,190
+Kamenné Žehrovice|23|2127,2018,400
+Kamenný Malíkov|19|1212,3122,520
+Kamenný Most|23|2241,2206,210
+Kamenný Přívoz|47|1863,2503,238|Hostěradice,1862,2492,287|Kamenný Újezdec,1858,2518,260|Žampach,1872,2497,272
+Kamenný Újezd|72|898,2446,490|Bukovec,884,2445,494|Březí,914,2422,423|Kosov,879,2421,504|Krasejovka,863,2453,554|Milíkovice,873,2440,521|Opalice,884,2404,489|Radostice,878,2394,502|Rančice,889,2421,479
+Kamenný Újezd|53|1724,1619,379|Kocanda,1721,1633,384
+Kamýk|29|2558,2077,300
+Kamýk nad Vltavou|51|1639,2253,281|Velká,1661,2248,288
+Kanice|10|1475,1073,438
+Kanice|4|1264,4715,320
+Kanina|33|2425,2600,334
+Kaničky|10|1475,1146,443
+Kaplice|73|738,2496,536|Blansko,739,2519,596|Dobechov,718,2530,557|Hradiště,735,2542,653|Hubenov,761,2472,601|Květoňov,710,2512,570|Mostky,724,2515,581|Pořešinec,765,2499,568|Pořešín,778,2503,573|Rozpoutí,776,2480,597|Žďár,758,2495,566
+Kardašova Řečice|19|1185,2853,441|Mnich,1165,2885,471|Nítovice,1173,2820,463
+Karle|58|1766,4365,494|Ostrý Kámen,1756,4392,551
+Karlov|75|1647,3914,639
+Karlova Studánka|5|2073,5307,790
+Karlova Ves|52|1987,1862,406
+Karlovice|55|2563,3211,283|Radvánovice,2553,3224,297|Roudný,2560,3233,337|Sedmihorky,2554,3196,284|Svatoňovice,2568,3219,319
+Karlovice|67|1176,5586,314
+Karlovice|5|2106,5446,483|Zadní Ves,2112,5420,506
+Karlovy Vary|21|2221,886,430|Bohatice,2240,879,400|Cihelny,2179,839,452|Doubí,2210,827,400|Drahovice,2234,888,434|Dvory,2224,832,378|Hůrky,2220,910,577|Olšová Vrata,2206,921,599|Počerny,2238,809,419|Rosnice,2251,841,391|Rybáře,2234,852,390|Sedlec,2246,861,418|Stará Role,2249,830,398|Tašovice,2215,812,405|Čankov,2260,849,431
+Karlík|47|1935,2260,221
+Karlín|14|976,4977,193
+Karlštejn|1|1937,2186,253
+Karolinka|65|1351,6240,480
+Karolín|26|1231,5434,287
+Karviná|22|1854,6542,236|Doly,1829,6478,265|Fryštát,1854,6542,236|Hranice,1866,6554,256|Louky,1799,6585,246|Lázně Darkov,1837,6544,232|Mizerov,1857,6561,264|Nové Město,1860,6544,237|Ráj,1851,6563,264|Staré Město,1862,6515,221
+Kasalice|40|2118,3610,263|Kasaličky,2123,3600,263
+Kasejovice|42|1463,1741,543|Chloumek,1485,1726,558|Kladrubce,1485,1682,504|Podhůří,1473,1666,547|Polánka,1453,1727,546|Přebudov,1495,1696,547|Újezd u Kasejovic,1477,1746,515|Řesanice,1440,1712,565
+Kateřinice|34|1669,6188,259
+Kateřinice|65|1382,5886,391
+Katov|62|1282,2829,472
+Katov|4|1333,4279,470
+Katovice|57|1273,1830,410
+Katusice|31|2445,2777,311|Doubravice,2462,2689,342|Spikaly,2436,2767,307|Trnová,2448,2718,323|Valovice,2461,2755,320
+Kaznějov|44|1893,1383,404
+Kačice|23|2163,1988,405
+Kačlehy|19|1109,3077,544
+Kaňovice|67|1109,5699,257
+Kaňovice|12|1744,6396,309
+Kařez|53|1824,1782,445
+Kařízek|53|1813,1800,510
+Kašava|67|1295,5786,329
+Kašnice|6|996,4883,220
+Kašperské Hory|24|1143,1556,737|Dolní Dvorce,1171,1540,593|Kavrlík,1152,1572,754|Lídlovy Dvory,1121,1565,777|Opolenec,1160,1523,655|Podlesí,1113,1553,791|Tuškov,1160,1541,653|Červená,1121,1578,792|Žlíbek,1162,1577,892
+Kbel|25|1988,3144,312|Kbílek,1985,3151,315
+Kbel|42|1494,1366,448|Babice,1494,1392,516|Malinec,1486,1376,458|Mečkov,1482,1363,474|Nová Ves,1498,1379,486
+Kbelany|44|1732,1126,405
+Kbelnice|20|2455,3351,283
+Kdousov|63|986,3647,461
+Kdyně|10|1391,1040,460|Branišov,1386,1080,654|Dobříkov,1378,1082,549|Hluboká,1372,1067,505|Modlín,1387,1105,640|Nové Chalupy,1368,1095,494|Podzámčí,1408,1037,575|Prapořiště,1385,1025,453|Smržovice,1375,1098,537|Starec,1385,1005,471
+Keblice|29|2480,2102,153
+Keblov|0|1678,3072,431|Sedlice,1686,3090,408
+Kejnice|24|1267,1694,546|Karlovce,1280,1690,573
+Kejžlice|41|1590,3393,466
+Kelníky|67|1111,5645,345
+Kelč|65|1478,5815,350|Babice,1458,5788,322|Komárovice,1482,5847,299|Lhota,1459,5805,370|Němetice,1502,5840,364
+Kelčany|14|1005,5174,202
+Kestřany|49|1269,2073,374|Lhota u Kestřan,1261,2077,380|Zátaví,1277,2105,371
+Ketkovice|4|1159,4263,434
+Klabava|53|1753,1539,348
+Kladeruby|65|1493,5865,296
+Kladeruby nad Oslavou|63|1145,4172,387
+Kladky|48|1650,4841,495
+Kladno|23|2147,2103,386|Dubí,2160,2138,324|Kročehlavy,2140,2121,386|Rozdělov,2141,2067,425|Vrapice,2167,2162,308|Švermov,2169,2102,347
+Kladno|9|1772,3982,603
+Kladníky|50|1484,5603,316
+Kladruby|0|1723,2950,449
+Kladruby|53|1913,1632,388|Hřešihlavy,1929,1619,395|Třímany,1940,1607,335|Vojenice,1904,1632,417
+Kladruby|57|1269,1763,459
+Kladruby|60|2615,1826,290
+Kladruby|59|1715,980,413|Brod u Stříbra,1695,921,430|Láz,1722,945,463|Milevo,1682,957,464|Pozorka,1714,996,392|Tuněchody,1675,919,444|Vrbice u Stříbra,1736,948,466
+Kladruby nad Labem|40|2058,3487,209|Bílé Vchynice,2095,3439,216|Kolesa,2086,3479,219|Komárov,2089,3491,217
+Klamoš|15|2126,3501,234|Štít,2117,3477,223
+Klapý|29|2431,2006,232
+Klatovec|18|1222,3295,703
+Klatovy|24|1396,1295,418|Beňovy,1391,1260,394|Chaloupky,1420,1321,394|Dehtín,1448,1287,390|Dobrá Voda,1327,1351,572|Drslavice,1418,1217,522|Habartice,1390,1406,625|Kal,1398,1260,390|Klatovy I,1396,1295,418|Klatovy II,1400,1291,398|Klatovy III,1401,1281,396|Klatovy IV,1393,1302,438|Klatovy V,1396,1302,434|Kosmáčov,1378,1342,490|Kvaslice,1393,1420,587|Kydliny,1388,1356,456|Křištín,1337,1338,499|Lažánky,1383,1331,449|Luby,1374,1300,413|Otín,1448,1333,460|Pihovice,1407,1330,418|Sobětice,1375,1317,423|Střeziměř,1332,1337,512|Tajanov,1403,1261,389|Točník,1435,1313,394|Tupadly,1403,1229,445|Vícenice,1446,1299,387|Vítkovice,1402,1429,569|Věckovice,1415,1201,569|Čínov,1394,1319,440|Štěpánovice,1425,1285,445
+Klec|19|1100,2748,419
+Klecany|46|2176,2411,254|Drasty,2198,2400,272|Klecánky,2171,2404,198|Zdibsko,2180,2441,293
+Kleneč|29|2393,2249,200
+Klenovice|62|1279,2716,423
+Klenovice na Hané|48|1403,5211,225
+Klenová|24|1333,1233,483
+Klentnice|6|845,4645,334
+Klenčí pod Čerchovem|10|1435,815,497|Capartice,1414,789,728|Jindřichova Hora,1421,745,676|Černá Řeka,1412,756,634
+Klešice|9|1964,3681,254|Nákle,1964,3655,269
+Klimkovice|39|1788,6126,266|Hýlov,1796,6106,315|Josefovice,1771,6110,271|Václavovice,1794,6146,241
+Klobouky u Brna|6|995,4860,226|Bohumilice,1017,4895,206
+Klobuky|23|2294,1987,268|Kobylníky,2289,2000,267|Kokovice,2297,1964,289|Páleček,2293,2031,250|Čeradice,2293,2014,255
+Klokočná|46|1958,2719,490
+Klokočov|13|1803,3673,534|Klokočovská Lhotka,1806,3675,525
+Klokočí|55|2600,3222,392
+Klokočí|50|1560,5682,276
+Klopina|74|1819,5019,303|Veleboř,1836,5018,345
+Klopotovice|48|1446,5251,206
+Kluky|49|1317,2245,460|Březí,1310,2256,441|Dobešice,1327,2260,437
+Kluky|27|1908,3324,267|Nová Lhota,1888,3300,299|Olšany,1903,3309,271|Pucheř,1911,3315,264
+Kluky|31|2440,2725,310
+Klučenice|51|1553,2212,457|Kamenice,1553,2190,380|Kosobudy,1577,2238,466|Koubalova Lhota,1573,2212,421|Planá,1564,2223,474|Voltýřov,1543,2199,425|Zadní Chlum,1575,2252,482
+Klučov|63|1167,3935,536
+Klučov|25|2095,2910,212|Lstiboř,2079,2908,218|Skramníky,2082,2959,226|Žhery,2085,2943,217
+Kly|33|2309,2501,161|Dolní Vinice,2322,2507,176|Hoření Vinice,2323,2510,206|Krauzovna,2310,2517,166|Lom,2315,2521,200|Větrušice,2300,2511,163|Záboří,2310,2525,185
+Klášter|42|1502,1577,432
+Klášter Hradiště nad Jizerou|31|2523,2945,232
+Klášterec nad Ohří|8|2384,1171,318|Ciboušov,2401,1195,371|Hradiště,2425,1213,477|Klášterecká Jeseň,2389,1128,516|Lestkov,2364,1191,402|Mikulovice,2390,1228,320|Miřetice u Klášterce nad Ohří,2385,1191,318|Rašovice,2374,1204,306|Suchý Důl,2373,1220,357|Vernéřov,2410,1222,384|Útočiště,2397,1171,402|Šumná,2377,1148,425
+Klášterec nad Orlicí|70|2112,4554,485|Jedlina,2124,4580,653|Lhotka,2104,4560,498|Zbudov,2110,4541,520|Čihák,2140,4592,581
+Klášterní Skalice|25|2024,2985,229
+Klášterská Lhota|61|2560,3664,381
+Klínec|47|1901,2343,321
+Klíny|32|2638,1548,821|Rašov,2628,1564,729|Sedlo,2622,1570,685
+Klíčany|46|2202,2434,276
+Kmetiněves|23|2309,2156,202
+Knovíz|23|2213,2137,236
+Knyk|13|1647,3579,499|Rozňák,1640,3564,499
+Knínice|18|1094,3604,496|Bohusoudov,1107,3574,555
+Knínice|2|1540,4695,378
+Kněždub|14|887,5395,184
+Kněževes|47|2120,2260,340
+Kněževes|52|2147,1637,369
+Kněževes|2|1587,4424,577|Jobova Lhota,1590,4440,557|Veselka,1579,4451,631
+Kněževes|75|1456,3981,547
+Kněžice|35|2257,3335,226|Dubečno,2272,3324,222|Osek,2268,3366,251
+Kněžice|9|1862,3527,311
+Kněžice|18|1271,3672,550|Brodce,1257,3672,545|Rychlov,1284,3682,560|Víska,1272,3678,549
+Kněžičky|35|2174,3345,222
+Kněžmost|31|2489,3038,244|Býčina,2484,3018,238|Chlumín,2461,3027,234|Drhleny,2490,3072,255|Koprník,2470,3014,229|Lítkovice,2464,3046,238|Malobratřice,2473,3079,273|Násedlnice,2461,2997,230|Solec,2475,3072,271|Soleček,2477,3060,258|Srbsko,2507,3101,270|Suhrovice,2490,3059,250|Úhelnice,2448,3004,242|Čížovka,2487,3085,305|Žantov,2486,3045,248
+Kněžnice|20|2493,3322,362|Javornice,2482,3312,310
+Kněžpole|64|1099,5517,180
+Koberovice|41|1588,3263,470|Lohenice,1586,3280,507|Lísky,1573,3260,431
+Koberovy|16|2625,3228,423|Besedice,2627,3210,477|Chloudov,2628,3237,447|Hamštejn,2622,3234,498|Michovka,2621,3206,437|Prosíčka,2636,3218,468|Vrát,2635,3230,442|Zbirohy,2623,3190,405
+Kobeřice|38|1985,6052,248
+Kobeřice u Brna|66|1092,4886,304
+Kobylice|15|2246,3587,245
+Kobylnice|27|2006,3376,206
+Kobylnice|4|1138,4732,210
+Kobylnice|31|2372,3054,283
+Kobyly|28|2610,3004,338|Havlovice,2598,3021,328|Janovice,2616,2976,278|Podhora,2611,2983,278|Radvanice,2616,2995,370|Sedlisko,2606,2990,362|Vorklebice,2621,3013,390
+Kobylá nad Vidnavkou|17|2342,5124,293
+Kobylí|6|933,4892,219
+Kocbeře|61|2454,3859,440|Nová Ves,2444,3846,369|Nové Kocbeře,2462,3862,479
+Kocelovice|57|1465,1828,477
+Kochánky|31|2277,2780,194
+Kochánov|13|1534,3540,536
+Koclířov|58|1766,4540,506|Hřebeč,1747,4577,574
+Kohoutov|61|2451,3905,459
+Kojatice|63|999,3703,486|Velký Újezd,1008,3695,485
+Kojatín|63|1243,4010,470
+Kojetice|33|2238,2508,186
+Kojetice|63|1158,3818,493
+Kojetín|50|1352,5302,203|Kojetín I-Město,1352,5302,203|Kojetín II-Popůvky,1332,5298,192|Kojetín III-Kovalovice,1314,5290,261
+Kojetín|13|1657,3658,524
+Kojice|40|2043,3387,212
+Kojátky|66|1172,5026,246|Šardičky,1174,5030,248
+Kojčice|41|1476,3256,493
+Kokašice|59|1878,947,528|Krasíkov,1882,936,561|Lomy,1861,937,504|Čeliv,1890,952,558
+Kokory|50|1495,5375,218
+Kokořín|33|2430,2567,334|Březinka,2449,2550,327|Janova Ves,2423,2558,339|Kokořínský Důl,2427,2577,248|Truskavna,2438,2551,317|Šemanovice,2455,2554,351
+Kolaje|35|2155,3238,223
+Koldín|70|2037,4252,343|Hradiště,2037,4243,330
+Koleč|23|2199,2223,253|Mozolín,2196,2242,236|Týnec,2192,2234,239
+Kolešov|52|2157,1510,391
+Kolešovice|52|2140,1610,378|Heřmanov,2149,1574,406|Zderaz,2138,1577,390
+Kolinec|24|1299,1439,536|Bernartice,1319,1383,597|Boříkovy,1327,1392,647|Brod,1328,1443,580|Buršice,1324,1469,600|Hradiště,1332,1381,668|Javoří,1291,1353,676|Jindřichovice,1298,1395,563|Lukoviště,1332,1404,639|Malonice,1288,1377,614|Mlázovy,1314,1410,575|Podolí,1302,1348,581|Sluhov,1311,1387,592|Střítež,1303,1375,596|Tajanov,1279,1407,595|Tržek,1309,1355,605|Ujčín,1285,1421,552|Vlčkovice,1321,1437,560
+Kolomuty|31|2402,2979,214
+Koloveč|10|1487,1109,454|Zichov,1485,1141,478
+Kolová|21|2187,903,572|Háje,2186,880,555
+Kolín|25|2028,3201,215|Kolín I,2028,3201,215|Kolín II,2023,3191,228|Kolín III,2022,3198,221|Kolín IV,2020,3203,215|Kolín V,2032,3204,199|Kolín VI,2019,3184,234|Sendražice,2051,3214,196|Zibohlavy,2002,3158,282|Štítary,2019,3175,233|Šťáralka,2006,3235,203
+Kolšov|74|1903,4947,300
+Komařice|72|878,2546,457|Pašinovice,874,2531,426|Sedlo,858,2546,485|Stradov,858,2555,455
+Komorní Lhotka|12|1658,6528,412
+Komorovice|41|1509,3346,567
+Komořany|66|1216,4907,245
+Komárno|26|1435,5780,364
+Komárov|1|1806,1856,398|Kleštěnice,1793,1850,477
+Komárov|37|1764,5241,261
+Komárov|62|1250,2594,431
+Komárov|67|1151,5569,309
+Komárovice|63|1070,3701,535
+Komňa|64|994,5801,362
+Kondrac|0|1667,2884,421|Dub,1678,2870,414|Krasovice,1658,2896,463
+Konecchlumí|20|2402,3480,280|Kamenice,2414,3480,320
+Konice|48|1590,4889,429|Křemenec,1573,4902,397|Ladín,1609,4878,491|Nová Dědina,1577,4941,449|Runářov,1573,4877,483|Čunín,1563,4912,374
+Konojedy|46|1949,2851,404|Klíče,1939,2859,406
+Konstantinovy Lázně|59|1881,978,530|Břetislav,1873,967,493|Dlouhé Hradiště,1873,1012,490|Nová Ves,1890,988,534|Okrouhlé Hradiště,1866,993,520|Poloučany,1876,999,539|Potín,1894,1010,507|Šipín,1857,1033,431
+Konárovice|25|2041,3284,241
+Koněprusy|1|1921,2066,364|Bítov,1929,2065,339
+Konětopy|46|2276,2654,182
+Koněšín|63|1190,4041,450
+Kopidlno|20|2331,3270,225|Drahoraz,2358,3286,272|Ledkov,2344,3237,240|Mlýnec,2315,3228,212|Pševes,2349,3293,234
+Kopidlo|44|1943,1464,435
+Kopřivnice|34|1599,6145,321|Lubina,1619,6177,315|Mniší,1600,6197,327|Vlčovice,1592,6191,323
+Kopřivná|74|2046,4947,572|Lužná,2034,4938,611
+Korkyně|51|1780,2351,357|Křížov,1788,2353,386
+Kornatice|53|1659,1592,416
+Korno|1|1920,2137,361
+Korolupy|68|930,3646,439
+Korouhev|58|1671,4246,561|Lačnov,1672,4204,512
+Koroužné|75|1527,4348,354|Kobylnice,1536,4330,570|Švařec,1521,4346,359
+Korozluky|32|2479,1723,239|Sedlec,2484,1712,218
+Koruna|58|1847,4715,403
+Koryta|31|2572,3012,247
+Koryta|44|1900,1475,400
+Korytná|64|941,5665,341
+Koryčany|26|1106,5164,286|Blišice,1122,5164,287|Jestřabice,1092,5130,282|Lískovec,1123,5181,300
+Kosice|15|2180,3535,224
+Kosičky|15|2179,3556,230
+Kosmonosy|31|2438,2930,244|Horní Stakory,2449,2965,263
+Kosov|74|1883,4799,415
+Kosova Hora|51|1654,2472,379|Dobrohošť,1628,2524,508|Dohnalova Lhota,1637,2463,440|Janov,1644,2457,408|Lavičky,1640,2494,467|Lovčice,1627,2507,532|Přibýška,1634,2450,378|Vysoká,1642,2504,495
+Kosoř|47|1987,2327,341
+Kosořice|31|2333,2970,211
+Kosořín|70|1979,4234,315
+Kostelany|26|1203,5383,378|Lhotka,1227,5376,280|Újezdsko,1213,5366,348
+Kostelany nad Moravou|64|1045,5407,177
+Kostelec|20|2381,3327,299
+Kostelec|59|1674,1026,485|Lšelín,1668,1008,479|Nedražice,1656,1035,426|Ostrov u Stříbra,1700,1043,467|Popov,1700,1065,418|Vrhaveč,1687,1055,437
+Kostelec|14|1027,5153,219
+Kostelec|18|1361,3491,520
+Kostelec na Hané|48|1514,5058,242
+Kostelec nad Labem|33|2227,2586,172|Jiřice,2235,2560,170
+Kostelec nad Orlicí|54|2123,4213,292|Koryta,2099,4209,329|Kostelecká Lhota,2106,4208,291|Kozodry,2091,4206,314
+Kostelec nad Vltavou|49|1500,2212,483|Přílepov,1500,2247,459|Sobědraž,1473,2239,451|Zahrádka,1493,2227,454
+Kostelec nad Černými lesy|46|1994,2859,398|Svatbín,1990,2880,393
+Kostelec u Heřmanova Městce|9|1923,3652,342|Tasovice,1906,3642,461
+Kostelec u Holešova|26|1375,5512,263|Karlovice,1384,5518,332
+Kostelec u Křížků|46|1907,2557,413
+Kostelecké Horky|54|2052,4207,327
+Kostelní Hlavno|46|2257,2699,191
+Kostelní Lhota|35|2129,3024,188
+Kostelní Myslová|18|1148,3429,495
+Kostelní Radouň|19|1225,3009,513
+Kostelní Vydří|19|1106,3422,495
+Kostice|6|747,4979,167
+Kostníky|63|975,3640,455
+Kostomlaty nad Labem|35|2184,2954,185|Hronětice,2204,2950,190|Lány,2196,2956,185|Rozkoš,2189,2932,183|Vápensko,2215,2929,192
+Kostomlaty pod Milešovkou|60|2560,1873,424|Hlince,2568,1886,425
+Kostomlaty pod Řípem|29|2383,2333,219
+Kostomlátky|35|2171,2984,183|Doubrava,2168,2965,181
+Kostěnice|40|2010,3904,236
+Kotenčice|51|1736,2094,422
+Kotlasy|75|1493,3946,548
+Kotopeky|1|1857,1925,315|Tihava,1853,1925,330
+Kotovice|42|1672,1154,371|Nový,1681,1152,377|Záluží,1677,1142,378
+Kotvrdovice|2|1355,4784,535
+Kounice|35|2108,2856,210
+Kounov|54|2299,4258,453|Hluky,2297,4285,519|Nedvězí,2313,4282,613|Rozkoš,2294,4271,470|Šediviny,2307,4307,648
+Kounov|52|2213,1675,412
+Koupě|51|1515,1918,531
+Kout na Šumavě|10|1403,1002,426|Nový Dvůr,1415,1005,416|Starý Dvůr,1410,1016,446
+Kouty|35|2193,3149,193
+Kouty|63|1315,3793,552
+Kouty|13|1649,3293,499
+Kouřim|25|2003,2977,270|Molitorov,1997,2960,276
+Kovalovice|4|1205,4819,255
+Kovanec|31|2418,2777,300
+Kovanice|35|2169,3071,187|Chvalovice,2161,3083,188
+Kovač|20|2396,3471,266
+Koválovice-Osíčany|48|1278,5174,243|Koválovice u Tištína,1285,5170,232|Osíčany,1278,5174,243
+Kováň|31|2423,2778,298
+Kovářov|49|1518,2278,529|Březí,1535,2276,540|Chrást,1525,2199,431|Dobrá Voda,1534,2326,529|Hostín,1531,2271,527|Kotýřina,1507,2255,474|Lašovice,1554,2239,537|Onen Svět,1559,2239,586|Předbořice,1548,2273,515|Radvánov,1531,2257,507|Vepice,1525,2302,525|Vesec,1513,2258,489|Vladyčín,1543,2308,506|Zahořany,1547,2231,515|Záluží,1527,2285,532|Řenkov,1542,2290,495|Žebrákov,1532,2222,444
+Kovářská|8|2438,1054,818
+Kovčín|24|1416,1607,511
+Kozlany|63|1180,4061,439
+Kozlany|66|1204,5035,303
+Kozlov|75|1379,4079,546
+Kozlov|18|1413,3700,503
+Kozlov|13|1735,3293,517|Leština,1749,3301,509|Olešná,1722,3291,453|Sychrov,1746,3260,524|Vrbka,1750,3279,537
+Kozlov|37|1604,5536,625|Slavkov,1584,5566,584
+Kozlovice|42|1465,1583,484
+Kozlovice|12|1590,6257,373|Měrkovice,1601,6239,380
+Kozly|30|2457,1785,360
+Kozly|71|2655,2457,397
+Kozmice|0|1825,2796,492|Kácova Lhota,1812,2787,487|Rousínov,1822,2812,475
+Kozmice|38|1913,6156,242
+Kozojedy|46|1997,2814,372
+Kozojedy|52|2255,1816,337
+Kozojedy|20|2316,3375,274
+Kozojedy|44|1931,1542,359|Borek,1918,1517,341|Břízsko,1905,1518,374|Lednice,1942,1515,391|Robčice,1902,1534,363
+Kozojídky|14|919,5400,189
+Kozolupy|44|1764,1252,335
+Kozomín|33|2237,2371,216
+Kozárov|2|1444,4459,607
+Kozárovice|51|1556,2106,494|Holušice,1566,2113,499|Vystrkov,1547,2153,403
+Kočov|59|1809,737,471|Janov,1795,758,493|Klíčov,1803,710,462|Ústí,1812,761,447
+Kočí|9|1947,3856,255
+Kočín|44|1930,1476,399
+Kořenec|2|1530,4754,610
+Kořenice|25|1977,3141,324|Chotouchov,1961,3129,337|Pučery,1964,3108,332
+Kořenov|16|2759,3365,757|Jizerka,2818,3345,860|Polubný,2771,3347,782|Příchovice,2742,3351,817|Rejdice,2735,3369,794
+Košařiska|12|1590,6695,481
+Košetice|41|1558,3116,504|Nová Ves,1554,3089,551
+Košice|62|1325,2751,455|Borek,1346,2760,420|Doubí,1322,2731,430
+Košice|27|1896,3151,443
+Koštice|30|2403,1942,178|Vojnice,2422,1942,188|Vojničky,2428,1931,196|Želevice,2396,1952,168
+Košátky|31|2318,2668,208
+Košík|35|2318,3134,226|Doubravany,2307,3128,216|Sovolusky,2328,3113,249|Tuchom,2326,3141,264
+Košíky|64|1158,5416,270
+Košín|62|1456,2658,468
+Košťany|60|2655,1756,278|Střelná,2666,1749,348
+Košťálov|55|2572,3404,361|Kundratice,2584,3435,422|Valdice,2585,3413,442|Čikvásky,2585,3377,463
+Kožichovice|63|1200,3922,465
+Kožlany|44|1994,1541,440|Buček,1953,1523,385|Dřevec,1971,1539,435|Hedčany,1987,1573,416|Hodyně,1961,1531,409
+Kožlí|49|1516,2147,402
+Kožlí|13|1670,3253,453|Bohumilice,1693,3254,415|Sechov,1698,3238,397
+Kožušany-Tážaly|37|1540,5254,212|Kožušany,1540,5254,212|Tážaly,1533,5252,218
+Kožušice|66|1155,5185,276
+Kraborovice|13|1800,3572,400|Úhrov,1809,3567,392
+Krabčice|29|2405,2301,267|Rovné,2400,2297,268|Vesce,2406,2289,224
+Krahulov|63|1223,3808,470
+Krahulčí|18|1182,3415,524
+Krajková|56|2216,534,598|Anenská Ves,2202,549,567|Bernov,2235,508,631|Dolina,2220,546,545|Hrádek,2192,535,575|Květná,2204,517,623|Libnov,2229,527,629
+Krajníčko|57|1148,2029,527
+Krakov|52|2037,1647,458
+Krakovany|25|2066,3369,232|Božec,2075,3362,243
+Krakovec|52|2019,1638,385|Zhoř,2025,1662,446
+Kralice na Hané|48|1463,5180,214|Kraličky,1484,5184,220
+Kralice nad Oslavou|63|1199,4202,413|Horní Lhotice,1207,4220,435
+Kralovice|44|1982,1487,453|Bukovina,1990,1412,524|Hradecko,2010,1505,472|Mariánský Týnec,1985,1466,462|Trojany,1984,1405,505|Řemešín,1995,1388,426
+Kralupy nad Vltavou|33|2241,2311,178|Lobeček,2251,2314,178|Mikovice,2233,2292,187|Minice,2225,2299,196|Zeměchy,2230,2268,192
+Kramolna|36|2421,4135,451|Lhotky,2425,4115,401|Trubějov,2435,4114,406
+Kramolín|42|1446,1577,538
+Kramolín|63|1134,4132,428
+Kraselov|57|1228,1804,600|Lhota u Svaté Anny,1231,1820,592|Milčice,1234,1798,595|Mladotice,1217,1790,640
+Kraslice|56|2324,517,518|Hraničná,2351,473,552|Kostelní,2305,427,721|Krásná,2332,487,647|Kámen,2302,416,707|Liboc,2271,480,588|Mlýnská,2288,483,627|Počátky,2315,424,740|Sklená,2326,532,689|Sněžná,2307,492,685|Tisová,2348,511,597|Valtéřov,2276,415,611|Zelená Hora,2346,510,591|Černá,2274,444,637|Čirá,2293,451,660
+Krasonice|18|1115,3616,550
+Krasov|5|2092,5546,467
+Krasová|2|1361,4768,535
+Krasíkov|70|1856,4696,334
+Krasíkovice|41|1462,3229,501
+Kratochvilka|4|1157,4376,385
+Kratonohy|15|2169,3607,232|Michnovka,2142,3611,254
+Kratušín|45|1020,1929,641|Chlístov,1018,1914,666
+Kravaře|38|1932,6005,243|Dvořisko,1926,6008,235|Kouty,1928,6031,235
+Kravaře|71|2632,2392,293|Janovice,2644,2389,314|Rané,2652,2401,343|Sezímky,2636,2415,284|Veliká,2647,2379,341|Víska,2637,2394,292
+Kravsko|68|922,3986,321
+Krašlovice|57|1167,2132,401|Vitice,1159,2114,413
+Krašovice|44|1872,1305,418
+Krchleby|27|1889,3350,273|Chedrbí,1875,3332,287
+Krchleby|74|1821,4834,488
+Krchleby|54|2079,4235,335
+Krchleby|35|2239,3023,201
+Krejnice|57|1234,1718,531
+Krhanice|0|1856,2557,276|Dolní Požáry,1857,2572,327|Prosečnice,1861,2533,278
+Krhov|63|1100,4019,437
+Krhov|2|1460,4584,366
+Krhovice|68|816,4174,204
+Krhová|65|1484,5994,312
+Krmelín|12|1729,6235,262
+Krnov|5|2090,5704,320|Krásné Loučky,2124,5637,349|Pod Bezručovým vrchem,2090,5704,320|Pod Cvilínem,2089,5718,315
+Krnsko|31|2372,2863,221|Řehnice,2392,2854,262
+Krokočín|63|1244,4233,476
+Krompach|71|2828,2702,489|Juliovka,2823,2673,441|Valy,2836,2709,517
+Kroměříž|26|1298,5393,209|Bílany,1310,5425,190|Drahlov,1257,5376,214|Hradisko,1321,5350,208|Kotojedy,1275,5403,192|Postoupky,1318,5359,208|Trávník,1269,5436,193|Těšnovice,1264,5418,233|Vážany,1278,5389,199|Zlámanka,1238,5375,227
+Kropáčova Vrutice|31|2331,2717,223|Kojovice,2306,2657,207|Krpy,2329,2689,234|Střížovice,2324,2697,216|Sušno,2334,2748,222
+Krouna|9|1772,4027,537|Františky,1768,4100,684|Oldřiš,1779,4009,549|Ruda,1743,4079,664|Rychnov,1776,4067,552|Čachnov,1744,4065,655
+Kroučová|52|2207,1784,482
+Krsy|44|1926,1055,586|Kejšovice,1947,1054,611|Polínka,1937,1058,612|Skelná Huť,1943,1105,577|Trhomné,1949,1082,654
+Krtov|62|1348,2832,558
+Krty|52|2092,1432,440
+Krty-Hradec|57|1291,1848,427
+Krucemburk|13|1688,3852,577|Hluboká,1661,3855,583|Staré Ransko,1681,3829,558
+Kruh|55|2566,3480,429
+Krumsín|48|1446,5001,315
+Krumvíř|6|989,4910,182
+Krupka|60|2684,1858,338|Bohosudov,2682,1872,259|Fojtovice,2716,1855,715|Horní Krupka,2703,1857,674|Maršov,2685,1892,261|Nové Modlany,2672,1875,217|Soběchleby,2672,1894,212|Unčín,2687,1898,271|Vrchoslav,2682,1849,327
+Krupá|52|2175,1732,366
+Krupá|25|2017,2871,335|Syneč,2028,2889,273
+Krušovice|52|2172,1776,400
+Kružberk|38|1832,5683,410
+Krychnov|25|2006,3058,270
+Kryry|30|2174,1427,306|Běsno,2180,1511,320|Stebno,2117,1417,365|Strojetice,2175,1477,369
+Kryštofovo Údolí|28|2774,2933,384|Novina,2760,2939,458
+Kryštofovy Hamry|8|2499,1136,684|Mezilesí,2442,1105,780|Rusová,2450,1169,820|Černý Potok,2496,1081,716
+Králova Lhota|49|1496,2111,445|Laziště,1481,2120,449
+Králova Lhota|54|2294,3999,271
+Královec|61|2677,3974,521
+Královice|23|2263,2056,243
+Královské Poříčí|56|2194,680,411|Jehličná,2203,693,429
+Králíky|15|2259,3537,238|Chmelovice,2274,3560,239|Podoliby,2279,3555,236|Řehoty,2258,3548,231
+Králíky|70|2084,4761,573|Dolní Boříkovice,2077,4711,554|Dolní Hedeč,2075,4788,759|Dolní Lipka,2096,4723,539|Heřmanice,2127,4751,592|Horní Boříkovice,2057,4718,595|Horní Hedeč,2085,4824,539|Horní Lipka,2117,4770,613|Kopeček,2076,4783,749|Prostřední Lipka,2100,4754,570|Červený Potok,2101,4801,589
+Králův Dvůr|1|1950,2034,247|Karlova Huť,1936,2030,246|Křižatky,1924,2038,335|Levín,1928,2001,270|Popovice,1928,2021,247|Počaply,1942,2024,249|Zahořany,1954,2024,272
+Krásensko|66|1365,4830,556
+Krásno|56|2109,786,705
+Krásná|7|2235,168,649|Kamenná,2250,169,655
+Krásná|12|1581,6477,504
+Krásná Hora|13|1603,3470,447|Bezděkov,1583,3485,471|Bratroňov,1595,3447,513|Broumova Lhota,1628,3438,454|Hlavňov,1589,3477,456|Kojkovičky,1586,3450,542|Volichov,1620,3445,468|Vítonín,1614,3436,477|Čekánov,1587,3472,493
+Krásná Hora nad Vltavou|51|1605,2277,435|Hostovnice,1597,2303,407|Krašovice,1583,2303,431|Mokřice,1575,2280,488|Plešiště,1615,2326,461|Podmoky,1595,2235,412|Tisovnice,1615,2307,412|Vletice,1605,2311,378|Vrbice,1585,2280,498|Zhoř,1617,2256,390|Švastalova Lhota,1624,2247,356
+Krásná Lípa|11|2913,2510,430|Dlouhý Důl,2918,2468,376|Hely,2910,2475,448|Kamenná Horka,2912,2486,481|Krásný Buk,2920,2491,423|Kyjov,2912,2461,385|Sněžná,2924,2474,456|Vlčí Hora,2932,2465,476|Zahrady,2933,2479,464
+Krásná Ves|31|2425,2792,293
+Krásné|75|1678,4145,558|Mrhov,1683,4148,551
+Krásné|9|1822,3746,600|Chlum,1844,3736,510|Polánka,1834,3731,549
+Krásné Údolí|21|2072,921,643|Odolenovice,2083,922,651
+Krásný Dvůr|30|2254,1368,293|Brody,2245,1339,339|Chotěbudice,2269,1342,294|Chrašťany,2258,1357,303|Němčany,2253,1311,354|Vysoké Třebušice,2256,1395,292|Zlovědice,2266,1393,269
+Krásný Les|28|2940,3128,343
+Krásný Les|21|2345,1003,540|Damice,2330,1012,397|Horní Hrad,2347,1019,461
+Krásněves|75|1444,3981,539
+Krátká Ves|13|1626,3685,508
+Krátošice|62|1326,2787,520
+Krčmaň|37|1521,5344,227
+Krňany|0|1845,2477,369|Teletín,1827,2468,381|Třebsín,1856,2456,351
+Ktiš|45|917,2133,762|Březovík,900,2157,673|Dobročkov,917,2155,658|Ktiš-Pila,909,2133,681|Miletínky,923,2086,705|Smědeč,936,2154,690|Smědeček,952,2168,652|Tisovka,907,2102,760|Třebovice,892,2148,662
+Ktová|55|2520,3247,279
+Kublov|1|1944,1877,443
+Kubova Huť|45|983,1772,1002
+Kubšice|68|1001,4413,211
+Kuchařovice|68|876,4077,301
+Kudlovice|64|1132,5457,197
+Kujavy|34|1703,5973,257
+Kukle|58|1793,4426,496
+Kuklík|75|1630,4113,641
+Kuks|61|2402,3889,290|Kašov,2391,3869,358
+Kulířov|2|1379,4847,540
+Kundratice|75|1403,4134,512
+Kunemil|13|1707,3432,473
+Kunice|46|1937,2672,428|Dolní Lomnice,1914,2683,400|Horní Lomnice,1914,2676,414|Vidovice,1930,2666,447|Všešímy,1924,2692,407
+Kunice|2|1479,4491,538
+Kuničky|2|1435,4681,556
+Kunkovice|26|1183,5174,312
+Kunovice|65|1444,5810,411
+Kunovice|64|1045,5470,180
+Kunratice|28|2921,3026,293
+Kunratice|11|2819,2420,335|Lipnice,2836,2426,348|Studený,2845,2437,331
+Kunratice u Cvikova|71|2769,2679,329
+Kunvald|70|2129,4500,481|Bubnov,2141,4515,589|Končiny,2116,4530,537|Kunačice,2152,4503,618|Zaječiny,2148,4523,596|Záhory,2160,4491,642
+Kunín|34|1634,5990,252
+Kunčice|15|2218,3636,239
+Kunčice nad Labem|61|2582,3619,415
+Kunčice pod Ondřejníkem|12|1551,6261,395
+Kunčina|58|1795,4628,376|Nová Ves,1798,4588,427
+Kunčina Ves|2|1447,4475,579
+Kunějovice|44|1862,1237,485
+Kunětice|40|2071,3827,221
+Kunštát|2|1506,4517,440|Hluboké u Kunštátu,1495,4474,541|Rudka,1522,4514,522|Sychotín,1503,4507,418|Touboř,1492,4496,530|Újezd,1508,4541,457
+Kunžak|19|1121,3190,578|Kaproun,1077,3182,689|Mosty,1110,3233,614|Suchdol,1129,3243,648|Terezín,1083,3245,674|Valtínov,1098,3264,593|Zvůle,1097,3237,652
+Kupařovice|4|1043,4491,190
+Kurdějov|6|958,4763,229
+Kuroslepy|63|1154,4210,332
+Kurovice|26|1289,5516,208
+Kutná Hora|27|1948,3268,255|Hlouška,1955,3268,237|Karlov,1947,3286,237|Kaňk,1976,3270,260|Kutná Hora-Vnitřní Město,1948,3268,255|Malín,1967,3305,216|Neškaredice,1937,3310,235|Perštejnec,1929,3287,253|Poličany,1926,3256,295|Sedlec,1961,3288,223|Vrchlice,1936,3267,256|Šipší,1963,3277,230|Žižkov,1944,3260,281
+Kutrovice|23|2262,2019,257
+Kučerov|66|1219,5005,289
+Kučeř|49|1434,2246,430
+Kuňovice|0|1658,2999,499
+Kuřim|4|1299,4531,284
+Kuřimany|57|1204,1968,480
+Kuřimská Nová Ves|4|1346,4297,457|Prosatín,1331,4299,435
+Kuřimské Jestřabí|4|1347,4314,437|Blahoňov,1335,4313,410
+Kuželov|14|860,5489,306
+Kvasice|26|1242,5470,194
+Kvasiny|54|2212,4263,352
+Kvilda|45|1019,1580,1062|Bučina,967,1593,1162|Františkov,1003,1616,983|Hraběcí Huť,999,1560,1114|Vydří Most,1047,1572,1066
+Kváskovice|57|1188,2004,485
+Kvášňovice|24|1413,1642,538
+Kvílice|23|2258,2002,264
+Kvítkov|71|2655,2487,310
+Kvítkovice|72|957,2331,445
+Kvíčovice|42|1590,1073,378
+Květinov|13|1565,3507,494|Kvasetice,1576,3506,487|Radňov,1555,3501,524
+Květnice|46|2057,2684,276
+Květná|58|1736,4346,566
+Květov|49|1425,2276,442|Vůsí,1410,2256,421
+Kyje|20|2494,3378,426
+Kyjov|14|1010,5123,190|Bohuslavice,1050,5122,206|Boršov,1025,5122,199|Nětčice,1019,5131,199
+Kyjov|75|1443,3882,641
+Kyjov|13|1629,3623,473|Dvorce,1617,3618,474
+Kyjovice|38|1832,6042,374
+Kyjovice|68|914,4167,224
+Kynice|13|1739,3360,545
+Kynšperk nad Ohří|56|2119,530,437|Chotíkov,2119,505,419|Dolní Pochlovice,2127,521,420|Dvorečky,2102,574,545|Kamenný Dvůr,2104,540,468|Liboc,2121,516,418|Zlatá,2112,566,494|Štědrá,2094,546,495
+Kyselka|21|2259,1000,391|Nová Kyselka,2254,985,426|Radošov,2272,995,348
+Kyselovice|26|1377,5402,198
+Kytlice|11|2813,2535,473|Dolní Falknov,2816,2534,456|Falknov,2814,2517,438|Hillův Mlýn,2811,2506,425|Mlýny,2813,2496,415
+Kytín|47|1851,2219,437
+Kyšice|23|2091,2106,396
+Kyšice|43|1753,1486,397
+Kyškovice|29|2448,2286,163
+Kácov|27|1778,3028,338|Račíněves,1773,3034,358|Zderadinky,1801,3029,404|Zderadiny,1805,3039,414|Zliv,1768,3026,381
+Kájov|73|811,2259,539|Boletice,825,2220,587|Kladenské Rovné,794,2222,595|Kladné,808,2272,549|Křenov,831,2249,544|Lazec,835,2269,593|Mezipotočí,784,2242,611|Novosedly,798,2250,577|Přelštice,807,2235,640|Staré Dobrkovice,818,2290,508
+Kámen|11|2810,2268,343
+Kámen|41|1423,3016,590|Nový Dvůr,1434,3042,540|Nízká Lhota,1438,3028,566
+Kámen|13|1713,3520,525|Jiříkov,1728,3534,502|Proseč,1735,3520,495
+Káranice|15|2153,3557,235
+Káraný|46|2175,2737,175
+Kňovice|51|1688,2400,363|Kňovičky,1682,2405,345|Úsuší,1703,2397,357
+Křekov|67|1130,5968,382
+Křelov-Břuchotín|37|1623,5179,240|Břuchotín,1623,5179,240|Křelov,1615,5200,255
+Křelovice|44|1874,1076,519|Mydlovary,1848,1041,387|Pakoslav,1874,1050,502|Rozněvice,1858,1066,476
+Křelovice|41|1537,3169,487|Jiřičky,1557,3158,497|Poříčí,1539,3201,402|Číhovice,1554,3167,482
+Křemže|73|905,2306,526|Bohouškovice,924,2314,571|Chlum,903,2295,511|Chlumeček,917,2297,534|Chmelná,935,2279,548|Lhotka,910,2264,547|Loučej,899,2273,573|Mříč,908,2326,527|Stupná,922,2296,526|Vinná,930,2273,594
+Křenek|46|2230,2629,167
+Křenice|46|2031,2669,323
+Křenice|24|1503,1200,420|Kámen,1495,1213,472|Přetín,1497,1187,420
+Křenov|58|1680,4629,472
+Křenovice|66|1142,4829,204
+Křenovice|49|1367,2343,479
+Křenovice|50|1330,5273,199
+Křenovy|10|1539,1022,372
+Křepenice|51|1703,2348,357
+Křepice|6|1000,4720,236
+Křepice|68|987,4097,337
+Křesetice|27|1907,3263,307|Bykáň,1898,3245,369|Chrást,1898,3273,320|Krupá,1899,3254,339
+Křesín|29|2395,1981,169|Levousy,2388,1976,177
+Křetín|2|1563,4504,388|Dolní Poříčí,1566,4509,371
+Křeč|41|1389,2917,646
+Křečhoř|25|2026,3127,309|Kamhajek,2033,3131,275|Kutlíře,2029,3142,259
+Křečkov|35|2180,3114,188
+Křečovice|0|1721,2476,365|Brdečný,1722,2526,443|Hodětice,1700,2524,435|Hořetice,1707,2517,419|Hůrka,1714,2520,459|Krchleby,1734,2465,336|Lhotka,1747,2471,402|Nahoruby,1740,2443,383|Poličany,1736,2428,363|Skrýšov,1716,2479,379|Strážovice,1719,2508,413|Vlkonice,1735,2492,399|Zhorný,1711,2475,407|Živohošť,1751,2409,286
+Křešice|29|2523,2214,150|Nučnice,2511,2226,150|Sedlec,2542,2235,232|Třeboutice,2527,2198,156|Zahořany,2530,2218,167
+Křešín|51|1799,1948,451
+Křešín|41|1582,3044,508|Blažnov,1577,3053,519|Kramolín,1570,3066,543|Mohelnice,1589,3035,525|Čeněnice,1589,3068,541
+Křimov|8|2486,1301,727|Celná,2482,1271,728|Domina,2483,1343,643|Krásná Lípa,2484,1357,609|Menhartice,2508,1292,741|Nebovazy,2477,1310,677|Stráž,2497,1292,732|Strážky,2478,1327,670|Suchdol,2492,1326,674
+Křinec|35|2264,3138,195|Bošín,2281,3115,202|Mečíř,2269,3096,196|Nové Zámky,2279,3165,201|Sovenice,2284,3101,200|Zábrdovice,2261,3147,197
+Křinice|36|2572,4306,396
+Křivoklát|52|2038,1870,265|Písky,2058,1895,375|Častonice,2020,1885,285
+Křivsoudov|0|1633,3087,452|Jenišovice,1617,3088,499|Lhota Bubeneč,1633,3117,521
+Křičeň|40|2110,3652,238
+Křišťanov|45|909,2020,925|Arnoštov,899,1997,869|Markov,903,2062,943
+Křišťanovice|5|1851,5511,609
+Křižanov|49|1399,2378,481
+Křižanov|75|1389,4110,524|Bojanov,1395,4159,543
+Křižanovice|9|1859,3762,485
+Křižanovice|66|1142,4939,212
+Křižanovice u Vyškova|66|1288,5040,249
+Křižany|28|2738,2901,390|Žibřidice,2740,2865,355
+Křižovatka|7|2194,393,471|Nová Ves,2178,417,464
+Křižánky|75|1686,4065,619|Moravské Křižánky,1686,4065,619|České Křižánky,1689,4068,617|České Milovy,1678,4093,617
+Křižínkov|4|1326,4270,467
+Křoví|75|1306,4264,453
+Křtiny|2|1297,4744,410
+Křtomil|50|1409,5626,266
+Křtěnov|2|1545,4419,527
+Křídla|75|1527,4122,589
+Křídlůvky|68|782,4237,192
+Křížkový Újezdec|46|1931,2585,451|Čenětice,1943,2579,422
+Kšely|25|2043,2902,255
+Kšice|59|1802,997,487|Lomnička,1821,1015,462
+Labská Stráň|11|2849,2232,323
+Labské Chrčice|40|2051,3410,204
+Labuty|14|1047,5214,249
+Ladná|6|805,4872,161
+Lahošť|60|2618,1765,221
+Lampertice|61|2665,3951,511
+Lančov|68|907,3768,429
+Lanškroun|70|1912,4612,381|Dolní Třešňovec,1926,4612,384|Lanškroun-Vnitřní Město,1912,4612,381|Ostrovské Předměstí,1914,4607,374|Žichlínské Předměstí,1909,4619,372
+Lanžhot|6|724,4967,167
+Lanžov|61|2387,3761,300|Lhotka,2376,3739,293|Miřejov,2382,3756,286|Sedlec,2371,3760,280|Záborov,2381,3764,298
+Lavičky|75|1380,3968,526|Závist,1391,3974,527
+Lavičné|58|1644,4462,452
+Lazinov|2|1564,4523,382
+Lazníky|50|1524,5463,287|Svrčov,1545,5476,306
+Lazníčky|50|1545,5460,308
+Lazsko|51|1623,2004,530
+Lačnov|65|1179,6016,506
+Laškov|48|1584,5002,309|Dvorek,1576,4986,336|Kandia,1581,4993,298|Krakovec,1599,4991,345
+Lašovice|52|2055,1782,387
+Lažany|57|1363,1883,507
+Lažany|28|2601,3110,289
+Lažany|2|1354,4550,321
+Lažiště|45|1038,1928,658
+Lažánky|4|1279,4388,436|Holasice,1283,4407,371
+Lažánky|57|1391,1837,533
+Lechotice|26|1274,5588,215
+Lechovice|68|873,4222,196
+Ledce|23|2196,2005,335
+Ledce|4|1052,4557,208
+Ledce|15|2224,4043,248|Klášter nad Dědinou,2235,4038,249|Újezdec,2218,4053,267
+Ledce|31|2356,3082,259
+Ledce|44|1822,1328,367
+Ledenice|72|933,2619,494|Ohrazení,945,2585,528|Ohrazeníčko,937,2585,530|Růžov,920,2642,503|Zaliny,959,2604,521|Zborov,936,2564,520
+Ledeč nad Sázavou|13|1695,3278,357|Habrek,1712,3269,452|Horní Ledeč,1698,3284,400|Obrvaň,1707,3260,468|Souboř,1722,3274,467
+Ledečko|27|1850,2949,308|Vraník,1846,2920,405
+Lednice|6|800,4803,172|Nejdek,813,4776,171
+Ledvice|60|2585,1772,210
+Ledčice|33|2341,2294,242
+Lejšovka|15|2298,3942,254
+Lelekovice|4|1291,4579,307
+Lenešice|30|2375,1766,183
+Lenora|45|922,1793,768|Houžná,927,1788,768|Kaplice,955,1818,856|Vlčí Jámy,920,1777,792|Zátoň,945,1799,821
+Leskovec|65|1284,5999,375
+Leskovec nad Moravicí|5|1906,5575,507|Slezská Harta,1882,5591,451
+Leskovice|41|1430,3081,621
+Lesnice|74|1884,4941,281
+Lesná|59|1754,538,659|Háje,1716,477,723|Písařova Vesce,1772,565,611|Stará Knížecí Huť,1722,469,690
+Lesná|41|1518,3058,546
+Lesná|68|907,3869,462
+Lesná|63|1171,3679,661
+Lesní Hluboké|4|1269,4307,506
+Lesní Jakubov|63|1206,4243,448
+Lesonice|63|1108,3756,523|Horní Lažany,1106,3780,534
+Lesonice|68|1003,4311,271
+Lestkov|59|1883,871,606|Domaslav,1877,910,561|Hanov,1909,871,650|Stan,1867,846,577|Vrbice u Bezdružic,1896,884,602|Vysoké Jamné,1882,844,649
+Lesůňky|63|1107,3842,442
+Letiny|42|1540,1455,468|Bzí,1546,1489,525|Chocenický Újezd,1568,1480,434|Kbelnice,1542,1441,529|Svárkov,1519,1469,552
+Letkov|43|1730,1465,392
+Letohrad|70|2036,4499,373|Kunčice,2023,4517,382|Orlice,2027,4524,376|Červená,2024,4477,364
+Letonice|66|1177,4959,261
+Letovice|2|1547,4574,330|Babolky,1590,4580,508|Chlum,1599,4594,530|Dolní Smržov,1590,4556,373|Jasinov,1537,4530,431|Kladoruby,1554,4615,388|Klevetov,1521,4582,352|Kněževísko,1548,4552,430|Kochov,1565,4613,397|Lhota,1536,4561,457|Meziříčko,1566,4556,387|Novičí,1583,4597,453|Podolí,1531,4618,366|Slatinka,1575,4571,392|Třebětín,1558,4589,354|Zboněk,1522,4585,322|Zábludov,1540,4546,444
+Lety|47|1921,2255,208
+Lety|49|1517,2088,452|Pukňov,1532,2138,427|Šerkov,1524,2111,466
+Levín|29|2614,2284,422|Horní Vysoké,2613,2279,387
+Levínská Olešnice|55|2528,3541,471|Žďár,2535,3515,471
+Lešany|0|1844,2525,310|Břežany,1838,2529,319|Nová Ves,1851,2512,292
+Lešany|48|1500,5024,266
+Lešetice|51|1647,2021,540
+Leškovice|13|1763,3537,494
+Lešná|65|1521,5930,295|Jasenice,1522,5966,334|Lhotka nad Bečvou,1505,5929,276|Mštěnovice,1507,5958,299|Perná,1528,5944,363|Příluky,1508,5949,287|Vysoká,1518,5949,390
+Leština|74|1869,4927,270
+Leština|70|1868,4118,414|Doubravice,1876,4098,375|Dvořiště,1876,4114,425|Podhořany u Nových Hradů,1868,4135,457
+Leština u Světlé|13|1761,3398,454|Dobrnice,1759,3379,480|Vrbice,1745,3387,487|Štěpánov,1755,3414,456
+Leštinka|9|1845,3959,381
+Lhenice|45|995,2150,557|Dolní Chrášťany,1012,2211,475|Horní Chrášťany,1000,2197,522|Hoříkovice,1018,2114,547|Hrbov,1023,2164,453|Třebanice,1015,2127,520|Třešňový Újezdec,969,2170,555|Vadkov,973,2145,589|Vodice,980,2182,571
+Lhota|23|2089,2012,415
+Lhota|50|1498,5615,336
+Lhota|46|2243,2656,172
+Lhota|67|1169,5602,347
+Lhota Rapotina|2|1466,4625,306
+Lhota pod Hořičkami|36|2423,4003,348|Světlá,2432,4023,352|Újezdec,2422,3992,355
+Lhota pod Libčany|15|2172,3696,240|Hubenice,2159,3704,243
+Lhota pod Radčem|53|1827,1711,489
+Lhota u Lysic|2|1470,4497,532
+Lhota u Olešnice|2|1545,4391,511
+Lhota u Příbramě|51|1714,1981,488
+Lhota u Vsetína|65|1305,5958,391
+Lhota-Vlasenice|41|1295,3131,601|Lhota,1295,3131,601|Vlasenice,1303,3125,632
+Lhotice|63|1019,3607,467
+Lhotka|1|1832,1996,403
+Lhotka|50|1500,5410,265
+Lhotka|12|1597,6298,430
+Lhotka|18|1209,3386,590
+Lhotka|75|1582,4003,633
+Lhotka|33|2371,2549,211|Hleďsebe,2365,2565,200
+Lhotka nad Labem|29|2526,2047,165
+Lhotka u Litultovic|38|1873,5731,465
+Lhotka u Radnic|53|1890,1582,398|Chockov,1896,1580,379
+Lhotky|31|2396,3053,278|Řehnice,2376,3065,306
+Lhotsko|67|1212,5883,369
+Lhoty u Potštejna|54|2056,4269,332
+Lhánice|63|1109,4223,321
+Lhůta|43|1702,1528,449
+Libavské Údolí|56|2129,552,450
+Libavá|37|1701,5589,606
+Libchavy|70|2003,4390,344|Dolní Libchavy,2003,4390,344|Horní Libchavy,2018,4378,356
+Libchyně|36|2357,4191,415
+Libecina|70|1883,4118,468|Javorníček,1884,4137,444
+Libel|54|2155,4202,326
+Libenice|25|1984,3258,218
+Liberec|28|2770,3047,375|Liberec I-Staré Město,2770,3058,377|Liberec II-Nové Město,2770,3047,375|Liberec III-Jeřáb,2760,3039,384|Liberec IV-Perštýn,2762,3060,393|Liberec IX-Janův Důl,2756,3036,388|Liberec V-Kristiánov,2767,3063,382|Liberec VI-Rochlice,2755,3064,388|Liberec VII-Horní Růžodol,2754,3047,393|Liberec VIII-Dolní Hanychov,2750,3029,432|Liberec X-Františkov,2765,3035,384|Liberec XI-Růžodol I,2773,3037,374|Liberec XII-Staré Pavlovice,2783,3045,367|Liberec XIII-Nové Pavlovice,2781,3055,374|Liberec XIV-Ruprechtice,2791,3068,426|Liberec XIX-Horní Hanychov,2739,3017,501|Liberec XV-Starý Harcov,2772,3088,424|Liberec XVI-Nový Harcov,2765,3105,433|Liberec XVII-Kateřinky,2799,3078,415|Liberec XVIII-Karlinky,2755,3016,445|Liberec XX-Ostašov,2763,3015,424|Liberec XXI-Rudolfov,2788,3113,654|Liberec XXII-Horní Suchá,2768,3003,427|Liberec XXIII-Doubí,2737,3050,408|Liberec XXIV-Pilínkov,2727,3035,438|Liberec XXIX-Kunratice,2752,3117,465|Liberec XXV-Vesec,2739,3065,393|Liberec XXVIII-Hluboká,2714,3022,691|Liberec XXX-Vratislavice nad Nisou,2744,3096,398|Liberec XXXI-Krásná Studánka,2809,3036,409|Liberec XXXII-Radčice,2801,3055,408|Liberec XXXIII-Machnín,2790,2992,323|Liberec XXXIV-Bedřichovka,2799,2993,365|Liberec XXXV-Karlov pod Ještědem,2775,2994,407
+Liberk|54|2199,4343,457|Bělá,2185,4378,510|Hláska,2197,4365,542|Prorubky,2210,4336,507|Rampuše,2208,4375,614|Uhřínov,2252,4352,640
+Libeř|47|1924,2481,311|Libeň,1939,2464,367
+Libež|0|1757,2917,330
+Libhošť|34|1626,6077,300
+Libice nad Cidlinou|35|2127,3178,191
+Libice nad Doubravou|13|1745,3704,424|Barovice,1761,3751,623|Chloumek,1775,3743,644|Kladruby,1745,3744,494|Křemenice,1773,3768,615|Lhůta,1758,3737,497|Libická Lhotka,1736,3702,428|Malochyně,1710,3748,554|Nehodovka,1767,3738,638|Spálava,1775,3733,646
+Libina|74|1876,5083,289|Dolní Libina,1858,5107,271|Obědné,1885,5053,368
+Libiš|33|2274,2502,165
+Libišany|40|2153,3757,231
+Libkov|10|1366,1134,575
+Libkov|9|1842,3756,507
+Libkova Voda|41|1376,3191,592
+Libkovice pod Řípem|29|2392,2342,219
+Liblice|33|2313,2590,199
+Liblín|53|1917,1544,298
+Libníkovice|15|2244,3996,276|Borovice,2245,3981,276|Horní Černilov,2254,3979,269
+Libníč|72|1020,2544,464|Jelmo,1028,2557,502
+Libochovany|29|2567,2039,147|Řepnice,2567,2058,199
+Libochovice|29|2406,2044,171|Dubany,2397,2013,167|Poplze,2397,2043,176
+Libochovičky|23|2173,2240,264
+Libodřice|25|2004,3088,276
+Libomyšl|1|1873,1999,288|Želkovice,1878,2039,379
+Liboměřice|9|1872,3741,464|Nové Lhotice,1861,3721,531|Pohořalka,1883,3747,395|Samařov,1859,3736,505
+Libotenice|29|2477,2229,155
+Libotov|61|2399,3812,400
+Libouchec|69|2759,2041,339|Knínice,2735,2001,479|Čermná,2741,2083,415|Žďárek,2725,2009,401
+Libovice|23|2236,2016,298
+Libočany|30|2333,1513,214
+Libořice|30|2255,1515,268|Železná,2259,1522,274
+Liboš|37|1692,5225,225
+Libošovice|20|2491,3163,297|Dobšice,2509,3143,332|Malechovice,2494,3190,311|Malá Lhota,2507,3167,333|Meziluží,2513,3141,316|Nepřívěc,2484,3170,333|Podkost,2489,3140,302|Rytířova Lhota,2503,3151,339|Vesec u Sobotky,2480,3155,300
+Librantice|15|2242,3960,261
+Libuň|20|2498,3298,320|Březka,2479,3296,349|Jivany,2513,3299,341|Libunec,2492,3274,298
+Libušín|23|2168,2055,318
+Libá|7|2128,231,509|Hůrka,2120,254,533
+Libáň|20|2375,3217,242|Kozodírky,2369,3190,224|Křešice,2339,3201,219|Psinice,2352,3213,222|Zliv,2362,3230,222
+Libín|72|970,2684,458|Slavošovice,965,2659,480|Spolí,976,2712,450
+Libčany|15|2192,3695,275|Želí,2195,3676,249
+Libčeves|30|2452,1838,304|Charvatce,2427,1811,293|Hnojnice,2439,1874,257|Hořenec,2458,1808,395|Jablonec,2453,1807,385|Lahovice,2463,1850,365|Mnichov,2419,1808,325|Sinutec,2444,1792,343|Všechlapy,2458,1837,334|Řisuty,2473,1860,422|Židovice,2444,1865,275
+Libčice nad Vltavou|47|2199,2363,191
+Liběchov|33|2408,2447,167|Ješovice,2432,2433,210
+Libědice|8|2316,1386,255|Čejkovice,2307,1419,244
+Libějice|62|1377,2624,495
+Libějovice|57|1114,2193,435|Nestanice,1103,2199,442|Černěves,1109,2210,429
+Libětice|57|1219,1863,500
+Liběšice|30|2294,1621,236|Dobříčany,2304,1604,229|Dubčany,2298,1634,242|Kluček,2283,1602,234|Lhota,2260,1605,284|Líčkov,2276,1627,316
+Liběšice|29|2569,2289,251|Dolní Chobolice,2571,2277,287|Dolní Nezly,2569,2227,283|Dolní Řepčice,2556,2236,235|Horní Chobolice,2577,2268,332|Horní Nezly,2574,2227,308|Jeleč,2590,2253,459|Klokoč,2598,2247,398|Lhotsko,2608,2270,441|Mladé,2573,2259,331|Nová Vesnička,2588,2239,407|Soběnice,2570,2243,313|Srdov,2598,2287,369|Trnobrany,2580,2289,341|Zimoř,2579,2316,269
+Libňatov|61|2481,4002,398
+Libřice|15|2288,3964,257
+Libštát|55|2559,3416,371
+Lichkov|70|2098,4666,528
+Lichnov|34|1564,6169,361
+Lichnov|5|2008,5626,398|Dubnice,2041,5640,485
+Lichoceves|47|2153,2284,310|Noutonice,2166,2280,303
+Licibořice|9|1877,3760,403|Slavice,1868,3784,435|Šiškovice,1880,3768,390
+Lidečko|65|1203,6051,450
+Lidice|23|2144,2190,349
+Lidmaň|41|1382,3037,627|Bohutín,1376,3021,669|Hojava,1371,3028,644|Lidmaňka,1389,3054,602
+Linhartice|58|1757,4695,338
+Lipec|25|2085,3365,241
+Lipina|37|1742,5324,473
+Lipinka|37|1838,5050,375
+Lipnice nad Sázavou|13|1613,3414,593|Vilémovec,1622,3423,517
+Lipno|30|2301,1681,278|Drahomyšl,2310,1650,225|Lipenec,2314,1706,225
+Lipno nad Vltavou|73|639,2229,777|Slupečná,648,2218,778
+Lipník|31|2273,2912,255
+Lipník|63|1144,3951,481
+Lipník nad Bečvou|50|1528,5586,249|Lipník nad Bečvou I-Město,1528,5586,249|Lipník nad Bečvou III-Nové Dvory,1504,5572,226|Lipník nad Bečvou V-Podhoří,1570,5628,352|Lipník nad Bečvou VI-Loučka,1555,5592,301|Lipník nad Bečvou VII-Trnávka,1536,5557,256
+Lipoltice|40|1988,3569,277|Pelechov,1993,3549,270|Sovoluská Lhota,1983,3542,287
+Lipov|14|905,5462,228
+Lipovec|2|1384,4806,554|Marianín,1390,4836,571
+Lipovec|9|1916,3545,318|Licoměřice,1917,3555,353
+Lipovice|45|1101,1994,570|Konopiště,1099,1976,581
+Lipová|50|1410,5614,263
+Lipová|7|2036,449,508|Dolní Lažany,2033,471,471|Dolní Lipina,2037,432,461|Doubrava,2020,453,505|Horní Lažany,2028,478,495|Mechová,2054,436,446|Mýtina,2004,444,557|Palič,2009,482,576|Stebnice,2054,447,445
+Lipová|67|1122,5880,418
+Lipová|48|1526,4862,570|Hrochov,1534,4869,585|Seč,1522,4882,537
+Lipová|11|3011,2360,367|Liščí,3034,2355,407
+Lipová-lázně|17|2228,5140,495|Bobrovník,2222,5167,502|Horní Lipová,2224,5096,572
+Liptaň|5|2222,5605,348|Bučávka,2206,5623,367|Horní Povelice,2222,5646,300
+Liptál|65|1291,5922,430
+Lipí|72|949,2352,442|Kaliště u Lipí,956,2380,445
+Lipůvka|2|1340,4553,367
+Lisov|42|1639,1101,393
+Litenčice|26|1202,5208,357|Strabenice,1189,5232,307
+Liteň|1|1904,2149,321|Běleč,1914,2179,275|Dolní Vlence,1909,2154,294|Leč,1891,2155,287
+Litichovice|0|1783,2851,466
+Litoboř|36|2450,4015,396
+Litobratřice|68|887,4402,223
+Litochovice|57|1159,1941,556|Neuslužice,1166,1943,575|Střítež,1173,1962,561
+Litohlavy|53|1766,1565,373
+Litohoř|63|1067,3768,466
+Litohošť|41|1450,3091,565
+Litomyšl|58|1877,4313,355|Kornice,1892,4302,366|Litomyšl-Město,1872,4311,337|Lány,1880,4298,331|Nedošín,1884,4285,317|Nová Ves u Litomyšle,1829,4309,405|Pazucha,1878,4371,446|Pohodlí,1820,4295,411|Suchá,1882,4354,398|Zahájí,1877,4313,355|Záhradí,1874,4318,369
+Litoměřice|29|2533,2132,168|Litoměřice-Město,2533,2132,168|Pokratice,2549,2124,219|Předměstí,2538,2135,178|Za nemocnicí,2533,2129,168
+Litostrov|4|1224,4329,438
+Litovany|63|1055,4044,413
+Litovel|37|1701,5076,239|Březové,1681,5120,228|Chudobín,1689,5037,257|Myslechovice,1674,5046,266|Nasobůrky,1688,5057,240|Nová Ves,1682,5017,296|Rozvadovice,1676,5092,232|Savín,1675,4986,367|Tři Dvory,1715,5108,231|Unčovice,1667,5106,233|Víska,1700,5053,235
+Litošice|40|1985,3514,294|Krasnice,1998,3507,278
+Litultovice|38|1904,5751,316
+Litvínov|32|2604,1580,452|Chudeřín,2598,1596,337|Dolní Litvínov,2575,1623,278|Hamr,2589,1576,300|Horní Litvínov,2601,1611,332|Horní Ves,2611,1581,491|Janov,2586,1562,284|Křížatky,2604,1549,578|Lounice,2608,1568,502|Písečná,2604,1580,452|Růžodol,2567,1642,287|Záluží,2568,1600,253|Šumná,2609,1591,402
+Litvínovice|72|962,2451,391|Mokré,965,2418,415|Šindlovy Dvory,963,2433,408
+Litíč|61|2375,3848,325|Nouzov,2367,3835,313
+Lično|54|2178,4172,301|Ostašovice,2176,4141,385|Radostovice,2184,4155,356
+Lišany|30|2344,1642,201
+Lišany|52|2147,1742,340
+Lišice|15|2181,3408,255
+Lišnice|32|2454,1633,231|Koporeč,2443,1628,276|Nemilkov,2455,1620,229
+Lišov|72|1016,2608,516|Dolní Miletín,1017,2664,453|Dolní Slověnice,1049,2665,438|Horní Miletín,1016,2673,460|Horní Slověnice,1048,2671,446|Hrutov,1042,2608,481|Hůrky,1032,2641,448|Kolný,1059,2566,515|Levín,1031,2605,477|Lhotice,1055,2531,514|Velechvín,1050,2583,497|Vlkovice,978,2643,475|Červený Újezdec,1043,2555,515
+Lkáň|29|2443,1970,211
+Lnáře|57|1458,1784,471|Zahorčice,1472,1787,496
+Lobendava|11|3019,2314,351|Severní,3037,2313,364
+Lobeč|33|2460,2667,326
+Lobodice|50|1395,5292,196|Chrbov,1394,5296,195|Cvrčov,1403,5292,198
+Lochenice|15|2272,3819,247
+Lochousice|44|1675,1090,401
+Lochovice|1|1853,1981,302|Kočvary,1864,1972,366|Netolice,1852,1953,383|Obora,1841,1971,330
+Lodhéřov|19|1215,2960,537|Najdek,1239,2966,604|Studnice,1192,2960,516
+Lodín|15|2271,3610,255|Janatov,2271,3579,241
+Loděnice|1|1995,2158,261|Jánská,1989,2152,254
+Loděnice|4|1012,4463,201
+Loket|56|2186,754,415|Dvory,2169,753,589|Nadlesí,2160,751,619|Údolí,2168,774,472
+Loket|0|1655,3117,458|Alberovice,1646,3106,464|Bezděkov,1684,3163,445|Brzotice,1663,3132,440|Kačerov,1661,3097,427|Němčice,1673,3103,416|Radíkovice,1701,3144,415|Všebořice,1695,3149,411
+Lom|32|2593,1657,297|Loučná,2615,1656,392
+Lom|57|1410,1989,480|Míreč,1431,1985,425
+Lom|62|1363,2628,465
+Lom u Tachova|59|1819,693,497
+Lomec|24|1371,1268,416|Novákovice,1375,1262,406
+Lomnice|4|1405,4414,373|Brusná,1393,4398,425|Veselí,1404,4389,524|Řepka,1387,4411,374
+Lomnice|5|1871,5415,590|Tylov,1895,5429,548
+Lomnice|56|2212,633,437|Týn,2216,626,461
+Lomnice nad Lužnicí|19|1085,2717,425
+Lomnice nad Popelkou|55|2531,3373,479|Chlum,2511,3376,597|Dráčov,2529,3322,511|Košov,2518,3352,559|Morcinov,2521,3341,623|Nové Dvory,2547,3368,481|Ploužnice,2513,3387,530|Rváčov,2537,3336,546|Skuhrov,2543,3338,548|Tikov,2537,3314,420|Černá,2532,3332,544|Želechy,2552,3386,444
+Lomnička|4|1367,4431,278
+Lomy|63|1066,3601,551
+Lopeník|64|945,5791,584
+Losiná|43|1669,1448,407
+Loucká|23|2327,2239,231
+Louka|14|915,5489,245
+Louka|2|1529,4431,585
+Louka u Litvínova|32|2588,1636,293
+Loukov|31|2561,3036,256
+Loukov|26|1422,5721,343|Libosváry,1431,5713,304
+Loukovec|31|2562,3016,273|Hubálov,2559,3013,237
+Loukovice|63|1137,3793,476
+Louny|30|2357,1797,200|Brloh,2319,1826,241|Nečichy,2385,1814,229
+Loučany|37|1602,5083,238
+Loučeň|35|2285,3020,258|Patřín,2273,3015,249|Studce,2292,3049,225|Studečky,2284,3054,198
+Loučim|10|1367,1112,513
+Loučka|67|1170,5876,444
+Loučka|37|1657,5011,363
+Loučka|65|1439,5833,406|Lázy,1416,5869,576
+Loučky|55|2618,3218,425
+Loučná nad Desnou|74|2072,5091,493|Filipová,2056,5088,454|Kociánov,2076,5090,493|Kouty nad Desnou,2101,5117,590|Přemyslov,2099,5078,634|Rejhotice,2085,5090,508
+Loučná pod Klínovcem|8|2411,994,941|Háj,2411,994,941|Loučná,2419,981,868
+Loučovice|73|620,2257,674|Nové Domky,626,2217,773
+Louňovice|46|1982,2762,435
+Louňovice pod Blaníkem|0|1637,2847,400|Býkovice,1621,2866,484|Mrkvová Lhota,1658,2845,422|Rejkovice,1618,2860,451|Světlá,1651,2849,415
+Louňová|42|1563,1609,474
+Loužnice|16|2680,3268,462
+Lovečkovice|29|2622,2263,441|Dolní Šebířov,2636,2258,444|Hlupice,2621,2218,486|Knínice,2644,2238,419|Levínské Petrovice,2631,2288,503|Mukařov,2647,2296,570|Náčkovice,2644,2275,550|Touchořiny,2626,2234,414
+Lovosice|29|2515,2051,154
+Lovčice|14|1064,5054,225
+Lovčice|15|2165,3385,228
+Lovčičky|66|1068,4850,251
+Lovčovice|63|981,3534,486
+Loza|44|1894,1290,445
+Lozice|9|1916,4024,280
+Ločenice|72|824,2528,565|Nesměň,805,2549,548
+Lošany|25|1998,3126,305|Lošánky,1993,3126,305
+Loštice|74|1745,4929,263|Žádlovice,1746,4910,283
+Lubenec|30|2132,1313,378|Dolní Záhoří,2151,1289,442|Drahonice,2147,1337,370|Horní Záhoří,2150,1288,452|Ležky,2124,1355,381|Libkovice,2134,1268,431|Libyně,2147,1313,388|Přibenice,2139,1376,338|Vítkovice,2111,1303,501|Řepany,2134,1340,359
+Lubnice|68|939,3614,410
+Lubná|52|2077,1701,388
+Lubná|58|1774,4224,495
+Lubná|26|1221,5398,245
+Lubné|4|1354,4275,448
+Lubník|70|1888,4662,376
+Luboměř|34|1689,5706,560|Heltínov,1670,5722,530
+Luboměř pod Strážnou|50|1689,5664,577
+Luby|7|2252,406,525|Dolní Luby,2240,414,508|Horní Luby,2265,393,568|Opatov,2255,422,600
+Lubě|2|1396,4526,371
+Luběnice|37|1576,5120,225
+Ludgeřovice|38|1890,6240,229
+Ludkovice|67|1115,5727,263|Pradlisko,1136,5734,319
+Ludmírov|48|1641,4873,471|Dětkovice,1647,4857,534|Milkov,1657,4879,518|Ospělov,1666,4858,512|Ponikev,1626,4885,494
+Ludslavice|26|1300,5541,211
+Ludvíkov|5|2107,5342,629
+Ludvíkovice|11|2794,2256,287
+Ludíkov|2|1455,4732,607
+Luhačovice|67|1100,5757,258|Kladná Žilín,1088,5790,335|Polichno,1068,5711,229|Řetechov,1131,5750,435
+Luka|71|2512,2664,334|Týn,2507,2637,357
+Luka nad Jihlavou|18|1374,3702,448|Otín,1385,3689,496|Předboř,1373,3685,468|Svatoslav,1356,3689,545
+Lukavec|41|1565,2990,585|Bezděkov,1573,2969,576|Týmova Ves,1551,2980,636|Velká Ves,1568,2955,603
+Lukavec|29|2502,2086,150
+Lukavec u Hořic|20|2396,3617,310|Dobeš,2404,3633,339|Černín,2403,3602,298
+Lukavice|74|1823,4920,263|Slavoňov,1819,4893,293|Vlachov,1820,4908,273
+Lukavice|9|1889,3839,313|Loučky,1864,3849,372|Lukavička,1885,3843,326|Radochlín,1871,3836,385|Vížky,1873,3845,381|Výsonín,1881,3824,332
+Lukavice|54|2200,4294,378
+Lukavice|70|2060,4482,387
+Lukov|60|2528,1885,507|Štěpánov,2529,1872,447
+Lukov|63|1074,3824,447
+Lukov|67|1290,5730,313
+Lukov|68|862,3911,410
+Lukovany|4|1162,4298,411
+Lukoveček|67|1303,5669,296
+Luková|70|1875,4607,359|Květná,1850,4595,381
+Luká|37|1649,4947,483|Březina,1665,4919,443|Javoříčko,1673,4920,387|Ješov,1669,4958,459|Střemeníčko,1680,4930,451|Veselíčko,1669,4934,421
+Luleč|66|1253,4929,300
+Lupenice|54|2133,4274,332
+Lutonina|67|1239,5883,327
+Lutopecny|26|1301,5344,211|Měrůtky,1305,5337,210
+Lutín|37|1558,5136,222|Třebčín,1549,5115,234
+Lučany nad Nisou|16|2741,3220,593|Horní Maxov,2764,3215,744|Jindřichov,2751,3194,621
+Lučice|13|1662,3497,460
+Lučina|12|1716,6450,309
+Luštěnice|31|2323,2937,209|Voděrady,2337,2945,209|Zelená,2311,2916,214
+Lužany|42|1547,1316,362|Dlouhá Louka,1542,1281,412|Zelená Hora,1542,1332,413|Zelené,1534,1340,416
+Lužany|20|2431,3470,309
+Lužany|15|2338,3789,259
+Lužce|1|1984,2197,389
+Luže|9|1893,4029,306|Brdo,1863,4064,355|Bělá,1893,4001,307|Dobrkov,1899,3994,344|Doly,1870,4051,326|Domanice,1906,4057,359|Košumberk,1885,4038,338|Rabouň,1874,4066,367|Radim,1901,4020,292|Srbce,1914,4055,341|Voletice,1907,4037,309|Zdislav,1885,4025,308
+Lužec nad Cidlinou|15|2214,3412,232
+Lužec nad Vltavou|33|2321,2400,168|Chramostek,2327,2416,166
+Luženičky|10|1459,898,462|Luženice,1465,892,448
+Lužice|45|1031,2205,459
+Lužice|37|1716,5260,240
+Lužice|14|841,5071,174
+Lužice|32|2492,1754,248|Svinčice,2500,1742,286
+Lužnice|19|1063,2756,425
+Lužná|52|2124,1770,348
+Lužná|65|1240,6020,414
+Lysice|2|1452,4537,363
+Lysovice|66|1218,4971,275
+Lysá nad Labem|35|2201,2833,194|Byšičky,2181,2796,174|Dvorce,2207,2797,186|Litol,2187,2850,178
+Lánov|61|2620,3656,463|Horní Lánov,2635,3659,500|Prostřední Lánov,2620,3656,463
+Lány|13|1759,3713,470
+Lány|9|1948,3729,273|Kozojedy,1946,3757,262
+Lány|23|2125,1950,427|Vašírov,2135,1950,417
+Lány u Dašic|40|2044,3889,226
+Lásenice|19|1074,2970,452
+Láz|63|1012,3785,431
+Láz|51|1652,1917,590
+Lázně Bohdaneč|40|2076,3680,221
+Lázně Bělohrad|20|2429,3583,301|Brtev,2436,3604,321|Dolní Javoří,2462,3582,356|Dolní Nová Ves,2420,3586,294|Horní Nová Ves,2444,3582,311|Hřídelec,2448,3536,360|Lány,2446,3557,319|Prostřední Nová Ves,2437,3583,303|Uhlíře,2465,3565,383
+Lázně Kynžvart|7|2011,625,678|Lazy,2049,631,815
+Lázně Libverda|28|2890,3190,421
+Lázně Toušeň|46|2169,2716,180
+Lážovice|1|1858,2071,318|Nové Dvory,1857,2087,328
+Líbeznice|46|2192,2494,230
+Líně|44|1695,1257,338
+Lípa|13|1554,3545,505|Chválkov,1529,3509,556|Dobrohostov,1540,3516,539|Petrkov,1568,3560,476
+Lípa|67|1215,5769,248
+Lípa nad Orlicí|54|2136,4098,253|Dlouhá Louka,2144,4102,257
+Lísek|75|1587,4201,659|Lhota,1579,4188,657|Vojtěchov,1567,4161,645
+Lískovice|20|2337,3555,263|Tereziny Dary,2341,3527,251
+Líský|23|2251,1929,366
+Líté|44|1914,1261,487|Spankov,1912,1230,517
+Líšina|42|1603,1165,363
+Líšnice|47|1889,2319,363
+Líšnice|70|2080,4508,424
+Líšnice|74|1756,4876,323|Vyšehorky,1769,4876,372
+Líšná|53|1885,1806,534
+Líšná|75|1640,4151,607
+Líšná|50|1412,5547,237
+Líšný|16|2649,3209,289|Libentiny,2641,3204,340|Líšný 1.díl,2649,3209,289|Líšný 2.díl,2647,3213,279
+Líšťany|30|2312,1800,297
+Líšťany|44|1831,1181,462|Hunčice,1835,1205,456|Košetice,1816,1214,409|Lipno,1809,1173,432|Luhov,1815,1144,424|Náklov,1835,1174,476|Písek,1810,1189,452|Třebobuz,1816,1161,441
+Lčovice|45|1115,1851,560
+Lštění|0|1864,2714,275|Zlenice,1877,2732,288
+Machov|36|2499,4277,475|Bělý,2512,4272,493|Machovská Lhota,2498,4289,494|Nízká Srbská,2498,4247,452
+Machová|67|1254,5545,241
+Mackovice|68|884,4309,232
+Mahouš|45|1048,2256,427
+Majdalena|19|961,2861,438
+Majetín|37|1498,5333,206
+Makotřasy|23|2144,2215,308
+Makov|58|1855,4191,424
+Makov|2|1519,4484,538
+Malenice|57|1126,1883,484|Straňovice,1123,1903,508|Zlešice,1140,1859,627
+Malenovice|12|1580,6410,533
+Maletín|74|1799,4780,506|Javoří,1806,4811,530|Nový Maletín,1782,4785,453|Starý Maletín,1799,4780,506
+Maleč|13|1772,3677,394|Blatnice,1763,3699,419|Dolní Lhotka,1780,3676,416|Horní Lhotka,1778,3684,442|Hranice,1764,3687,399|Jeníkovec,1768,3693,412|Předboř,1765,3710,443
+Malečov|69|2632,2119,523|Babiny I,2598,2131,552|Březí,2645,2116,377|Horní Zálezly,2637,2144,373|Němčí,2618,2116,618|Pohoří,2628,2134,513|Proboštov,2625,2151,381|Rýdeč,2606,2163,420|Čeřeniště,2602,2114,488|Řetouň,2618,2174,441
+Malešov|27|1911,3224,335|Albrechtice,1895,3172,416|Maxovna,1894,3223,377|Polánka,1900,3204,394|Týniště,1888,3234,372
+Malešovice|4|1024,4501,187
+Malhostovice|4|1334,4502,276|Nuzířov,1344,4521,322
+Malhotice|50|1490,5764,299
+Malinová|52|2048,1667,485
+Malonty|73|686,2577,683|Bukovsko,672,2542,670|Bělá,658,2584,713|Desky,717,2566,646|Jaroměř,695,2534,602|Meziříčí,700,2594,679|Radčice,684,2611,707|Rapotice,662,2625,778
+Malotice|25|1965,2978,319|Lhotky,1956,2956,351
+Malovice|45|1091,2226,412|Holečkov,1083,2191,466|Hradiště,1072,2205,440|Krtely,1085,2171,494|Malovičky,1096,2233,414|Podeřiště,1071,2232,416
+Malá Bystřice|65|1409,6049,414
+Malá Hraštice|51|1808,2280,358|Velká Hraštice,1806,2293,354
+Malá Lhota|2|1392,4550,393
+Malá Losenice|75|1600,3797,586
+Malá Morava|74|2097,4827,575|Křivá Voda,2079,4873,607|Podlesí,2075,4860,622|Sklené,2122,4842,706|Vlaské,2089,4895,447|Vojtíškov,2103,4875,625|Vysoká,2119,4890,685|Vysoký Potok,2076,4839,585|Zlatý Potok,2079,4816,598
+Malá Morávka|5|2021,5312,675|Karlov pod Pradědem,2018,5284,733
+Malá Roudka|2|1602,4644,425|Skočova Lhota,1607,4651,418
+Malá Skála|16|2646,3195,328|Bobov,2657,3185,535|Křížky,2629,3186,272|Labe,2643,3192,289|Mukařov,2666,3194,437|Sněhov,2657,3195,471|Vranové 1.díl,2636,3191,267|Vranové 2.díl,2638,3189,273|Záborčí,2634,3182,404|Želeč,2658,3209,336
+Malá Veleň|11|2742,2271,206|Jedlka,2743,2278,211|Soutěsky,2750,2261,177
+Malá Vrbka|14|869,5459,273
+Malá Víska|1|1776,1876,554
+Malá Úpa|61|2724,3814,983|Dolní Malá Úpa,2724,3814,983|Horní Malá Úpa,2745,3821,1048
+Malá Štáhle|5|1951,5341,567
+Malé Březno|32|2462,1560,245|Vysoké Březno,2464,1572,255
+Malé Březno|69|2673,2172,147|Leština,2658,2200,226
+Malé Hradisko|48|1493,4877,577|Okluky,1502,4896,441
+Malé Kyšice|23|2061,2090,371
+Malé Přítočno|23|2108,2136,391
+Malé Svatoňovice|61|2534,4050,438|Odolov,2528,4090,569|Petrovice,2535,4069,537|Strážkovice,2529,4074,494
+Malé Výkleky|40|2119,3539,252
+Malé Žernoseky|29|2534,2055,161
+Malíkov|58|1731,4695,399
+Malíkovice|23|2211,1983,327|Hvězda,2221,1979,381|Čanovice,2216,1983,330
+Malínky|66|1159,5160,255
+Malíč|29|2544,2082,226
+Malý Beranov|18|1396,3638,498
+Malý Bor|24|1331,1652,440|Hliněný Újezd,1306,1647,465|Malé Hydčice,1302,1662,437|Týnec,1313,1662,449
+Malý Újezd|33|2332,2530,184|Jelenice,2337,2541,187|Vavřineč,2324,2551,182
+Malčín|13|1689,3465,516|Dobrá Voda,1673,3468,525
+Malšice|62|1364,2579,499|Dobřejice,1361,2533,460|Maršov,1349,2631,435|Nové Lány,1374,2562,489|Obora,1337,2640,426|Staré Lány,1373,2561,476|Třebelice,1335,2578,517|Všechlapy,1326,2558,504|Čenkov,1348,2585,493
+Malšovice|11|2735,2170,198|Borek,2719,2174,346|Choratice,2727,2184,153|Hliněná,2724,2152,364|Javory,2730,2133,468|Nová Bohyně,2744,2137,314|Stará Bohyně,2740,2143,296
+Malšín|73|678,2287,795|Ostrov,673,2289,761
+Mankovice|34|1637,5880,268
+Manětín|44|1992,1233,421|Brdo,2003,1262,452|Hrádek,2008,1262,440|Kotaneč,2018,1286,499|Lipí,1968,1225,493|Luková,2016,1160,516|Mezí,2005,1158,483|Rabštejn nad Střelou,2042,1289,460|Radějov,1954,1245,508|Stvolny,2035,1253,455|Vladměřice,1974,1261,509|Vysočany,2009,1284,503|Zhořec,2007,1141,528|Újezd,1999,1191,469|Česká Doubravice,1980,1275,532
+Mariánské Lázně|7|1965,701,593|Chotěnov-Skláře,1927,716,542|Hamrníky,1951,685,549|Kladská,2026,668,828|Stanoviště,1940,725,550|Úšovice,1955,712,562
+Mariánské Radčice|32|2574,1665,258|Libkovice,2586,1674,269
+Markvartice|11|2776,2355,252
+Markvartice|18|1178,3617,627
+Markvartice|63|1201,3767,557
+Markvartice|20|2431,3196,358|Hřmenín,2409,3212,318|Leština,2430,3235,357|Mrkvojedy,2424,3185,356|Netolice,2435,3241,379|Příchvoj,2441,3226,375|Rakov,2428,3221,335|Skuřina,2413,3182,345|Spařence,2432,3176,350
+Markvartovice|38|1906,6236,238
+Martinice|26|1310,5601,244
+Martinice|75|1372,4038,498
+Martinice u Onšova|41|1580,3115,467|Skoranovice,1598,3111,543
+Martinice v Krkonoších|55|2581,3533,482
+Martiněves|29|2373,2153,260|Charvatce,2362,2147,262|Pohořice,2375,2154,259|Radešín,2340,2145,250
+Martínkov|63|1097,3711,517
+Martínkovice|36|2548,4342,389
+Maršov|4|1284,4360,465
+Maršov u Úpice|61|2484,3976,461
+Maršovice|0|1714,2565,393|Bezejovice,1737,2608,356|Dlouhá Lhota,1741,2594,390|Libeč,1726,2588,363|Mstětice,1728,2547,453|Podmaršovice,1715,2590,372|Strnadice,1700,2551,442|Tikovice,1714,2543,461|Vráce,1728,2535,504|Zahrádka,1731,2589,356|Zaječí,1744,2569,446|Zderadice,1729,2560,399|Záhoří,1734,2544,487|Zálesí 1.díl,1710,2585,399|Zálesí 2.díl,1718,2591,363|Řehovice,1721,2542,476
+Maršovice|16|2696,3198,645|Čížkovice 1.díl,2689,3212,658
+Masojedy|25|2026,2778,357
+Mastník|63|1180,3828,510
+Matějov|75|1529,3863,597
+Mazelov|72|1103,2618,438
+Mačkov|57|1404,1886,451
+Maňovice|24|1393,1654,523
+Mařenice|71|2807,2679,398|Dolní Světlá,2835,2668,472|Horní Světlá,2834,2652,559|Mařeničky,2794,2672,360
+Mašovice|68|857,3974,370
+Mašťov|8|2262,1280,375|Dobřenec,2245,1252,435|Konice,2241,1232,476
+Mažice|62|1214,2613,419
+Mcely|35|2294,3076,210
+Meclov|10|1506,881,392|Bozdíš,1479,905,444|Březí,1488,881,419|Jeníkovice,1497,941,446|Mašovice,1515,898,386|Mračnice,1499,901,398|Mrchojedy,1493,958,466|Němčice,1492,916,429|Třebnice,1482,931,465
+Medlice|68|1003,4121,355
+Medlov|37|1788,5063,252|Hlivice,1783,5038,267|Králová,1768,5035,254|Zadní Újezd,1798,5046,284
+Medlov|4|1035,4522,203
+Medlovice|66|1274,5093,244
+Medlovice|64|1049,5272,317
+Medonosy|33|2494,2487,225|Chudolazy,2475,2476,214|Nové Osinalice,2482,2501,315|Osinalice,2494,2517,293|Osinaličky,2482,2489,258
+Medový Újezd|53|1774,1719,452
+Melč|38|1850,5758,477
+Menhartice|63|990,3553,457
+Merboltice|11|2683,2340,436
+Merklín|21|2328,864,520|Lípa,2347,864,672|Oldřiš,2330,883,613|Pstruží,2347,823,720
+Merklín|42|1560,1198,384|Kloušov,1548,1180,395|Lhota,1552,1157,452
+Metylovice|12|1607,6339,372
+Mezholezy|10|1412,1104,537
+Mezholezy|10|1625,905,438|Buková,1640,922,456
+Meziboří|32|2621,1599,526
+Mezihoří|24|1488,1255,466
+Mezilesí|41|1541,2949,598|Holýšov,1549,2935,628|Zelená Ves,1546,2959,573
+Mezilesí|36|2356,4217,510
+Mezilečí|36|2453,3983,431|Posadov,2464,3989,463
+Meziměstí|36|2625,4242,440|Březová,2610,4230,452|Pomeznice,2649,4249,499|Ruprechtice,2638,4269,459|Starostín,2634,4226,454|Vižňov,2644,4240,469
+Mezina|5|1958,5477,562
+Meziříčko|75|1405,3845,498
+Meziříčko|63|1109,3660,538
+Meziříčí|62|1437,2575,461
+Mezno|0|1535,2645,555|Lažany,1545,2654,594|Mitrovice,1537,2670,558|Stupčice,1533,2629,581|Vestec,1548,2636,608
+Mezná|41|1347,3211,645|Vratišov,1361,3226,622
+Mezná|62|1258,2801,444
+Mezouň|1|2004,2214,379
+Mečeříž|31|2290,2737,282
+Mečichov|57|1348,1812,494
+Mešno|53|1656,1622,493
+Michalovice|29|2537,2082,252
+Michalovice|13|1577,3524,482
+Mikolajice|38|1877,5793,359
+Mikuleč|58|1806,4422,500
+Mikulov|60|2688,1722,597
+Mikulov|6|806,4638,244
+Mikulovice|17|2299,5322,323|Kolnovice,2319,5326,352|Široký Brod,2275,5280,356
+Mikulovice|68|957,4095,316
+Mikulovice|63|1162,3847,525
+Mikulovice|40|1989,3775,252|Blato,1990,3763,238
+Mikulášovice|11|2965,2364,425|Mikulášovičky,2971,2370,451|Salmov,2974,2391,422|Tomášov,2957,2327,498
+Mikulčice|14|816,5051,163|Těšice,820,5056,163
+Mikulůvka|65|1414,5925,342
+Milasín|75|1466,4229,546
+Milavče|10|1467,981,400|Božkovy,1465,1014,449|Radonice,1457,1001,398
+Milejovice|57|1188,1930,523
+Milenov|50|1563,5667,276
+Miletín|20|2404,3682,336
+Milevsko|49|1451,2360,458|Dmýštice,1488,2323,523|Klisín,1501,2335,565|Něžovice,1491,2336,573|Rukáveč,1423,2326,513|Velká,1452,2285,448
+Mileč|42|1469,1604,447|Bezděkovec,1462,1643,452|Maňovice,1453,1600,462|Záhoří,1459,1619,443|Želvice,1468,1630,437
+Milešov|51|1589,2221,400|Klenovice,1581,2203,427|Přední Chlum,1603,2201,478
+Milešovice|66|1083,4854,243
+Milešín|75|1368,4202,538
+Milhostov|7|2156,453,444|Hluboká,2167,486,462|Vackovec,2140,459,441
+Miličín|0|1571,2661,606|Kahlovice,1564,2719,542|Malovice,1573,2714,544|Nasavrky,1549,2693,567|Nové Dvory,1547,2707,532|Petrovice,1554,2716,509|Reksyně,1558,2668,604|Záhoří u Miličína,1566,2682,551|Žibkov,1556,2637,588
+Milonice|66|1159,5071,251
+Milonice|2|1366,4568,367
+Milostín|52|2194,1669,384|Povlčín,2197,1654,407
+Milotice|14|955,5142,182
+Milotice nad Bečvou|50|1537,5840,272
+Milotice nad Opavou|5|1996,5542,506
+Milovice|35|2226,2889,192|Benátecká Vrutice,2231,2838,192|Boží Dar,2242,2918,203|Mladá,2229,2877,197
+Milovice|6|852,4698,178
+Milovice u Hořic|20|2330,3631,272
+Miloňovice|57|1221,1958,488|Nová Ves,1220,1937,456|Sudkovice,1214,1953,502
+Milíkov|12|1586,6719,421
+Milíkov|7|2056,548,467|Malá Šitboř,2055,533,460|Mokřina,2081,538,448|Těšov,2070,538,460|Velká Šitboř,2055,524,459
+Milín|51|1632,2046,550|Buk,1649,2060,571|Kamenná,1624,1992,535|Konětopy,1650,2034,547|Rtišovice,1617,2067,508|Stěžov,1647,2097,484
+Milínov|42|1643,1566,446
+Milíčov|18|1395,3393,670
+Milíčovice|68|892,3932,392
+Milíře|59|1796,550,628|Zadní Milíře,1780,535,635
+Milý|52|2233,1867,363
+Milčice|35|2105,2992,199
+Mimoň|71|2657,2733,292|Mimoň I,2657,2733,292|Mimoň II,2653,2726,284|Mimoň III,2659,2725,284|Mimoň IV,2665,2728,296|Mimoň V,2658,2719,303|Mimoň VI,2634,2751,282|Srní Potok,2677,2737,287|Vranov,2665,2752,316
+Minice|49|1490,2012,477
+Mirkovice|73|811,2391,540|Chabičovice,816,2365,564|Malčice,794,2390,583|Svachova Lhotka,827,2364,511|Zahrádka,807,2365,583|Žaltice,814,2400,545
+Miroslav|68|948,4313,253|Kašenec,919,4328,219
+Miroslavské Knínice|68|978,4322,296
+Mirotice|49|1429,2037,418|Bořice,1402,2018,450|Jarotice,1403,1999,493|Lučkovice,1443,2002,424|Obora u Radobytec,1405,2054,432|Radobytce,1413,2032,446|Rakovické Chalupy,1440,2055,432|Stráž,1425,1997,501|Strážovice,1416,2018,474
+Mirovice|49|1516,2036,441|Boješice,1539,2042,479|Kakovice,1497,2032,457|Ohař,1546,2039,476|Plíškovice,1515,2020,453|Ráztely,1508,1992,501|Sochovice,1507,2005,489|Touškov,1543,2063,496|Řeteč,1556,2051,497
+Mirošov|53|1688,1658,457|Myť,1675,1679,513
+Mirošov|18|1389,3463,566|Jedlov,1398,3457,594
+Mirošov|75|1466,4156,498
+Mirošovice|46|1910,2711,345
+Miskovice|27|1946,3205,365|Bylany,1939,3235,296|Hořany,1974,3235,271|Mezholezy,1936,3193,409|Přítoky,1949,3237,316
+Mistrovice|70|2024,4572,479
+Mistřice|64|1087,5536,249|Javorovec,1076,5528,294
+Mičovice|45|984,2125,575|Frantoly,987,2077,697|Jáma,968,2115,589|Klenovice,983,2100,717|Ratiborova Lhota,1003,2116,556
+Miřejovice|29|2553,2109,274
+Miřetice|0|1659,2977,510
+Miřetice|9|1842,3885,394|Bošov,1852,3874,398|Dachov,1836,3892,427|Dubová,1844,3897,380|Havlovice,1849,3901,379|Krupín,1842,3845,425|Čekov,1835,3872,421|Švihov,1843,3863,411
+Mišovice|49|1495,2005,468|Draheničky,1507,1973,502|Pohoří,1486,2014,496|Slavkovice,1492,2020,460|Svučice,1499,1985,483
+Mladecko|38|1898,5708,341
+Mladeč|37|1706,5020,244|Nové Zámky,1723,5031,249|Sobáčov,1698,5037,238
+Mladkov|70|2097,4627,511|Dolany,2084,4631,526|Petrovičky,2107,4624,604|Vlčkovice,2089,4598,566
+Mladotice|44|1985,1364,367|Chrášťovice,2008,1352,430|Strážiště,1991,1328,452|Černá Hať,2004,1311,414
+Mladoňovice|63|1010,3644,453
+Mladoňovice|9|1887,3723,443|Deblov,1895,3736,411|Lipina,1886,3745,415|Mýtka,1902,3734,399|Petříkovice,1876,3728,450|Pohled,1898,3720,431|Rtenín,1876,3710,512|Čejkovice,1906,3739,362
+Mladošovice|72|940,2699,476|Lhota,918,2698,470|Petrovice,933,2684,459
+Mladá Boleslav|31|2411,2903,235|Bezděčín,2386,2899,219|Chrást,2391,2883,238|Debř,2441,2892,228|Jemníky,2399,2939,233|Michalovice,2434,2888,256|Mladá Boleslav I,2411,2903,235|Mladá Boleslav II,2427,2907,233|Mladá Boleslav III,2412,2926,215|Mladá Boleslav IV,2416,2901,212|Podchlumí,2402,2917,225|Podlázky,2430,2892,212|Čejetice,2413,2886,259|Čejetičky,2407,2888,208
+Mladá Vožice|62|1533,2809,454|Bendovo Záhoří,1503,2810,519|Blanice,1507,2796,490|Chocov,1560,2795,454|Dolní Kouty,1520,2840,496|Dubina,1519,2810,463|Horní Kouty,1515,2845,526|Janov,1526,2828,460|Krchova Lomná,1510,2806,482|Noskov,1550,2798,445|Pavlov,1530,2818,451|Radvanov,1509,2832,574|Staniměřice,1528,2853,551|Stará Vožice,1501,2773,542|Ústějov,1516,2821,517
+Mladé Buky|61|2606,3833,487|Hertvíkovice,2598,3815,474|Kalná Voda,2600,3865,471|Sklenářovice,2635,3853,691
+Mladé Bříště|41|1491,3335,515|Hojkovy,1488,3347,516|Záhoří,1503,3325,530
+Mladý Smolivec|42|1506,1735,517|Budislavice,1505,1715,594|Dožice,1524,1704,576|Radošice,1534,1726,592|Starý Smolivec,1528,1751,540
+Mladějov|20|2482,3233,299|Bacov,2489,3223,297|Hubojedy,2470,3227,302|Kozlov,2492,3197,303|Loveč,2478,3242,315|Pařízek,2489,3230,313|Roveň,2495,3200,309|Střeleč,2484,3254,338
+Mladějov na Moravě|58|1823,4591,409
+Mladějovice|37|1752,5231,248
+Mlečice|53|1920,1696,393|Prašný Újezd,1914,1661,453|Skoupý,1906,1664,466
+Mlázovice|20|2412,3522,305|Mezihoří,2399,3540,289
+Mlékojedy|29|2527,2119,148
+Mlékosrby|15|2192,3501,238
+Mlýnské Struhadlo|24|1431,1470,488
+Mlýny|62|1336,2877,502
+Mnetěš|29|2366,2282,212
+Mnich|41|1298,2966,553|Chválkov,1327,2968,623|Dvořiště,1321,2988,644|Mirotín,1309,2983,582|Rutov,1323,2976,616
+Mnichov|10|1497,764,481|Pivoň,1487,739,597|Vranov,1478,737,644
+Mnichov|57|1302,1830,462
+Mnichov|7|2037,787,738|Rájov,1997,763,767|Sítiny,2027,761,743
+Mnichovice|0|1669,3040,461
+Mnichovice|46|1936,2709,352|Božkov,1929,2706,414|Myšlín,1942,2735,433
+Mnichovo Hradiště|31|2527,2971,237|Dneboh,2527,3021,261|Dobrá Voda,2509,3003,257|Hněvousice,2538,2966,247|Hoškovice,2531,3000,240|Hradec,2555,3016,263|Kruhy,2558,2999,263|Lhotice,2500,2997,260|Olšina,2536,3032,273|Podolí,2547,2992,267|Sychrov,2555,2983,288|Veselá,2497,2968,228
+Mníšek|28|2832,3056,383|Fojtka,2820,3069,421
+Mníšek pod Brdy|47|1866,2262,386
+Mochov|46|2142,2795,196
+Mochtín|24|1360,1357,447|Bystré,1357,1399,520|Hoštice,1374,1364,474|Hoštičky,1378,1375,489|Kocourov,1359,1384,476|Lhůta,1354,1372,478|Nový Čestín,1360,1369,457|Srbice,1351,1341,467|Těšetiny,1348,1363,477|Újezdec,1357,1331,442
+Modlany|60|2650,1895,193|Drahkov,2640,1870,257|Kvítkov,2638,1886,254|Suché,2633,1911,263|Věšťany,2645,1901,213
+Modletice|46|1970,2591,361
+Modlíkov|13|1608,3770,569
+Modrava|24|1024,1499,992|Filipova Huť,1029,1518,1095
+Modrá|64|1112,5403,223
+Modrá Hůrka|72|1180,2526,512|Pořežánky,1177,2519,488
+Modřice|4|1128,4614,203
+Modřišice|55|2574,3119,243
+Modřovice|51|1617,1956,555
+Mohelnice|42|1481,1642,434
+Mohelnice|74|1777,4919,278|Květín,1808,4895,289|Křemačov,1791,4887,298|Libivá,1798,4914,270|Podolí,1777,4891,304|Studená Loučka,1769,4818,549|Újezd,1765,4905,281|Řepová,1812,4862,379
+Mohelnice nad Jizerou|31|2560,2978,235|Podhora,2572,2961,246
+Mohelno|63|1114,4190,348
+Mojné|73|835,2407,550|Záhorkovice,830,2412,561|Černice,839,2380,516
+Mokošín|40|2015,3572,258
+Mokrosuky|24|1275,1455,531|Lešišov,1263,1462,570
+Mokrouše|43|1715,1525,442
+Mokrovousy|15|2275,3686,253
+Mokrovraty|51|1797,2255,370|Pouště,1788,2243,350
+Mokrá-Horákov|4|1223,4752,322|Horákov,1217,4748,294|Mokrá,1223,4752,322
+Mokré|54|2259,4066,261
+Mokré Lazce|38|1905,6030,255
+Mokrý Lom|72|845,2514,514|Lahuť,841,2503,508|Polžov,843,2539,494
+Moldava|60|2721,1657,720|Nové Město,2691,1696,824
+Moravany|40|2001,3941,246|Moravanský,2012,3920,231|Platěnice,2010,3954,235|Platěnsko,2004,3954,233|Turov,1989,3996,250|Čeradice,1998,3986,236
+Moravany|4|1146,4576,243
+Moravany|14|1040,5169,244
+Moravec|75|1440,4143,550
+Moravecké Pavlovice|75|1425,4256,518|Habří,1429,4224,434
+Moraveč|41|1409,3077,582
+Moravice|38|1858,5720,549
+Moravičany|74|1757,4960,250|Doubravice,1747,4975,252|Mitrovice,1741,4980,243
+Moravskoslezský Kočov|5|1971,5446,583|Moravský Kočov,1953,5438,563|Slezský Kočov,1971,5446,583
+Moravská Nová Ves|6|803,5014,190
+Moravská Třebová|58|1761,4653,371|Boršov,1743,4634,389|Město,1758,4664,367|Předměstí,1761,4653,371|Sušice,1774,4663,349|Udánky,1763,4646,362
+Moravské Bránice|4|1083,4436,205
+Moravské Budějovice|63|1052,3809,469|Jackov,1035,3770,448|Lažínky,1035,3834,428|Vesce,1022,3837,406|Vranín,1066,3731,491
+Moravské Knínice|4|1293,4502,273
+Moravské Málkovice|66|1257,5091,273
+Moravský Beroun|37|1794,5442,564|Nové Valteřice,1844,5473,610|Ondrášov,1788,5427,542|Sedm Dvorů,1777,5438,528|Čabová,1807,5466,590
+Moravský Krumlov|68|1049,4312,255|Polánka,1071,4301,315|Rakšice,1035,4319,245|Rokytná,1065,4322,253
+Moravský Písek|14|990,5333,178
+Moravský Žižkov|6|833,4931,194
+Morašice|68|958,4209,248
+Morašice|40|2002,3486,261
+Morašice|58|1868,4234,355|Lažany,1861,4243,359|Višňáry,1872,4263,321|Řikovice,1861,4256,344
+Morašice|9|1935,3709,296|Holičky,1914,3697,376|Janovice,1916,3712,337|Skupice,1925,3721,296|Zbyhněvice,1899,3708,445
+Morkovice-Slížany|26|1248,5208,290|Morkovice,1248,5208,290|Slížany,1244,5224,299
+Morkůvky|6|966,4862,196
+Morávka|12|1596,6525,460
+Most|32|2503,1636,281|Komořany,2527,1574,233|Rudolice,2511,1663,226|Souš,2525,1627,249|Starý Most,2530,1632,227|Velebudice,2484,1640,257|Vtelno,2491,1677,293|Čepirohy,2489,1621,259
+Mostek|70|2009,4265,370|Sudličkova Lhota,2014,4257,361
+Mostek|61|2486,3696,442|Debrné,2495,3728,349|Souvrať,2470,3721,399|Zadní Mostek,2499,3700,466
+Mostkovice|48|1472,5052,254
+Mosty u Jablunkova|12|1527,6754,489
+Mouchnice|14|1112,5136,256
+Moutnice|4|1049,4737,194
+Mouřínov|66|1121,4978,249
+Močerady|10|1517,1074,429|Nové Dvory,1504,1092,438
+Močovice|27|1906,3348,243
+Mořice|48|1330,5197,202
+Mořina|1|1953,2209,342|Dolní Roblín,1956,2236,305|Trněný Újezd,1972,2220,372
+Mořinka|1|1939,2237,342
+Mořkov|34|1537,6060,361
+Mošnov|34|1689,6132,247
+Mratín|46|2203,2551,187
+Mrač|0|1830,2691,331
+Mrlínek|26|1428,5678,287
+Mrsklesy|37|1603,5402,307
+Mrtník|44|1895,1312,464
+Mrzky|25|2045,2810,254
+Mrákotín|18|1189,3376,553|Dobrá Voda,1176,3380,539|Praskolesy,1176,3355,579
+Mrákotín|9|1815,3957,457|Oflenda,1807,3957,486
+Mrákov|10|1403,951,462|Mlýneček,1373,954,480|Nový Klíčov,1382,966,505|Smolov,1419,965,429|Starý Klíčov,1401,958,462
+Mukařov|46|1991,2742,431|Srbín,1982,2739,440|Žernovka,2000,2756,427
+Mukařov|31|2569,2926,313|Borovice,2562,2930,249|Vicmanov,2586,2921,358
+Mutkov|37|1802,5285,597
+Mutějovice|52|2194,1710,391|Lhota pod Džbánem,2218,1732,421
+Mutěnice|57|1240,1897,408
+Mutěnice|14|904,5029,182
+Mutěnín|10|1545,745,487|Erazim,1539,768,491|Ostrov,1542,711,599|Starý Kramolín,1555,742,495
+Mydlovary|72|1091,2354,405
+Myslejovice|48|1406,5028,358|Kobylničky,1392,5039,353|Křenůvky,1419,5019,341
+Mysletice|18|1143,3389,576
+Mysletín|41|1477,3368,553
+Mysliboř|18|1211,3481,535
+Myslibořice|63|1103,3985,486
+Myslinka|44|1748,1219,366
+Myslkovice|62|1299,2746,456
+Myslovice|24|1407,1387,453
+Mysločovice|67|1256,5566,215
+Myslín|49|1532,2027,442
+Myslív|24|1414,1572,591|Loužná,1397,1568,554|Milčice,1408,1606,534|Nový Dvůr,1422,1587,516
+Myštice|57|1453,1970,457|Kožlí,1457,1979,464|Laciná,1440,1961,456|Střížovice,1453,1942,475|Svobodka,1470,1987,486|Vahlovice,1446,1944,479|Výšice,1454,1997,459
+Myštěves|15|2298,3557,247
+Málkov|1|1888,2024,390
+Málkov|8|2446,1333,403|Lideň,2466,1308,673|Vysoká,2461,1297,687|Zelená,2447,1321,400
+Máslojedy|15|2297,3759,318
+Máslovice|46|2209,2379,275
+Míchov|2|1524,4616,351
+Mírov|74|1798,4847,400
+Mírová|21|2237,770,405
+Mírová pod Kozákovem|55|2588,3214,357|Bukovina,2592,3194,334|Bělá,2592,3185,283|Chloumek,2585,3187,313|Chutnovka,2588,3214,357|Dubecko,2584,3227,388|Hrachovice,2589,3204,325|Kvítkovice,2577,3227,370|Loktuše,2590,3239,380|Prackov,2606,3249,464|Rohliny,2607,3193,330|Sekerkovy Loučky,2578,3212,307|Smrčí,2607,3235,389|Stebno,2582,3199,290|Vesec,2602,3233,368
+Místo|8|2447,1267,577|Blahuňov,2450,1290,498|Vysoká Jedle,2456,1263,656
+Míčov-Sušice|9|1902,3577,534|Jetonice,1914,3588,475|Míčov,1904,3604,530|Rudov,1887,3589,479|Sušice,1907,3612,514|Zbyslavec,1902,3577,534
+Mířkov|10|1589,881,465|Křakov,1591,909,430
+Míškovice|26|1277,5549,227
+Míšov|42|1620,1728,627
+Mýto|53|1789,1735,448
+Měchenice|47|1908,2389,211
+Měcholupy|42|1519,1533,505
+Měcholupy|30|2267,1537,255|Milošice,2284,1528,289|Velká Černoc,2203,1586,333|Želeč,2238,1557,341
+Měděnec|8|2422,1115,844|Horní Halže,2415,1083,876|Kamenné,2414,1118,712|Kotlina,2436,1135,815|Mýtinka,2405,1080,786
+Měkynec|57|1158,2029,521
+Mělnické Vtelno|33|2352,2695,274|Radouň,2350,2678,290|Vysoká Libeň,2346,2668,293
+Mělník|33|2350,2474,214
+Mělčany|4|1076,4492,233
+Měník|15|2215,3528,261|Barchůvek,2210,3545,261|Bydžovská Lhotka,2203,3534,260|Libeň,2225,3539,246
+Měnín|4|1082,4694,191
+Měrotín|37|1692,5002,326
+Měrovice nad Hanou|50|1342,5246,201
+Měrunice|60|2480,1818,403|Žichov,2479,1790,369
+Městec Králové|35|2207,3298,215|Nový,2216,3342,215|Vinice,2225,3288,213
+Městečko|52|2051,1864,269
+Městečko Trnávka|58|1709,4727,319|Bohdalov,1746,4781,400|Ludvíkov,1710,4678,400|Lázy,1697,4734,336|Mezihoří,1706,4742,319|Nová Roveň,1697,4798,529|Pacov,1702,4686,386|Petrůvka,1714,4755,314|Plechtinec,1711,4763,303|Pěčíkov,1719,4781,304|Přední Arnoštov,1687,4668,420|Stará Roveň,1702,4787,421
+Město Albrechtice|5|2163,5575,390|Burkvíz,2141,5562,479|Dlouhá Voda,2183,5478,547|Hynčice,2180,5528,429|Linhartovy,2137,5615,369|Opavice,2150,5604,368|Piskořov,2176,5626,407|Valštejn,2198,5501,540|Česká Ves,2151,5537,637|Žáry,2153,5557,504
+Město Libavá|37|1722,5520,545|Heroltovice,1737,5489,585
+Město Touškov|44|1776,1251,332|Kůští,1801,1282,372
+Měčín|24|1480,1403,478|Bíluky,1469,1424,504|Hráz,1475,1346,418|Nedanice,1468,1386,445|Nedaničky,1465,1376,433|Osobovy,1474,1462,516|Petrovice,1453,1427,463|Radkovice,1487,1445,561|Třebýcina,1468,1357,423
+Měňany|1|1910,2118,327|Tobolka,1922,2097,399
+Měřín|75|1393,3884,490|Pustina,1385,3902,484
+Měšice|46|2198,2520,204
+Měšín|18|1437,3657,514
+Mříčná|55|2601,3469,422
+Mšec|52|2205,1898,446
+Mšecké Žehrovice|52|2179,1923,419|Lodenice,2187,1937,402
+Mšeno|33|2438,2632,358|Brusné 2.díl,2471,2627,336|Hradsko,2430,2586,323|Olešno,2468,2607,319|Romanov,2449,2628,381|Ráj,2463,2615,272|Sedlec,2438,2609,351|Skramouš,2446,2665,303|Vojtěchov,2462,2599,273
+Mšené-lázně|29|2362,2127,226|Brníkov,2378,2079,264|Ječovice,2353,2053,284|Podbradec,2364,2058,277|Vrbice,2356,2120,260|Ředhošť,2351,2073,260
+Mžany|15|2296,3676,272|Dub,2304,3671,293|Stračovská Lhota,2291,3652,261
+Nabočany|9|1944,3887,254
+Nadryby|44|1821,1524,317
+Nadějkov|62|1503,2479,543|Bezděkov,1529,2481,666|Brtec,1479,2473,591|Chlístov,1539,2485,667|Hronova Vesec,1495,2473,563|Hubov,1502,2492,562|Kaliště,1521,2480,649|Křenovy Dvory,1520,2498,639|Modlíkov,1489,2464,518|Mozolov,1507,2462,578|Nepřejov,1510,2507,623|Petříkovice,1496,2485,544|Pohořelice,1525,2490,677|Starcova Lhota,1520,2509,601|Vratišov,1481,2460,526|Větrov,1517,2468,608|Číčovice,1493,2455,529|Šichova Vesec,1503,2457,593
+Nadějov|18|1422,3773,584
+Nahořany|36|2352,4082,291|Dolsko,2339,4070,273|Doubravice,2367,4092,290|Lhota,2362,4085,293|Městec,2352,4054,280
+Nahošovice|50|1438,5578,263
+Naloučany|63|1233,4135,384
+Nalžovice|51|1699,2371,346|Chlum,1699,2380,339|Hluboká,1726,2374,371|Nalžovické Podhájí,1711,2370,372|Nová Ves,1706,2391,345|Oboz,1721,2349,300
+Nalžovské Hory|24|1331,1545,517|Krutěnice,1310,1495,584|Letovy,1323,1533,539|Miřenice,1309,1557,472|Nalžovy,1334,1550,493|Neprochovy,1365,1599,509|Otěšín,1310,1548,475|Sedlečko,1306,1526,506|Stříbrné Hory,1331,1545,517|Těchonice,1369,1571,490|Velenovy,1358,1546,532|Zahrádka,1342,1573,502|Ústaleč,1316,1499,568|Žďár,1380,1556,513
+Napajedla|67|1172,5512,185
+Narysov|51|1641,1971,587
+Nasavrky|62|1452,2641,470
+Nasavrky|9|1844,3805,489|Březovec,1846,3813,451|Drahotice,1857,3821,410|Libáň,1862,3824,393|Nová Ves,1827,3821,535|Obořice,1850,3831,427|Ochoz,1848,3815,440|Podlíšťany,1854,3844,394
+Nasavrky|70|2025,4259,347
+Načeradec|0|1610,2906,525|Daměnice,1584,2889,522|Dolní Lhota,1580,2963,555|Horní Lhota,1596,2955,594|Novotinky,1584,2969,575|Olešná,1606,2908,502|Pravětice,1596,2878,485|Slavětín,1572,2924,635|Vračkovice,1613,2930,541|Zdiměřice,1555,2913,644|Řísnice,1567,2906,663
+Načešice|9|1941,3629,328|Licomělice,1936,3596,384
+Našiměřice|68|969,4373,218
+Nebahovy|45|1006,2052,749|Jelemek,990,2044,780|Kralovice,1009,2089,674|Lažišťka,997,2069,677|Zdenice,1011,2031,742
+Nebanice|7|2115,472,423|Hartoušov,2134,469,446
+Nebovidy|25|1992,3219,248|Hluboký Důl,2003,3223,225
+Nebovidy|4|1141,4551,295
+Nebužely|33|2390,2591,306
+Nebílovy|42|1630,1429,418
+Nebřehovice|57|1238,1962,456|Zadní Ptákovice,1232,1951,469
+Nechanice|15|2237,3633,243|Komárov,2244,3643,243|Lubno,2243,3663,247|Nerošov,2281,3630,253|Sobětuš,2254,3669,245|Staré Nechanice,2243,3622,245|Suchá,2273,3635,252|Tůně,2256,3648,247
+Nechvalice|51|1577,2397,485|Bratřejov,1577,2372,502|Bratříkovice,1559,2395,526|Březí,1561,2446,560|Chválov,1555,2444,539|Dražka,1564,2431,529|Hodkov,1561,2424,588|Huštilář,1568,2449,491|Křemenice,1583,2418,476|Libčice,1572,2402,493|Mokřany,1566,2407,500|Rážkovy,1534,2458,643|Setěkovy,1555,2417,570|Vratkov,1554,2460,618|Ředice,1571,2433,473|Ředičky,1575,2439,449
+Nechvalín|14|1055,5081,265
+Nedabyle|72|928,2515,469
+Nedachlebice|64|1099,5589,206
+Nedakonice|64|1032,5381,176
+Nedašov|67|1108,6070,401
+Nedašova Lhota|67|1121,6080,422
+Nedomice|33|2260,2616,171
+Nedrahovice|51|1609,2456,388|Bor,1625,2439,376|Kamenice,1606,2439,372|Nedrahovické Podhájí,1608,2435,388|Radeč,1626,2468,417|Rudolec,1632,2441,350|Trkov,1600,2433,383|Úklid,1615,2439,390
+Nedvědice|4|1457,4334,327|Pernštejn,1450,4315,363
+Nedvězí|58|1631,4301,663
+Neděliště|15|2277,3786,274
+Nehodiv|24|1411,1556,612
+Nehvizdy|46|2131,2730,242|Nehvízdky,2140,2744,214
+Nejdek|21|2322,729,559|Bernov,2318,702,599|Fojtov,2302,788,595|Lesík,2314,685,613|Lužec,2315,804,661|Oldřichov,2334,777,823|Pozorka,2315,758,577|Suchá,2302,719,666|Tisová,2340,731,747|Vysoká Štola,2323,770,695
+Nejepín|13|1745,3601,524
+Nekmíř|44|1858,1263,452|Lhotka,1873,1247,491
+Nekoř|70|2056,4551,479|Bredůvka,2045,4562,514|Údolí,2069,4565,515
+Nekvasovy|42|1435,1626,488
+Nelahozeves|33|2261,2299,195|Hleďsebe 1.díl,2280,2305,190|Hleďsebe 2.díl,2284,2306,193|Lešany,2256,2285,244|Podhořany,2287,2310,173
+Nelepeč-Žernůvka|4|1334,4388,339|Nelepeč,1342,4377,445|Žernůvka,1334,4388,339
+Nelešovice|50|1511,5388,248
+Nemanice|10|1437,721,527|Lísková,1419,716,527|Nemaničky,1432,717,527|Novosedelské Hutě,1450,726,531|Novosedly,1444,713,533|Nová Huť,1439,733,539|Stará Huť,1436,742,571
+Nemile|74|1875,4847,326|Lupěné,1865,4840,299
+Nemochovice|66|1180,5135,286
+Nemojany|66|1247,4914,265
+Nemojov|61|2466,3755,397|Dolní Nemojov,2466,3755,397|Horní Nemojov,2471,3747,418|Nový Nemojov,2464,3759,385|Starobucké Debrné,2478,3752,443
+Nemotice|66|1130,5125,250
+Nemyslovice|31|2358,2764,268
+Nemyčeves|20|2384,3370,286
+Nemyšl|62|1514,2692,514|Dědice,1513,2713,556|Dědičky,1510,2704,518|Hoštice,1527,2685,525|Prudice,1514,2678,540|Záhoříčko,1508,2675,541|Úlehle,1525,2695,520|Úraz,1514,2706,513
+Nenačovice|1|2019,2139,285
+Nenkovice|14|1003,5011,259
+Neplachov|72|1130,2601,436
+Neplachovice|38|1992,5810,278|Zadky,1973,5795,301
+Nepolisy|15|2192,3463,238|Luková,2190,3483,231|Zadražany,2198,3473,237
+Nepomuk|51|1643,1837,666
+Nepomuk|42|1486,1582,453|Dvorec,1497,1607,444
+Nepomyšl|30|2218,1313,423|Chmelištná,2236,1275,437|Dvérce,2205,1326,428|Dětaň,2195,1308,440|Nová Ves,2203,1269,515
+Nepoměřice|27|1881,3149,460|Bedřichov,1883,3172,432|Miletice,1875,3159,460
+Neprobylice|23|2264,2028,256
+Nepřevázka|31|2378,2916,231
+Neratov|40|2080,3647,224
+Neratovice|33|2259,2518,170|Byškovice,2257,2489,177|Horňátky,2248,2476,190|Korycany,2254,2452,176|Lobkovice,2252,2533,168|Mlékojedy,2259,2532,164
+Nerestce|49|1500,2063,436|Dolní Nerestce,1500,2063,436|Horní Nerestce,1495,2059,435
+Neslovice|4|1142,4388,339
+Nesovice|66|1151,5081,240|Letošov,1147,5079,239
+Nespeky|0|1859,2659,269|Ledce,1855,2622,279|Městečko,1852,2675,276
+Nestrašovice|51|1560,2026,462
+Nesuchyně|52|2180,1688,372
+Nesvačilka|4|1064,4754,197
+Nesvačily|1|1881,2124,329
+Netolice|45|1049,2197,433|Petrův Dvůr,1050,2180,448
+Netunice|42|1616,1431,462
+Netvořice|0|1816,2518,359|Dunávice,1812,2546,341|Lhota,1809,2489,471|Maskovice,1824,2501,378|Radějovice,1792,2507,434|Tuchyně,1802,2500,415|Všetice,1790,2514,425
+Netín|75|1413,3951,540|Záseka,1427,3955,522
+Netřebice|35|2213,3143,192
+Netřebice|73|791,2456,626|Dlouhá,808,2481,513|Výheň,790,2476,576
+Neubuz|67|1260,5825,299
+Neumětely|1|1852,2037,317
+Neuměř|42|1598,1064,396
+Neuměřice|23|2242,2220,210
+Neurazy|42|1441,1516,484|Klikařov,1452,1508,491|Nová Ves u Nepomuka,1466,1536,504|Partoltice,1458,1469,495|Radochovy,1454,1479,480|Soběsuky,1463,1550,476|Vojovice,1464,1504,463
+Neustupov|0|1615,2699,548|Barčov,1595,2710,509|Bořetice,1612,2708,513|Broumovice,1635,2708,557|Chlístov,1585,2706,521|Dolní Borek,1586,2696,547|Hojšín,1584,2716,492|Jiřetice,1600,2727,498|Královna,1628,2732,552|Podlesí,1602,2682,585|Sedlečko,1605,2715,506|Slavín,1615,2728,523|Vlčkovice,1633,2716,567|Vrchy,1608,2706,535|Záhoříčko,1603,2701,562|Zálesí,1595,2676,610|Žinice,1610,2745,501
+Nevcehle|18|1226,3534,589
+Neveklov|0|1754,2533,411|Blažim,1762,2454,419|Borovka,1774,2529,379|Bělice,1766,2472,412|Chvojínek,1768,2560,410|Dalešice,1788,2481,382|Doloplazy,1747,2589,381|Dubovka,1757,2556,437|Heroutice,1769,2519,401|Hůrka Kapinos,1742,2530,438|Jablonná,1780,2451,328|Kožlí,1769,2622,320|Lipka,1779,2548,416|Mlékovice,1776,2515,396|Nebřich,1772,2429,336|Neštětice,1762,2580,392|Ouštice,1783,2540,358|Přibyšice,1767,2603,381|Radslavice,1780,2509,412|Spolí,1745,2517,407|Tloskov,1761,2528,397|Zádolí,1736,2515,415|Zárybnice,1742,2527,421
+Neveklovice|31|2570,2948,319
+Nevid|53|1685,1606,499
+Nevojice|66|1135,5050,235
+Nevolice|10|1420,933,474
+Nevratice|20|2347,3493,246
+Nevězice|49|1478,2153,440
+Nevřeň|44|1823,1275,403
+Nezabudice|52|2013,1822,308
+Nezabylice|8|2424,1479,274|Hořenec,2422,1483,271
+Nezamyslice|24|1262,1675,489
+Nezamyslice|48|1325,5173,207|Těšice,1319,5155,213
+Nezbavětice|43|1655,1477,455
+Nezdenice|64|1017,5752,255
+Nezdice|42|1532,1317,366
+Nezdice na Šumavě|24|1173,1612,628|Ostružno,1177,1591,744|Pohorsko,1162,1628,751|Ždánov,1148,1598,955
+Nezdřev|42|1427,1728,542
+Nezvěstice|43|1640,1520,376|Olešná,1640,1511,375
+Nečtiny|44|1975,1165,472|Březín,1962,1133,508|Doubravice,1990,1164,553|Hrad Nečtiny,1957,1156,548|Jedvaniny,1944,1109,567|Kamenná Hora,1986,1116,616|Leopoldov,1976,1133,531|Lešovice,1990,1193,444|Nové Městečko,1961,1164,549|Plachtín,1947,1161,582|Račín,1958,1089,637|Čestětín,1972,1098,626
+Nečín|51|1698,2234,445|Bělohrad,1707,2201,464|Jablonce,1686,2225,387|Lipiny,1699,2249,435|Skalice,1717,2189,451|Strupina,1694,2208,420|Vaječník,1715,2250,360|Žebrák,1704,2249,442
+Nicov|45|1125,1620,900|Popelná,1101,1599,879|Studenec,1113,1620,938|Řetenice,1133,1611,878
+Nihošovice|57|1188,1862,450|Jetišov,1201,1821,528
+Nikolčice|6|993,4754,262
+Nimpšov|63|1023,3747,462
+Niměřice|31|2396,2808,284|Dolní Cetno,2404,2802,238|Horní Cetno,2403,2798,283
+Niva|48|1445,4852,587
+Nivnice|64|975,5648,248
+Nišovice|57|1155,1897,459
+Nižbor|1|2000,2002,232|Stradonice,1992,2023,241|Žloukovice,2014,1955,253
+Nižní Lhoty|12|1646,6437,359
+Norberčany|37|1754,5506,561|Nová Véska,1770,5473,622|Stará Libavá,1777,5497,601|Trhavice,1748,5512,550
+Nosislav|4|1014,4654,184
+Nosálov|33|2473,2671,382|Brusné 1.díl,2463,2629,291|Libovice,2473,2653,427|Příbohy,2469,2634,347
+Noviny pod Ralskem|71|2692,2747,294
+Novosedlice|60|2656,1823,262
+Novosedly|57|1263,1798,420
+Novosedly|6|837,4493,175
+Novosedly nad Nežárkou|19|1081,2822,456|Kolence,1091,2792,436|Mláka,1059,2843,448
+Nová Buková|41|1346,3297,670
+Nová Bystřice|19|1019,3103,592|Albeř,1025,3125,605|Artolec,1007,3129,600|Blato,1040,3169,638|Hradiště,1035,3080,600|Hůrky,1051,3137,672|Klenová,1058,3169,662|Klášter,1023,3158,657|Nový Vojířov,1026,3047,521|Ovčárna,1027,3101,583|Senotín,1064,3145,646|Skalka,1010,3213,620|Smrčná,1021,3075,602
+Nová Cerekev|41|1417,3117,562|Chmelná,1399,3111,603|Markvarec,1378,3089,645|Myslov,1393,3113,632|Proseč-Obořiště,1408,3129,583|Stanovice,1434,3138,587|Částkovice,1404,3147,571
+Nová Dědina|26|1210,5454,331
+Nová Hradečná|37|1834,5077,302
+Nová Lhota|14|861,5593,475|Vápenky,876,5634,462
+Nová Olešná|19|1176,3161,546
+Nová Paka|20|2494,3515,426|Heřmanice,2478,3522,466|Kumburský Újezd,2470,3496,438|Podlevín,2514,3518,489|Pustá Proseč,2460,3514,407|Přibyslav,2475,3547,481|Radkyně,2475,3559,419|Studénka,2476,3508,459|Valdov,2466,3533,387|Vlkov,2486,3499,466|Vrchovina,2505,3537,449|Zlámaniny,2487,3495,478|Štikov,2487,3536,457
+Nová Pec|45|776,1927,810|Bělá,796,1962,743|Dlouhý Bor,791,1948,731|Jelení,815,1881,870|Láz,780,1938,769|Nové Chalupy,788,1956,745|Pěkná,852,1934,751
+Nová Pláň|5|1922,5475,507
+Nová Role|21|2271,784,438|Jimlíkov,2254,787,423|Mezirolí,2272,825,490
+Nová Sídla|58|1884,4237,315|Sedlíšťka,1877,4246,331
+Nová Telib|31|2391,3033,302|Kladěruby,2388,3019,287
+Nová Ves|4|1108,4311,272
+Nová Ves|75|1391,4196,536
+Nová Ves|72|921,2529,452|Hůrka,931,2535,521
+Nová Ves|30|2286,1843,372
+Nová Ves|54|2131,4050,278
+Nová Ves|42|1686,1293,351
+Nová Ves|73|948,2247,561|České Chalupy,953,2230,583
+Nová Ves|57|1187,1734,600|Lhota pod Kůstrým,1186,1701,672|Víska,1186,1722,639
+Nová Ves|56|2084,775,741|Louka,2055,809,717
+Nová Ves|33|2313,2308,189|Miřejovice,2282,2320,171|Nové Ouholice,2301,2315,181|Staré Ouholice,2290,2323,171|Vepřek,2308,2324,174
+Nová Ves|46|2219,2536,184
+Nová Ves|63|1249,3804,437
+Nová Ves|10|1366,1039,522
+Nová Ves|28|2832,3001,355|Mlýnice,2846,3031,412|Nová Víska,2830,3014,394|Růžek,2838,2991,434
+Nová Ves I|25|2052,3144,200|Ohrada,2047,3158,196
+Nová Ves nad Lužnicí|19|811,2926,474|Žofina Huť,806,2899,484
+Nová Ves nad Nisou|16|2725,3215,624|Horní Černá Studnice,2710,3219,763
+Nová Ves nad Popelkou|55|2520,3412,430
+Nová Ves pod Pleší|51|1832,2275,405
+Nová Ves u Bakova|31|2491,2926,219
+Nová Ves u Chotěboře|13|1756,3648,408|Nový Dvůr,1759,3624,441
+Nová Ves u Chýnova|62|1393,2783,429
+Nová Ves u Jarošova|58|1838,4160,455
+Nová Ves u Leštiny|13|1786,3404,460
+Nová Ves u Mladé Vožice|62|1543,2748,475|Horní Střítež,1538,2723,530|Křtěnovice,1526,2751,482|Mutice,1532,2731,514
+Nová Ves u Nového Města na Moravě|75|1540,4084,614
+Nová Ves u Světlé|13|1649,3438,442
+Nová Ves v Horách|32|2595,1482,728|Lesná,2567,1434,896|Mikulovice,2589,1484,735|Mníšek,2627,1505,754
+Nová Včelnice|19|1239,3073,508
+Nová Říše|18|1139,3564,542
+Nové Bránice|4|1071,4442,198
+Nové Dvory|27|1968,3328,213|Ovčáry,1961,3330,214
+Nové Dvory|51|1803,2357,416|Krámy,1800,2337,357
+Nové Dvory|29|2448,2179,160|Chvalín,2435,2197,168
+Nové Dvory|75|1564,3809,522
+Nové Hamry|21|2360,719,704
+Nové Heřminovy|5|2023,5528,403|Kunov,2037,5518,411
+Nové Hrady|72|790,2778,542|Byňov,816,2799,477|Nakolice,794,2832,503|Obora,806,2858,489|Veveří,767,2792,544|Vyšné,786,2869,498|Údolí,789,2769,487|Štiptoň,801,2786,475
+Nové Hrady|70|1852,4144,390|Mokrá Lhota,1857,4130,417|Rybníček,1858,4139,407
+Nové Hutě|45|1039,1646,1029
+Nové Lublice|38|1863,5678,526
+Nové Mitrovice|42|1580,1684,564|Mítov,1592,1669,519|Nechanice,1582,1638,598|Planiny,1604,1693,606
+Nové Město|15|2148,3495,223
+Nové Město na Moravě|75|1561,4074,601|Hlinné,1527,4038,599|Jiříkovice,1578,4032,681|Maršovice,1580,4078,660|Olešná,1547,4126,592|Petrovice,1547,4064,582|Pohledec,1579,4100,662|Rokytno,1600,4071,764|Slavkovice,1552,4030,581|Studnice,1603,4092,776
+Nové Město nad Metují|36|2345,4151,321|Krčín,2353,4129,301|Spy,2332,4153,348|Vrchoviny,2367,4144,341
+Nové Město pod Smrkem|28|2925,3229,468|Hajniště,2931,3197,431|Ludvíkov pod Smrkem,2916,3206,443
+Nové Sady|66|1409,4902,584|Březina,1410,4907,595
+Nové Sady|75|1294,4193,504
+Nové Sedlice|38|1902,6001,260
+Nové Sedlo|56|2206,738,428|Chranišov,2223,745,438|Loučky,2207,754,420
+Nové Sedlo|30|2340,1475,226|Břežany,2350,1462,224|Chudeřín,2338,1447,271|Sedčice,2311,1442,235|Číňov,2360,1456,226|Žabokliky,2320,1453,248
+Nové Strašecí|52|2153,1900,481|Pecínov,2144,1899,455
+Nové Syrovice|63|1018,3773,444|Krnčice,1027,3789,439
+Nové Veselí|75|1520,3909,558
+Nový Bor|71|2758,2556,370|Arnultovice,2769,2551,395|Bukovany,2717,2576,273|Janov,2740,2571,300|Pihel,2725,2566,281
+Nový Bydžov|15|2242,3491,234|Chudonice,2233,3488,228|Nová Skřeněř,2242,3425,235|Skochovice,2227,3397,243|Stará Skřeněř,2247,3441,233|Vysočany,2216,3497,242|Zábědov,2226,3481,229|Žantov,2241,3395,254
+Nový Dvůr|35|2232,3111,193
+Nový Dům|52|2088,1831,410
+Nový Hrozenkov|65|1337,6198,450
+Nový Hrádek|36|2357,4244,569|Dlouhé,2368,4268,612|Krahulčí,2366,4232,534|Rzy,2358,4266,553
+Nový Jimramov|75|1635,4187,544|Jimramovské Paseky,1644,4163,583|Široké Pole,1628,4187,603
+Nový Jičín|34|1594,6010,287|Bludovice,1574,6021,296|Kojetín,1562,5983,475|Loučka,1585,5982,294|Straník,1545,5992,356|Žilina,1589,6023,281
+Nový Jáchymov|1|1981,1943,369
+Nový Knín|51|1788,2294,314|Chramiště,1765,2276,475|Kozí Hory,1775,2267,384|Libčice,1755,2309,393|Sudovice,1787,2311,369
+Nový Kostel|7|2217,445,485|Božetín,2234,429,504|Horka,2181,483,495|Hrzín,2202,429,459|Kopanina,2196,471,504|Mlýnek,2190,450,448|Spálená,2219,421,490|Čižebná,2217,457,526
+Nový Kramolín|10|1477,805,463
+Nový Malín|74|1943,5032,370|Mladoňov,1922,5084,548|Plechy,1954,5000,316
+Nový Oldřichov|71|2765,2442,490|Mistrovice,2760,2434,446
+Nový Ples|36|2321,3949,269
+Nový Poddvorov|14|868,4961,251
+Nový Přerov|6|810,4494,179
+Nový Rychnov|41|1384,3366,600|Chaloupky,1405,3370,651|Křemešník,1403,3325,769|Sázava,1394,3330,688|Trsov,1367,3337,646|Čejkov,1376,3321,671|Řeženčice,1368,3355,623
+Nový Telečkov|63|1321,3938,560
+Nový Vestec|46|2184,2720,174
+Nový Šaldorf-Sedlešovice|68|837,4055,215|Nový Šaldorf,829,4062,219|Sedlešovice,837,4055,215
+Nošovice|12|1661,6426,340
+Nupaky|46|1994,2602,318
+Nučice|46|1956,2884,356
+Nučice|47|2018,2230,348
+Nyklovice|75|1604,4345,677
+Nymburk|35|2186,3042,191|Drahelice,2175,3011,186
+Náchod|36|2417,4163,356|Babí,2432,4175,408|Bražec,2394,4150,355|Běloves,2424,4187,355|Dobrošov,2402,4200,593|Jizbice,2392,4193,555|Lipí,2392,4175,463|Malé Poříčí,2443,4191,363|Pavlišov,2449,4169,489|Staré Město nad Metují,2398,4158,359
+Náklo|37|1655,5130,233|Lhota nad Moravou,1676,5144,226|Mezice,1660,5120,230
+Nákří|72|1119,2329,410
+Náměšť na Hané|37|1602,5065,247
+Náměšť nad Oslavou|63|1207,4158,361|Jedov,1226,4156,437|Otradice,1214,4188,461|Zňátky,1192,4142,420
+Nárameč|63|1264,3975,461
+Násedlovice|14|1012,4960,227
+Návojná|67|1108,6053,372
+Návsí|12|1587,6759,388
+Níhov|4|1342,4258,472
+Nítkovice|26|1204,5166,298
+Nížkov|75|1533,3806,527|Buková,1544,3790,536|Špinov,1534,3782,556
+Nížkovice|66|1110,4902,270
+Nýdek|12|1656,6757,403
+Nýrov|2|1525,4543,502
+Nýrsko|24|1294,1144,455|Blata,1302,1197,615|Bystřice nad Úhlavou,1306,1152,456|Hodousice,1295,1171,506|Stará Lhota,1268,1144,495|Starý Láz,1308,1172,479|Zelená Lhota,1242,1173,550
+Nýřany|44|1711,1212,338|Doubrava,1745,1190,406|Kamenný Újezd,1722,1184,373
+Němčany|66|1164,4919,234
+Němčice|31|2347,2927,215
+Němčice|58|1891,4343,385|Pudilka,1905,4358,441|Zhoř,1903,4383,489|Člupek,1898,4356,408
+Němčice|45|1032,2271,433|Sedlovice,1026,2260,450
+Němčice|25|2084,3294,230
+Němčice|40|2093,3806,226
+Němčice|57|1193,1800,545
+Němčice|2|1450,4718,619
+Němčice|26|1365,5498,226
+Němčice|10|1425,1078,513|Úlíkov,1439,1058,656
+Němčice nad Hanou|48|1342,5206,204
+Němčičky|6|936,4824,231
+Němčičky|4|1050,4501,197
+Němčičky|68|942,4088,272
+Němčovice|53|1877,1575,404|Olešná,1877,1550,382
+Němětice|57|1195,1879,436
+Obecnice|51|1716,1947,525|Oseč,1704,1960,558
+Obora|59|1815,538,623|Dolní Výšina,1821,548,572
+Obora|30|2373,1863,177
+Obora|2|1452,4606,421
+Obora|44|1889,1414,493
+Oborná|5|2003,5497,489
+Obory|51|1680,2216,365|Vápenice,1669,2226,335
+Obořiště|51|1742,2152,384|Lhotka,1756,2155,390
+Obrataň|41|1425,2943,574|Bezděčín,1408,2915,597|Hrobská Zahrádka,1438,2931,623|Moudrov,1391,2972,681|Sudkův Důl,1406,2926,563|Vintířov,1399,2990,626|Údolí,1405,2907,539|Šimpach,1437,2977,542
+Obrnice|32|2505,1695,220|Chanov,2504,1684,230|České Zlatníky,2515,1703,221
+Obrubce|31|2448,3064,232|Obora,2450,3053,233
+Obruby|31|2460,3082,256
+Obytce|24|1391,1379,487
+Obyčtov|75|1500,4002,538
+Občov|51|1713,2067,478
+Obědkovice|48|1394,5225,214
+Obědovice|15|2161,3582,231
+Obříství|33|2296,2478,165|Dušníky,2299,2478,165|Semilkovice,2297,2467,165
+Ochoz|48|1600,4915,457
+Ochoz u Brna|4|1254,4737,364
+Ochoz u Tišnova|4|1426,4394,448
+Ocmanice|63|1233,4125,402
+Odolena Voda|46|2233,2411,248|Dolínek,2225,2420,272
+Odrava|7|2103,484,423|Dobroše,2108,518,449|Mostov,2114,491,422|Obilná,2096,472,433|Potočiště,2095,446,455
+Odrovice|4|1011,4509,183
+Odry|34|1663,5831,306|Dobešov,1665,5771,570|Kamenka,1736,5795,546|Klokočůvek,1723,5748,365|Loučky,1681,5809,301|Pohoř,1661,5871,446|Tošovice,1699,5852,401|Veselí,1637,5805,496|Vítovka,1688,5829,328
+Odunec|63|1120,4014,459
+Odřepsy|35|2144,3189,193
+Ohaveč|20|2450,3309,294
+Ohaře|25|2098,3295,226
+Ohařice|20|2454,3258,327
+Ohnišov|54|2323,4214,408|Zákraví,2330,4186,402
+Ohnišťany|15|2330,3511,248
+Ohníč|60|2587,1845,191|Dolánky,2593,1852,206|Křemýž,2597,1822,256|Němečky,2584,1843,234|Pňovičky,2601,1816,247
+Ohrazenice|51|1787,1960,405
+Ohrazenice|55|2598,3126,288
+Ohrobec|47|1942,2432,362
+Ohrozim|48|1486,5021,314
+Okarec|63|1206,4088,418
+Okna|71|2527,2671,283
+Okounov|8|2362,1107,393|Kotvina,2364,1159,349|Krupice,2352,1118,494|Oslovice,2361,1137,341
+Okoř|47|2162,2259,279
+Okrouhlice|13|1630,3491,408|Babice,1635,3475,399|Chlístov,1619,3526,418|Olešnice,1639,3481,421|Vadín,1619,3494,433
+Okrouhlička|13|1534,3557,479|Skřivánek,1534,3590,580
+Okrouhlo|47|1919,2447,342|Zahořany,1910,2459,289
+Okrouhlá|49|1414,2364,497
+Okrouhlá|71|2767,2528,383
+Okrouhlá|7|2062,488,462|Jesenice,2070,474,443
+Okrouhlá|2|1508,4732,585
+Okrouhlá Radouň|19|1240,3017,535
+Okřesaneč|27|1852,3476,297
+Okřešice|63|1259,3852,515
+Okřínek|35|2164,3192,190|Srbce,2168,3210,200
+Okříšky|63|1245,3770,476
+Olbramice|37|1613,5001,393
+Olbramice|39|1790,6089,315|Janovice,1781,6106,278
+Olbramkostel|68|922,3950,366
+Olbramov|59|1843,867,566|Kořen,1852,843,536|Zádub,1857,898,549
+Olbramovice|68|985,4402,197
+Olbramovice|0|1667,2639,425|Babice,1650,2588,499|Dvůr Semtín,1686,2652,413|Kochnov,1656,2656,529|Křešice,1659,2611,502|Mokřany,1670,2664,444|Olbramovice Městečko,1667,2639,425|Olbramovice Ves,1673,2638,423|Podolí,1672,2613,437|Radotín,1654,2593,483|Semtín,1669,2658,447|Semtínek,1678,2652,412|Slavkov,1677,2601,416|Tomice II,1688,2668,396|Veselka,1663,2627,447|Zahradnice,1687,2638,440
+Oldřichov|50|1497,5539,222
+Oldřichov|62|1559,2754,508
+Oldřichov v Hájích|28|2850,3084,399|Filipka,2860,3099,457
+Oldřichovice|67|1182,5561,267
+Oldřiš|58|1727,4194,575
+Oldřišov|38|1991,5961,284
+Oleksovice|68|902,4248,206
+Olešenka|13|1549,3766,525
+Oleška|46|1972,2917,372|Brník,1983,2907,388|Bulánka,1988,2936,396|Krymlov,1956,2928,439|Králka,1988,2929,391
+Oleško|29|2481,2196,164
+Olešnice|55|2545,3119,292|Pohoří,2554,3127,371
+Olešnice|72|841,2705,498|Buková,824,2723,506|Lhotka,861,2695,465
+Olešnice|15|2140,3448,219|Levín,2134,3430,228
+Olešnice|54|2144,4148,274|Hoděčín,2163,4161,287
+Olešnice|2|1558,4422,555
+Olešnice v Orlických horách|54|2373,4310,608
+Olešná|13|1682,3548,543
+Olešná|1|1780,1810,489
+Olešná|41|1446,3264,525|Chválov,1434,3262,546|Plevnice,1437,3290,559|Řemenov,1427,3270,562
+Olešná|49|1346,2310,424
+Olešná|52|2128,1696,355
+Olešník|72|1107,2364,418|Chlumec,1117,2411,470|Nová Ves,1137,2384,513
+Olomouc|37|1594,5251,228|Bělidla,1598,5283,216|Chomoutov,1638,5232,218|Chválkovice,1611,5287,216|Droždín,1616,5333,265|Hejčín,1605,5240,217|Hodolany,1593,5285,217|Holice,1573,5296,220|Klášterní Hradisko,1608,5263,215|Lazce,1603,5252,214|Lošov,1621,5364,327|Nedvězí,1558,5210,248|Nemilany,1557,5249,211|Neředín,1591,5220,241|Nová Ulice,1580,5233,241|Nové Sady,1574,5258,210|Nový Svět,1580,5275,211|Pavlovičky,1605,5279,216|Povel,1578,5244,214|Radíkov,1637,5364,361|Slavonín,1569,5235,218|Svatý Kopeček,1630,5339,386|Topolany,1586,5179,241|Týneček,1623,5295,218|Černovír,1615,5258,214|Řepčín,1608,5234,217
+Olomučany|2|1331,4672,365
+Olovnice|33|2235,2240,198
+Oloví|56|2251,559,475|Hory,2255,561,499|Nové Domy,2242,581,619|Studenec,2256,547,524
+Olšany|24|1401,1627,519
+Olšany|66|1248,4866,416
+Olšany|18|1186,3566,626
+Olšany|74|1965,4859,323|Klášterec,1954,4866,322
+Olšany u Prostějova|48|1536,5165,217|Hablov,1530,5181,213
+Olšovec|50|1590,5717,304|Boňkov,1606,5682,410
+Olšovice|45|1057,2236,441|Hláska,1069,2241,436
+Olší|18|1155,3373,619
+Olší|4|1421,4290,534|Klokočí,1416,4306,509|Litava,1409,4310,502|Rakové,1425,4319,456
+Omice|4|1170,4452,388
+Omlenice|73|726,2444,677|Blažkov,741,2450,639|Omlenička,736,2441,673|Stradov,734,2469,581|Výnězda,737,2428,743
+Ondratice|48|1363,5064,274
+Ondřejov|46|1905,2784,478|Turkovice,1903,2754,414|Třemblat,1929,2763,451
+Ondřejov|41|1393,3178,570
+Onomyšl|27|1899,3124,447|Budy,1878,3116,495|Křečovice,1908,3111,438|Miletín,1916,3128,454|Rozkoš,1916,3140,454
+Onšov|41|1578,3136,454|Chlovy,1590,3143,508|Těškovice,1588,3131,500
+Onšov|68|905,3834,438
+Opatov|58|1825,4505,440
+Opatov|63|1224,3662,582
+Opatov|18|1431,3394,661
+Opatovec|58|1805,4480,448
+Opatovice|50|1499,5739,303
+Opatovice|4|1075,4641,186
+Opatovice I|27|1855,3248,410
+Opatovice nad Labem|40|2145,3790,227|Pohřebačka,2160,3784,228
+Opava|38|1944,5909,253|Jaktař,1949,5869,271|Kateřinky,1944,5909,253|Komárov,1914,5969,247|Komárovské Chaloupky,1880,5966,374|Kylešovice,1917,5913,255|Malé Hoštice,1938,5944,252|Milostovice,1951,5832,291|Město,1939,5903,264|Podvihov,1876,5975,403|Pusté Jakartice,1967,5949,295|Předměstí,1941,5892,272|Suché Lazce,1901,5986,279|Vlaštovičky,1964,5824,308|Vávrovice,1977,5861,263|Zlatníky,1942,5830,280
+Opařany|62|1397,2481,469|Hodušín,1434,2473,522|Nové Dvory,1426,2499,490|Oltyně,1424,2522,483|Olší,1436,2509,490|Podboří,1410,2466,460|Skrýchov u Opařan,1424,2483,500
+Oplany|46|1924,2867,364
+Oplocany|50|1410,5260,201
+Oplot|42|1580,1274,412
+Opolany|35|2131,3217,195|Kanín,2124,3201,193|Opolánky,2133,3242,198|Oškobrh,2142,3243,212
+Oponešice|63|1038,3652,489
+Opočnice|35|2172,3258,220
+Opočno|30|2311,1735,253
+Opočno|54|2267,4115,307|Dobříkovec,2253,4103,278|Čánka,2260,4087,265
+Oprostovice|50|1470,5620,293
+Orel|9|1919,3839,275|Tři Bubny,1932,3853,302
+Orlické Podhůří|70|2009,4338,407|Dobrá Voda,2003,4351,433|Kaliště,2009,4311,434|Perná,2003,4313,337|Rozsocha,2020,4334,455|Rviště,2009,4338,407|Říčky,1990,4357,427
+Orlické Záhoří|54|2279,4475,680
+Orličky|70|2032,4681,628
+Orlovice|66|1239,5094,320
+Orlová|22|1845,6430,230|Lazy,1823,6426,284|Lutyně,1868,6426,264|Město,1845,6430,230|Poruba,1850,6414,241
+Orlík nad Vltavou|49|1511,2165,397|Staré Sedlo,1505,2167,426
+Oráčov|52|2112,1549,392|Klečetné,2088,1562,441
+Osek|1|1820,1859,417
+Osek|49|1443,2300,454
+Osek|53|1778,1591,403|Vitinka,1787,1567,459
+Osek|57|1318,1963,453|Jemnice,1314,1991,474|Malá Turná,1330,1965,443|Petrovice,1322,1981,429|Rohozná,1303,1969,448
+Osek|60|2623,1686,334|Dlouhá Louka,2645,1650,813|Hrad Osek,2629,1673,440
+Osek|20|2464,3160,267
+Osek nad Bečvou|50|1511,5528,226
+Oselce|42|1437,1673,598|Kotouň,1451,1679,518|Nová Ves,1422,1696,580
+Osečany|51|1698,2438,359|Paseky,1699,2467,468|Velběhy,1713,2455,372
+Oseček|35|2102,3149,191
+Osečnice|54|2257,4307,545|Lomy,2271,4317,648|Proloh,2248,4304,538|Sekyrka,2264,4295,547
+Osečná|28|2695,2921,374|Chrastná,2703,2892,350|Druzcov,2723,2929,448|Kotel,2685,2946,437|Lázně Kundratice,2696,2915,367|Vlachové,2667,2923,428|Zábrdí,2672,2929,397
+Osice|15|2143,3686,266|Polizy,2151,3694,259|Trávník,2154,3682,265
+Osiky|4|1456,4422,572
+Osičky|15|2144,3676,265
+Oskava|74|1895,5132,340|Bedřichov,1931,5155,451|Mostkov,1881,5128,317|Třemešek,1918,5123,491
+Oskořínek|35|2240,3084,194
+Oslavany|4|1123,4337,219|Padochov,1134,4353,291
+Oslavice|75|1341,3991,485
+Oslavička|75|1315,3967,509
+Oslnovice|68|932,3687,440
+Oslov|49|1399,2212,419|Svatá Anna,1417,2188,354|Tukleky,1384,2201,414
+Osoblaha|5|2275,5715,235
+Osov|1|1844,2084,365|Osovec,1850,2091,346
+Osová Bítýška|75|1325,4168,524|Osová,1329,4196,506
+Osové|75|1325,4015,492
+Ostašov|63|1156,3918,515
+Ostopovice|4|1161,4545,239
+Ostrata|67|1271,5767,321
+Ostrava|39|1832,6258,225|Antošovice,1903,6311,201|Bartovice,1792,6347,271|Bělský Les,1780,6249,248|Dubina,1775,6254,245|Heřmanice,1859,6323,217|Hošťálkovice,1848,6214,250|Hrabová,1770,6287,235|Hrabůvka,1787,6253,237|Hrušov,1867,6288,202|Hulváky,1824,6245,227|Koblov,1873,6283,208|Krásné Pole,1850,6128,313|Kunčice,1801,6288,219|Kunčičky,1811,6301,220|Lhotka,1859,6229,217|Mariánské Hory,1832,6258,225|Martinov,1857,6178,235|Michálkovice,1838,6351,229|Moravská Ostrava,1835,6282,213|Muglinov,1852,6305,242|Nová Bělá,1752,6257,264|Nová Ves,1829,6227,206|Petřkovice,1873,6255,235|Plesná,1858,6153,262|Polanka nad Odrou,1788,6165,243|Poruba,1846,6160,271|Proskovice,1753,6199,235|Pustkovec,1841,6167,244|Přívoz,1857,6264,205|Radvanice,1814,6344,235|Slezská Ostrava,1845,6295,212|Stará Bělá,1768,6229,261|Svinov,1818,6194,231|Třebovice,1833,6193,228|Vítkovice,1806,6264,231|Výškovice,1779,6220,247|Zábřeh,1806,6241,231
+Ostravice|12|1535,6392,438
+Ostrolovský Újezd|72|881,2601,477
+Ostroměř|20|2372,3549,263|Domoslavice,2359,3556,271|Nové Smrkovice,2360,3542,263|Sylvárův Újezd,2351,3548,265
+Ostrov|13|1693,3301,415
+Ostrov|21|2306,939,404|Arnoldov,2347,949,633|Dolní Žďár,2322,946,442|Hanušov,2347,970,650|Hluboký,2325,906,446|Horní Žďár,2338,939,505|Kfely,2312,918,414|Květnová,2327,978,450|Liticov,2302,971,398|Maroltov,2339,981,494|Mořičov,2297,987,462|Vykmanov,2335,959,478
+Ostrov|9|1973,4030,264
+Ostrov|51|1611,2014,501
+Ostrov|0|1665,2851,377
+Ostrov|70|1930,4541,401
+Ostrov nad Oslavou|75|1487,3990,515|Suky,1475,4012,569
+Ostrov u Bezdružic|44|1900,1042,514|Krsov,1893,1059,531|Pláň,1907,1078,559
+Ostrov u Macochy|2|1382,4763,502
+Ostrovačice|4|1211,4409,333
+Ostrovec|49|1421,2117,391|Dolní Ostrovec,1421,2117,391|Dědovice,1395,2166,399|Horní Ostrovec,1425,2117,411
+Ostrovec-Lhotka|53|1907,1727,403|Lhotka,1907,1727,403|Ostrovec,1918,1726,393
+Ostrovánky|14|1043,5080,305
+Ostrožská Lhota|64|976,5468,200
+Ostrožská Nová Ves|64|1004,5436,181|Chylice,997,5429,177
+Ostružno|20|2443,3290,285
+Ostružná|17|2185,5052,712|Petříkov,2204,5042,806|Ramzová,2197,5065,744
+Ostrá|35|2180,2893,177|Šnepov,2182,2923,178
+Ostředek|0|1835,2832,445|Bělčice,1843,2809,441|Mžižovice,1834,2822,456|Třemošnice,1818,2867,401|Vráž,1855,2799,411
+Ostřetice|24|1422,1347,417|Makalovy,1436,1341,396
+Ostřetín|40|2045,4030,256|Vysoká u Holic,2026,4056,276
+Ostřešany|40|1993,3805,253
+Osvračín|10|1513,1047,376|Dohalice,1494,1063,421|Mimov,1502,1058,388
+Osvětimany|64|1056,5250,266
+Osík|58|1844,4285,365
+Osíčko|26|1431,5752,356
+Otaslavice|48|1388,5071,252
+Otice|38|1917,5870,262
+Otinoves|48|1421,4872,575
+Otmarov|4|1101,4673,188
+Otmíče|1|1869,1947,314
+Otnice|66|1086,4814,212
+Otov|10|1486,842,408
+Otovice|36|2557,4388,358
+Otovice|21|2255,872,410
+Otradov|9|1793,4044,501
+Otrokovice|67|1210,5531,190|Kvítkovice,1197,5544,195
+Otročiněves|1|1980,1979,312
+Otročín|21|2032,892,627|Brť,2043,891,646|Měchov,2053,879,655|Poseč,2031,921,647|Tisová,2040,850,717
+Otvice|8|2481,1451,323
+Otvovice|23|2212,2273,206
+Otín|18|1266,3570,626
+Otín|75|1363,3907,511|Geršov,1367,3883,548|Pohořílky,1351,3899,535
+Otěšice|42|1544,1220,395
+Ouběnice|51|1718,2160,395|Ostrov,1721,2147,405
+Oucmanice|70|1989,4282,379
+Oudoleň|13|1659,3756,540
+Ovesná Lhota|13|1723,3384,543
+Ovesné Kladruby|7|1953,779,722
+Ovčáry|25|2063,3240,209
+Ovčáry|33|2253,2614,171
+Oznice|65|1432,5917,390
+Očelice|54|2240,4067,272|Městec,2244,4050,260
+Očihov|30|2199,1460,293|Očihovec,2190,1474,305
+Ořech|47|2020,2297,371
+Ořechov|75|1350,4139,556|Ronov,1349,4132,559
+Ořechov|4|1111,4523,296
+Ořechov|64|1031,5301,248
+Ořechov|18|1200,3532,639
+Ošelín|59|1772,856,481|Dolní Plezom,1762,839,518|Horní Plezom,1766,826,551|Lobzy,1753,860,463|Plezom,1768,836,546
+Paběnice|27|1842,3302,387
+Pacetluky|26|1379,5566,277
+Paceřice|28|2619,3114,336|Husa,2623,3101,371
+Pacov|41|1471,3002,560|Bedřichov,1475,2960,570|Jetřichovec,1502,2976,551|Roučkovice,1477,3040,548|Velká Rovná,1475,2936,596|Zhoř,1495,2942,567
+Palkovice|12|1635,6315,322|Myslík,1618,6271,417
+Palonín|74|1729,4953,271
+Pamětice|2|1549,4644,462
+Panenská Rozsíčka|18|1253,3515,613
+Panenské Břežany|46|2214,2440,251
+Panenský Týnec|30|2295,1917,364
+Panoší Újezd|52|2036,1717,426
+Panské Dubenky|18|1220,3266,630
+Paračov|57|1201,1995,486
+Pardubice|40|2035,3774,224|Bílé Předměstí,2040,3791,221|Cihelna,2052,3772,219|Doubravice,2066,3746,219|Dražkovice,2001,3772,232|Drozdice,2016,3819,232|Hostovice,2002,3868,241|Lány na Důlku,2040,3676,220|Mnětice,2012,3833,228|Nemošice,2012,3796,226|Nové Jesenčany,2018,3767,222|Ohrazenice,2063,3757,220|Opočínek,2038,3655,226|Pardubice-Staré Město,2039,3780,226|Pardubičky,2025,3791,231|Polabiny,2050,3763,221|Popkovice,2021,3726,223|Rosice,2043,3733,217|Semtín,2063,3728,221|Staročernsko,2033,3840,224|Staré Čívice,2015,3689,227|Studánka,2044,3809,222|Svítkov,2028,3735,222|Trnová,2056,3758,219|Zelené Předměstí,2035,3774,224|Zámek,2041,3777,224|Černá za Bory,2024,3833,231|Žižín,2019,3847,230
+Partutovice|50|1631,5708,535
+Paršovice|50|1501,5709,319
+Paseka|37|1796,5223,277|Karlov,1817,5249,566|Pasecký Žleb,1805,5257,379
+Paseky|49|1252,2255,462|Nuzov,1238,2250,439
+Paseky nad Jizerou|55|2724,3401,667
+Pasečnice|10|1394,895,514|Nová Pasečnice,1397,893,522|Stará Pasečnice,1394,895,514
+Paskov|12|1732,6290,254|Oprechtice,1726,6266,271
+Pasohlávky|4|903,4544,176
+Pastuchovice|44|2069,1382,478
+Pastviny|70|2095,4565,493
+Patokryje|32|2500,1705,224
+Pavlice|68|971,3899,409
+Pavlov|18|1243,3557,660|Bezděkov,1250,3530,620|Stajiště,1259,3534,632
+Pavlov|23|2096,2167,390
+Pavlov|41|1399,3244,529
+Pavlov|75|1451,3914,574|Starý Telečkov,1459,3897,616
+Pavlov|6|874,4672,233
+Pavlov|74|1743,4879,350|Radnice,1725,4875,346|Veselí,1730,4847,429
+Pavlov|13|1699,3333,464
+Pavlovice|0|1715,2933,400
+Pavlovice u Kojetína|48|1302,5213,251|Unčice,1299,5207,252
+Pavlovice u Přerova|50|1469,5548,273
+Pavlíkov|52|2056,1736,465|Chlum,2068,1774,416|Ryšín,2069,1786,354|Skřivaň,2023,1763,397|Tytry,2030,1736,399
+Pavlínov|75|1348,3878,548
+Pazderna|12|1704,6434,314
+Pačejov|24|1373,1633,546|Pačejov-nádraží,1388,1625,533|Strážovice,1382,1600,544|Týřovice,1366,1620,581|Velešice,1367,1628,542
+Pačlavice|26|1260,5169,259|Lhota,1244,5154,285|Pornice,1250,5182,265
+Pařezov|10|1469,839,426|Nový Pařezov,1469,839,426|Starý Pařezov,1472,840,417
+Pašinka|25|1996,3186,265
+Pašovice|64|1080,5644,234
+Pchery|23|2194,2118,307|Humny,2190,2112,337
+Pec|10|1399,831,506
+Pec pod Sněžkou|61|2693,3733,799|Velká Úpa,2690,3768,722
+Pecka|20|2480,3608,417|Arnoštov,2462,3603,476|Bukovina u Pecky,2455,3610,494|Bělá u Pecky,2474,3582,352|Horní Javoří,2467,3595,483|Kal,2464,3635,450|Staňkov,2485,3632,443|Vidonice,2477,3647,454
+Pelechy|10|1389,914,576
+Pelhřimov|41|1431,3223,498|Benátky,1345,3249,593|Bitětice,1466,3149,587|Chvojnov,1459,3277,569|Hodějovice,1465,3206,512|Houserovka,1356,3239,563|Janovice,1330,3253,626|Jelcovy Lhotky,1451,3317,581|Kocourovy Lhotky,1456,3318,588|Lešov,1385,3299,609|Lipice,1456,3158,547|Myslotín,1403,3199,556|Nemojov,1400,3272,568|Ostrovec,1334,3260,610|Pejškov,1450,3142,557|Pobistrýce,1477,3234,483|Radětín,1452,3227,514|Radňov,1384,3273,610|Rybníček,1464,3299,563|Skrýšov,1410,3241,532|Služátky,1456,3253,518|Starý Pelhřimov,1436,3197,575|Strměchy,1446,3306,594|Vlásenice,1420,3165,531|Vlásenice-Drbohlavy,1348,3181,600|Útěchovičky,1468,3286,597|Čakovice,1456,3177,512
+Pernarec|44|1840,1103,475|Březí,1842,1133,462|Krukanice,1844,1093,479|Málkovice,1854,1111,493|Něšov,1883,1107,575|Skupeč,1872,1110,515
+Pernink|21|2366,784,840|Bludná,2400,814,1026|Rybná,2363,804,879
+Perná|6|852,4624,224
+Pernštejnské Jestřabí|4|1406,4326,481|Husle,1394,4334,480|Jilmoví,1394,4324,470|Maňová,1415,4333,423
+Pertoltice|28|2979,3075,278|Dolní Pertoltice,2979,3075,278|Horní Pertoltice,2982,3086,305
+Pertoltice|27|1755,3182,453|Budkovice,1762,3169,440|Chlístovice,1756,3210,498|Laziště,1739,3158,409|Machovice,1754,3199,506|Milanovice,1760,3191,463
+Pertoltice pod Ralskem|71|2680,2719,288
+Peruc|30|2342,1960,345|Chrastín,2369,1979,280|Hřivčice,2333,1916,326|Pátek,2381,1938,178|Radonice nad Ohří,2380,1919,173|Stradonice,2374,1961,205|Telce,2310,1972,326|Černochov,2353,2029,300
+Perálec|9|1827,4080,469|Kutřín,1821,4062,449
+Perštejn|8|2382,1110,368|Lužný,2369,1115,314|Ondřejov,2385,1088,561|Rájov,2395,1097,580|Vykmanov,2400,1068,688|Údolíčko,2400,1116,492|Černýš,2369,1125,343
+Pesvice|8|2463,1485,336
+Petkovy|31|2413,3077,260|Čížovky,2402,3077,247
+Petrohrad|30|2128,1446,368|Bílenec,2136,1464,358|Černčice,2141,1433,342
+Petroupim|0|1808,2753,355|Petroupec,1811,2758,363|Sembratec,1812,2773,411
+Petrov|47|1886,2434,335|Bohuliby,1883,2459,336|Chlomek,1884,2414,317
+Petrov|14|882,5278,170
+Petrov|2|1534,4490,525
+Petrov nad Desnou|74|2005,5044,379|Terezín,2016,5039,379
+Petrovice|69|2789,1976,547|Krásný Les,2768,1935,625
+Petrovice|52|2067,1639,388
+Petrovice|5|2239,5448,477
+Petrovice|15|2290,3598,261|Kanice,2298,3578,248
+Petrovice|51|1554,2337,453|Brod,1556,2396,509|Kojetín,1543,2346,453|Krchov,1555,2320,487|Kuní,1571,2317,496|Kuníček,1563,2319,504|Mašov,1533,2341,499|Mezihoří,1594,2327,446|Obděnice,1551,2376,500|Ohrada,1546,2375,527|Porešín,1538,2365,530|Radešice,1552,2398,521|Radešín,1568,2295,481|Skoupý,1578,2346,470|Týnčany,1583,2332,473|Vilasova Lhota,1557,2354,447|Zahrádka,1554,2300,481|Žemličkova Lhota,1564,2369,463
+Petrovice|70|1988,4542,430
+Petrovice|2|1412,4700,542
+Petrovice|68|1007,4292,257
+Petrovice|63|1241,3788,443
+Petrovice I|27|1811,3297,435|Hološiny,1831,3332,384|Michalovice,1787,3291,523|Senetín,1820,3318,403|Újezdec,1828,3298,405
+Petrovice II|27|1810,3063,422|Boštice,1825,3065,462|Losiny,1798,3056,413|Nové Nespeřice,1830,3067,473|Stará Huť,1827,3087,470|Staré Nespeřice,1833,3079,480|Tlučeň,1816,3070,408
+Petrovice u Karviné|22|1896,6548,225|Dolní Marklovice,1892,6569,225|Prstná,1915,6548,235|Závada,1899,6489,210
+Petrovice u Sušice|24|1219,1441,579|Břetětice,1251,1462,634|Chamutice,1210,1457,615|Dolní Kochánov,1202,1384,822|Františkova Ves,1223,1467,532|Jiřičná,1206,1445,568|Kojšice,1203,1452,580|Maršovice,1241,1435,667|Nová Víska,1210,1432,656|Pařezí,1214,1414,643|Posobice,1228,1448,552|Rovná,1210,1398,700|Strunkov,1229,1438,609|Svojšice,1244,1453,585|Trsice,1218,1458,548|Vojetice,1219,1434,559|Částkov,1238,1451,602|Žikov,1232,1457,574
+Petrovičky|20|2299,3607,271
+Petráveč|75|1327,4041,486
+Petrůvka|67|1105,5810,483
+Petrůvky|63|1159,3902,502
+Petřvald|22|1831,6389,251
+Petřvald|34|1723,6134,227|Petřvald 1-Petřvald,1709,6157,249|Petřvald 2-Petřvaldík,1723,6134,227
+Petříkov|72|847,2755,467|Těšínov,862,2739,468
+Petříkov|46|1925,2617,443|Radimovice,1936,2620,479
+Peč|19|1058,3392,486|Lidéřovice,1066,3370,510|Urbaneč,1054,3416,468
+Pečice|51|1600,2105,504|Drsník,1627,2101,493|Pečičky,1616,2105,477
+Pečky|25|2090,3030,199|Velké Chvalovice,2099,3013,191
+Peřimov|55|2619,3444,395
+Pikárec|75|1432,4122,545
+Pila|21|2180,926,538
+Pilníkov|61|2532,3820,363
+Pitín|64|1038,5851,334
+Pivkovice|57|1177,2070,516|Chrást,1176,2058,541
+Pivín|48|1385,5185,217
+Pičín|51|1745,2058,473
+Pištín|72|1046,2335,397|Pašice,1061,2333,393|Zálužice,1042,2388,385|Češnovice,1033,2362,388
+Plandry|18|1420,3538,519
+Planá|72|944,2453,399
+Planá|59|1868,744,512|Křínov,1854,816,549|Kříženec,1880,780,617|Otín,1857,795,572|Pavlovice,1809,785,507|Svahy,1825,821,542|Týnec,1850,769,574|Vysoké Sedliště,1832,770,571|Vížka,1814,816,512|Zliv,1830,804,539
+Planá nad Lužnicí|62|1354,2701,395|Lhota Samoty,1360,2684,423|Strkov,1338,2726,404
+Plasy|44|1934,1390,331|Babina,1936,1430,409|Horní Hradiště,1956,1373,438|Lomnička,1917,1307,467|Nebřeziny,1922,1414,323|Žebnice,1956,1394,436
+Plav|72|901,2488,405
+Plaveč|68|929,4080,242
+Plavsko|19|1085,2904,466
+Plavy|16|2703,3317,401|Haratice,2703,3323,410
+Plazy|31|2414,2975,223|Valy,2427,2974,219
+Plaňany|25|2050,3029,219|Blinka,2039,3061,226|Hradenín,2030,3042,248|Poboří,2024,3049,253
+Plch|40|2129,3703,228
+Plchov|23|2255,1987,269
+Plchovice|70|2045,4181,273|Smetana,2052,4177,270
+Plenkovice|68|919,4002,314
+Plesná|7|2221,347,506|Lomnička,2223,381,491|Smrčina,2232,370,515|Vackov,2235,381,534
+Pletený Újezd|23|2109,2116,410
+Pleše|19|1196,2821,493
+Plešnice|44|1774,1177,386
+Ploskovice|29|2560,2198,238|Maškovice,2559,2186,277|Starý Mlýnec,2587,2219,279|Těchobuzice,2569,2201,244|Vinné,2585,2207,263
+Pluhův Žďár|19|1224,2893,482|Jižná,1246,2896,490|Klenov,1199,2889,466|Mostečný,1237,2922,511|Plasná,1184,2890,465|Pohoří,1208,2877,472|Samosoly,1232,2870,484|Červená Lhota,1248,2885,492
+Plumlov|48|1466,5015,310|Hamry,1472,4968,320|Soběsuky,1461,4996,292|Žárovice,1461,4985,307
+Plužná|31|2474,2804,302
+Plzeň|43|1747,1378,320|Bolevec,1779,1376,366|Božkov,1737,1438,359|Bukovec,1770,1440,332|Dolní Vlkýš,1784,1286,372|Doubravka,1756,1420,328|Doudlevce,1723,1375,353|Hradiště,1709,1396,316|Jižní Předměstí,1735,1372,345|Koterov,1715,1433,348|Křimice,1758,1306,321|Lhota,1690,1321,326|Litice,1714,1347,319|Lobzy,1744,1416,363|Malesice,1771,1298,320|Nová Hospoda,1731,1310,360|Radobyčice,1700,1395,338|Radčice,1762,1326,317|Severní Předměstí,1769,1367,366|Skvrňany,1742,1327,346|Valcha,1714,1331,368|Vnitřní Město,1747,1378,320|Východní Předměstí,1740,1392,329|Újezd,1758,1436,344|Černice,1691,1425,380|Červený Hrádek,1758,1459,378
+Plánice|24|1390,1471,557|Bližanovy,1425,1504,498|Kvasetice,1403,1495,585|Křížovice,1361,1441,577|Lovčice,1412,1512,514|Mlynářovice,1430,1456,518|Nová Plánice,1371,1448,579|Pohoří,1418,1530,621|Vracov,1390,1436,557|Zbyslav,1417,1426,581|Zdebořice,1365,1413,685|Štipoklasy,1401,1536,607
+Pláně|44|1950,1308,524|Korýtka,1943,1323,490|Ondřejov,1967,1339,425|Vrážné,1950,1332,475
+Plískov|53|1843,1735,465
+Pnětluky|30|2250,1704,344|Konětopy,2267,1730,288
+Poběžovice|10|1510,803,437|Ohnišťovice,1503,844,401|Sedlec,1535,825,455|Sezemín,1500,738,556|Zámělíč,1512,832,410|Šibanov,1510,723,592|Šitboř,1498,792,480
+Poběžovice u Holic|40|2098,4001,322
+Poběžovice u Přelouče|40|1991,3582,250
+Pochvalov|52|2227,1794,389
+Pocinovice|10|1343,1133,450|Orlovice,1331,1091,595
+Podbořanský Rohozec|30|2216,1263,501|Bukovina,2219,1222,597
+Podbořany|30|2229,1412,326|Buškovice,2225,1372,340|Dolánky,2256,1436,282|Hlubany,2229,1397,331|Kaštice,2264,1428,278|Kněžice,2289,1430,247|Letov,2234,1444,344|Mory,2280,1414,252|Neprobylice,2272,1448,261|Oploty,2281,1440,253|Pšov,2254,1458,320|Sýrovice,2261,1468,294|Valov,2202,1419,335
+Podbrdy|1|1863,2127,349
+Podbřezí|54|2260,4215,325|Chábory,2268,4195,317|Lhota Netřeba,2269,4223,375
+Podbřežice|66|1212,4928,256
+Podhorní Újezd a Vojice|20|2389,3521,318|Podhorní Újezd,2389,3521,318|Vojice,2391,3510,295
+Podhořany u Ronova|9|1936,3537,308|Bílý Kámen,1930,3548,379|Nový Dvůr,1942,3549,373
+Podhradní Lhota|26|1421,5795,382
+Podhradí|67|1140,5774,346
+Podhradí|7|2255,202,562
+Podhradí|20|2418,3311,366|Hlásná Lhota,2429,3298,284|Vokšice,2427,3323,279|Čejkovice,2419,3347,269|Šlikova Ves,2413,3328,298
+Podhradí nad Dyjí|68|900,3686,358
+Podivice|66|1366,5011,355
+Podivín|6|826,4848,169
+Podkopná Lhota|67|1306,5831,407
+Podlesí|70|2017,4281,400|Němčí,2017,4281,400|Olešná,2016,4294,398|Turov,2024,4277,400
+Podlesí|51|1690,1982,501
+Podlešín|23|2221,2160,224
+Podluhy|1|1816,1914,400
+Podmoklany|13|1722,3768,459|Branišov,1715,3759,480|Hudeč,1728,3786,540
+Podmokly|53|1943,1704,394
+Podmokly|24|1230,1578,508
+Podmoky|35|2191,3232,211
+Podmoky|13|1830,3439,342
+Podmolí|68|851,3940,402
+Podmyče|68|888,3782,442
+Podolanka|46|2159,2601,229
+Podolí|4|1190,4721,245
+Podolí|50|1445,5530,258
+Podolí|75|1484,4080,538
+Podolí|65|1430,5857,437
+Podolí|64|1041,5529,200
+Podolí I|49|1361,2312,458|Podolsko,1361,2279,370|Rastory,1354,2324,458
+Podomí|66|1345,4833,529
+Podsedice|29|2472,1948,283|Chrášťany,2477,1928,343|Děkovka,2490,1929,440|Obřice,2479,1953,332|Pnětluky,2484,1940,336
+Podveky|27|1825,2994,471|Ježovice,1830,2988,469|Zalíbená,1821,2981,438|Útěchvosty,1831,2971,444
+Poděbrady|35|2142,3119,194|Kluk,2131,3110,188|Poděbrady I,2142,3119,194|Poděbrady II,2151,3113,189|Poděbrady III,2149,3131,190|Poděbrady IV,2156,3107,187|Poděbrady V,2156,3123,188|Polabec,2143,3103,187|Přední Lhota,2135,3092,188|Velké Zboží,2162,3102,187
+Poděvousy|10|1528,1131,449
+Poděšín|75|1508,3801,560
+Podůlšany|40|2129,3738,229
+Podůlší|20|2469,3340,336
+Pohled|13|1604,3648,433|Simtany,1603,3667,436
+Pohledy|58|1695,4560,519|Horní Hynčina,1668,4538,433
+Pohleď|13|1659,3452,456
+Pohnánec|62|1474,2803,581
+Pohnání|62|1477,2811,628
+Pohorovice|57|1189,2135,419|Kloub,1189,2141,413
+Pohorská Ves|73|670,2648,754|Janova Ves,635,2570,702|Lužnice,683,2642,791|Pohoří na Šumavě,604,2696,913
+Pohořelice|67|1177,5538,257
+Pohořelice|4|981,4524,183|Nová Ves,939,4527,182|Smolín,1008,4538,185
+Pohoří|47|1900,2525,406|Chotouň,1901,2513,368|Skalsko,1893,2540,458
+Pohoří|54|2292,4099,265
+Pojbuky|62|1496,2897,625|Blatnice,1513,2899,591|Dolní Světlá,1485,2899,586|Zadní Lomná,1481,2914,576
+Pokojov|75|1482,3907,564
+Pokojovice|63|1220,3742,510
+Pokřikov|9|1797,3988,494
+Polepy|25|2005,3206,217
+Polepy|29|2506,2264,161|Encovany,2529,2249,221|Hrušovany,2520,2280,196|Libínky,2530,2285,270|Okna,2505,2240,153|Třebutičky,2541,2256,269
+Polerady|46|2201,2593,186
+Polerady|32|2444,1653,223
+Polesí|41|1293,3246,664
+Polevsko|71|2787,2533,522
+Poleň|24|1425,1177,442|Mlýnec,1413,1163,442|Poleňka,1433,1182,428|Pušperk,1433,1153,536|Zdeslav,1419,1161,454
+Polešovice|64|1034,5341,229
+Police|65|1457,5868,418
+Police|74|1815,4996,293
+Police|63|966,3630,453
+Police nad Metují|36|2537,4234,440|Hlavňov,2559,4252,509|Hony,2580,4238,546|Pěkov,2566,4229,511|Radešov,2526,4227,463|Velká Ledhuje,2539,4239,463
+Polička|58|1715,4265,560|Dolní Předměstí,1714,4258,569|Horní Předměstí,1719,4279,555|Lezník,1754,4266,534|Modřec,1687,4304,600|Polička-Město,1715,4265,560|Střítež,1747,4243,537
+Poličná|65|1468,5948,304
+Polkovice|50|1392,5259,200
+Polnička|75|1608,3916,589
+Polná|18|1487,3719,490|Hrbov,1506,3746,516|Janovice,1479,3784,566|Nové Dvory,1500,3678,498|Skrýšov,1496,3785,570
+Polná na Šumavě|73|799,2147,746|Květušín,783,2135,808|Olšina,780,2092,744|Otice,800,2089,742
+Polní Chrčice|25|2110,3297,228
+Polní Voděrady|25|1992,3095,308
+Polom|50|1575,5839,274
+Polom|54|2059,4307,494
+Polomí|48|1631,4949,458
+Polánka|42|1436,1556,584
+Polště|19|1106,2928,509
+Pomezí|58|1710,4317,594
+Pomezí nad Ohří|7|2086,284,445|Hraničná,2081,286,490
+Poniklá|55|2662,3463,499
+Ponědraž|19|1116,2702,428
+Ponědrážka|19|1137,2703,418
+Ponětovice|4|1152,4742,221
+Popelín|19|1214,3184,577|Horní Olešná,1220,3227,614
+Popice|6|927,4667,187
+Popovice|0|1695,2752,460|Kamenná Lhota,1699,2771,512|Kondratice,1687,2734,488|Mladovice,1708,2759,456|Pazderná Lhota,1683,2742,517|Věžníčky,1690,2765,505
+Popovice|64|1053,5527,263
+Popovice|4|1107,4616,191
+Popovičky|46|1963,2598,382|Chomutovice,1956,2600,404|Nebřenice,1944,2609,470
+Popůvky|4|1177,4488,287
+Popůvky|63|1159,4127,448
+Postoloprty|30|2360,1703,191|Březno,2357,1733,183|Dolejší Hůrky,2342,1627,222|Hradiště,2332,1639,198|Levonice,2338,1675,192|Malnice,2335,1716,198|Mradice,2331,1676,193|Rvenice,2372,1680,211|Seletice,2368,1668,214|Seménkovice,2370,1666,211|Skupice,2339,1695,195|Strkovice,2325,1652,196|Vrbka,2382,1699,226
+Postupice|0|1728,2777,424|Buchov,1689,2787,510|Dobříčkov,1753,2757,464|Holčovice,1701,2786,499|Jemniště,1743,2790,440|Lhota Veselka,1725,2806,418|Lísek,1740,2780,436|Milovanice,1714,2790,455|Miroslav,1705,2717,520|Mokliny,1733,2758,486|Nová Ves,1716,2741,464|Pozov,1729,2742,501|Roubíčkova Lhota,1743,2766,477|Sušice,1748,2782,451|Vrbětín,1705,2707,527|Čelivo,1693,2803,471
+Postřekov|10|1458,807,463|Mlýnec,1461,803,467
+Postřelmov|74|1908,4912,287
+Postřelmůvek|74|1923,4879,324
+Postřižín|33|2233,2387,231
+Poteč|67|1154,6035,413
+Potvorov|44|2016,1399,527
+Potěhy|27|1869,3420,298
+Potštejn|54|2082,4309,314|Brná,2077,4325,348
+Potštát|50|1637,5652,500|Boškov,1626,5619,537|Kovářov,1649,5652,532|Kyžlířov,1639,5674,552|Lipná,1667,5692,531
+Potůčky|21|2428,736,706|Stráň,2427,742,716
+Poustka|7|2140,298,516|Ostroh,2131,283,500
+Pouzdřany|6|934,4625,175
+Povrly|69|2673,2160,149|Mírkov,2695,2114,367|Neštědice,2670,2147,158|Roztoky,2687,2181,157|Slavošov,2717,2103,443
+Pozdeň|23|2242,1944,286|Hřešice,2235,1922,300
+Pozděchov|65|1233,5955,488
+Pozlovice|67|1129,5769,300
+Pozořice|4|1210,4791,319
+Pozďatín|63|1236,4038,466
+Počaply|51|1539,1983,459|Stražiště,1550,2004,496
+Počedělice|30|2372,1888,174|Orasice,2385,1903,177|Volenice,2391,1931,173
+Počenice-Tetětice|26|1271,5248,309|Počenice,1270,5227,257|Tetětice,1271,5248,309
+Počepice|51|1596,2381,433|Oukřtalov,1586,2372,477|Rovina,1602,2404,427|Skuhrov,1591,2396,484|Vitín,1588,2363,498
+Počátky|41|1260,3240,617|Heřmaneč,1279,3264,651|Horní Vilímeč,1241,3258,636|Léskovec,1286,3280,677|Prostý,1230,3237,621|Vesce,1251,3238,625
+Počítky|75|1589,3972,605
+Poříčany|25|2108,2918,205
+Poříčí nad Sázavou|0|1839,2674,275|Hvozdec,1851,2648,294
+Poříčí u Litomyšle|58|1798,4194,434|Mladočov,1806,4199,466|Zrnětín,1791,4198,474
+Pošná|41|1459,3042,569|Nesvačily,1434,3059,596|Proseč,1443,3047,585|Zahrádka,1462,3068,525
+Poštovice|23|2313,2138,206
+Prace|4|1141,4765,248
+Pracejovice|57|1257,1849,415|Makarov,1245,1807,504
+Prachatice|45|1013,1998,578|Kahov,1020,1972,638|Libínské Sedlo,978,1989,856|Městská Lhotka,1033,2021,536|Oseky,1027,1958,639|Ostrov,1029,2009,542|Perlovice,985,1977,876|Podolí,1020,1966,660|Prachatice I,1013,1998,578|Prachatice II,1018,1998,585|Staré Prachatice,1026,2003,582|Stádla,1009,1951,812|Volovice,1005,1964,884
+Prachovice|9|1894,3629,454
+Prackovice nad Labem|29|2569,2032,181|Litochovice nad Labem,2557,2033,162
+Praha||2085,2418,202|Benice,2013,2605,287|Bohnice,2134,2414,268|Braník,2036,2413,200|Bubeneč,2101,2400,225|Běchovice,2081,2616,240|Břevnov,2086,2370,304|Březiněves,2165,2484,259|Chodov,2035,2506,296|Cholupice,1987,2449,315|Dejvice,2105,2377,292|Dolní Chabry,2143,2452,301|Dolní Měcholupy,2059,2559,263|Dolní Počernice,2086,2576,234|Dubeč,2062,2590,256|Hloubětín,2105,2540,227|Hlubočepy,2042,2396,216|Hodkovičky,2022,2403,193|Holešovice,2101,2436,206|Holyně,2029,2355,315|Horní Měcholupy,2044,2557,296|Horní Počernice,2115,2622,280|Hostavice,2091,2562,229|Hostivař,2049,2524,244|Hradčany,2090,2400,262|Hrdlořezy,2094,2510,212|Háje,2037,2524,291|Hájek u Uhříněvsi,2051,2628,272|Jinonice,2054,2364,321|Josefov,2090,2418,202|Kamýk,2011,2440,297|Karlín,2093,2458,193|Kbely,2132,2552,274|Klánovice,2095,2669,266|Kobylisy,2130,2455,298|Koloděje,2062,2638,269|Kolovraty,2012,2626,313|Komořany,1988,2409,224|Košíře,2067,2362,283|Královice,2038,2636,286|Krč,2041,2448,271|Kunratice,2016,2483,281|Kyje,2094,2543,247|Křeslice,2023,2563,280|Lahovice,1989,2395,192|Letňany,2138,2515,269|Lhotka,2022,2435,273|Libeň,2106,2477,195|Liboc,2091,2322,333|Libuš,2007,2461,297|Lipany,2000,2618,318|Lipence,1959,2367,230|Lochkov,2003,2354,318|Lysolaje,2125,2381,247|Malešice,2083,2499,250|Malá Chuchle,2026,2394,206|Malá Strana,2087,2407,199|Michle,2046,2453,269|Miškovice,2156,2542,244|Modřany,2010,2407,213|Motol,2071,2345,283|Nebušice,2111,2332,302|Nedvězí u Říčan,2018,2652,323|Nové Město,2076,2417,210|Nusle,2057,2442,252|Petrovice,2037,2558,287|Pitkovice,2021,2579,282|Podolí,2058,2421,202|Prosek,2119,2492,299|Písnice,1995,2468,301|Přední Kopanina,2117,2296,337|Radlice,2059,2388,258|Radotín,1978,2353,202|Ruzyně,2092,2300,368|Satalice,2125,2571,280|Sedlec,2134,2392,189|Slivenec,2020,2358,347|Smíchov,2075,2406,200|Sobín,2066,2267,354|Staré Město,2085,2418,202|Stodůlky,2049,2317,344|Strašnice,2065,2511,256|Střešovice,2092,2378,312|Střížkov,2131,2485,302|Suchdol,2142,2383,264|Točná,1972,2430,336|Troja,2118,2423,202|Třebonice,2046,2281,373|Třeboradice,2163,2524,236|Uhříněves,2034,2591,287|Veleslavín,2093,2354,308|Velká Chuchle,2009,2382,251|Vinohrady,2075,2438,255|Vinoř,2146,2581,244|Vokovice,2099,2344,313|Vršovice,2072,2473,230|Vysočany,2110,2500,205|Vyšehrad,2065,2418,224|Zadní Kopanina,2006,2312,332|Zbraslav,1975,2393,209|Zličín,2060,2290,378|Záběhlice,2058,2502,253|Újezd nad Lesy,2076,2659,269|Újezd u Průhonic,2014,2545,282|Čakovice,2153,2529,249|Černý Most,2106,2566,246|Čimice,2141,2428,291|Ďáblice,2146,2482,277|Řeporyje,2032,2312,312|Řepy,2071,2301,352|Šeberov,2013,2511,290|Štěrboholy,2072,2553,245|Žižkov,2081,2457,262
+Prakšice|64|1069,5633,234
+Prameny|7|2050,733,726
+Prasek|15|2239,3549,245
+Praskačka|15|2173,3743,235|Krásnice,2141,3725,229|Sedlice,2153,3729,241|Vlčkovice,2185,3754,241|Žižkovec,2149,3711,241
+Prasklice|26|1269,5187,247
+Praskolesy|1|1866,1933,304
+Pravice|68|843,4361,188
+Pravlov|4|1056,4488,194
+Pravonín|0|1636,2943,551|Buková,1615,2951,596|Karhule,1633,2900,446|Křížov,1643,2900,454|Lesáky,1628,2882,495|Tisek,1621,2956,549|Volavka,1634,2914,478
+Pravy|40|2132,3624,267
+Pravčice|26|1324,5495,200
+Pražmo|12|1609,6486,436
+Prlov|65|1248,5961,468
+Proboštov|60|2668,1836,246|Přítkov,2680,1830,330
+Probulov|49|1493,2145,460
+Prodašice|31|2350,3117,273
+Prokopov|68|998,3896,397
+Proruby|54|2071,4295,477
+Prosenice|50|1489,5484,216
+Prosenická Lhota|51|1690,2483,430|Břišejov,1705,2488,407|Klimětice,1684,2511,437|Luhy,1676,2488,451|Prosenice,1695,2483,450|Suchdol,1700,2496,434
+Prosetín|75|1526,4395,565|Brťoví,1531,4369,503|Čtyři Dvory,1523,4385,539
+Prosetín|9|1833,3958,418|Malinné,1825,3970,461|Mokrýšov,1829,3937,423
+Proseč|41|1601,3329,581
+Proseč|9|1806,4116,519|Martinice,1779,4104,641|Miřetín,1807,4052,495|Paseky,1784,4125,639|Podměstí,1811,4111,495|Záboří,1800,4111,541|Česká Rybná,1799,4075,505
+Proseč pod Ještědem|28|2702,3017,554|Domaslavice,2692,3009,399|Horka,2698,2989,463|Javorník,2695,2993,411|Padouchov,2712,3004,648
+Proseč pod Křemešníkem|41|1415,3295,610
+Prosečné|61|2562,3687,384
+Prosiměřice|68|903,4192,203
+Prostiboř|59|1654,899,431|Kopec,1658,912,431|Telice,1648,928,457
+Prostějov|48|1472,5112,227|Domamyslice,1468,5067,244|Krasice,1467,5083,237|Vrahovice,1481,5148,217|Čechovice,1466,5077,240|Čechůvky,1473,5162,213|Žešov,1437,5115,224
+Prostějovičky|48|1429,5003,375
+Prostřední Bečva|65|1436,6252,466
+Prostřední Poříčí|2|1572,4498,387
+Prosíčka|13|1724,3324,542|Dolní Prosíčka,1727,3322,516|Horní Prosíčka,1724,3324,542|Nezdín,1719,3335,546
+Protivanov|48|1484,4836,663
+Protivín|49|1199,2217,389|Chvaletice,1187,2178,406|Krč,1195,2249,415|Maletice,1236,2186,381|Milenovice,1174,2215,387|Myšenec,1223,2209,396|Selibov,1253,2193,387|Těšínov,1192,2275,438|Záboří,1170,2253,413
+Provodov|67|1160,5737,385
+Provodov-Šonov|36|2387,4108,296|Kleny,2395,4085,287|Provodov,2387,4108,296|Václavice,2392,4126,372|Šeřeč,2385,4089,284|Šonov u Nového Města nad Metují,2380,4117,288
+Provodovice|50|1451,5768,359
+Provodín|71|2618,2601,271|Srní u České Lípy,2636,2584,280
+Prusice|46|1968,2878,379
+Prusinovice|26|1379,5587,263
+Prusy-Boškůvky|66|1253,5059,267|Boškůvky,1259,5073,261|Moravské Prusy,1253,5059,267|Zouvalka,1248,5022,319
+Prušánky|14|828,4981,184
+Prysk|71|2796,2468,374|Dolní Prysk,2796,2468,374|Horní Prysk,2792,2489,424|Vesnička,2795,2452,356
+Prádlo|42|1503,1541,451|Novotníky,1497,1534,455
+Práče|68|877,4201,204
+Prášily|24|1105,1378,884|Nová Hůrka,1146,1331,891
+Prštice|4|1115,4471,290
+Průhonice|47|2002,2560,303|Rozkoš,2000,2532,307
+Pržno|12|1613,6362,338
+Pržno|65|1387,5943,329
+Pstruží|12|1566,6332,470
+Psárov|62|1319,2905,548|Tříklasovice,1317,2894,552
+Psáry|47|1936,2513,323|Dolní Jirčany,1948,2521,361
+Psáře|0|1756,2962,486|Dubovka,1746,2988,466
+Ptení|48|1512,4961,325|Holubice,1503,4946,414|Ptenský Dvorek,1532,4950,327
+Ptenín|42|1532,1185,431|Újezdec,1516,1199,410
+Ptice|47|2053,2166,409
+Ptýrov|31|2505,2947,228|Maníkovice,2512,2925,274|Ptýrovec,2508,2958,223|Čihátka,2502,2935,235
+Puchlovice|15|2186,3626,234
+Puclice|10|1554,1019,403|Doubrava,1564,993,445|Malý Malahov,1569,1004,439
+Pucov|63|1247,4174,457
+Puklice|18|1361,3651,535|Petrovice,1376,3667,498|Studénky,1366,3636,574
+Pulečný|16|2675,3168,484|Klíčnov,2670,3179,558|Kopanina,2662,3168,640
+Pustiměř|66|1323,5028,288|Pustiměřské Prusy,1317,5028,266
+Pustina|70|1899,4105,449
+Pustověty|52|2056,1814,289
+Pustá Kamenice|58|1756,4086,631
+Pustá Polom|38|1849,5998,439
+Pustá Rybná|58|1710,4136,607
+Pustějov|34|1701,6004,255
+Putim|49|1265,2119,378
+Putimov|41|1414,3269,602
+Pyšel|63|1251,4066,460|Vaneč,1263,4094,387
+Pyšely|0|1877,2677,373|Borová Lhota,1857,2678,309|Kovářovice,1901,2684,419|Nová Ves,1881,2687,359|Zaječice,1895,2682,409
+Páleč|23|2312,2050,266
+Pálovice|63|1006,3538,477
+Pátek|35|2166,3158,190
+Písařov|74|2005,4802,551|Bukovice,1986,4789,471
+Písek|12|1559,6802,416
+Písek|15|2155,3502,219
+Písek|49|1300,2152,379|Budějovické Předměstí,1300,2152,379|Hradiště,1298,2123,410|Nový Dvůr,1270,2197,429|Pražské Předměstí,1315,2141,367|Purkratice,1324,2132,377|Semice,1287,2178,406|Smrkovice,1280,2155,384|Vnitřní Město,1309,2148,375|Václavské Předměstí,1309,2132,375
+Písečná|12|1575,6787,467
+Písečná|17|2273,5254,386|Chebzí,2248,5266,514|Studený Zejf,2267,5266,386
+Písečná|70|2045,4448,388
+Písečné|19|965,3462,439|Chvaletín,991,3399,505|Marketa,977,3480,508|Modletice,976,3456,445|Nové Sady,967,3473,470|Slavětín,983,3396,505|Václavov,986,3426,485
+Písečné|75|1568,4237,623
+Písková Lhota|35|2131,3066,189
+Písková Lhota|31|2367,2872,241|Zámostí,2374,2875,213
+Pístina|19|1050,2901,458
+Písty|35|2165,3001,187
+Píšť|41|1602,3203,455|Vranice,1607,3212,436
+Píšť|38|1979,6193,220
+Píšťany|29|2519,2069,147
+Pěnčín|28|2595,3076,263|Albrechtice,2608,3072,305|Kamení,2620,3073,385|Střížovice,2602,3057,306|Vitanovice,2598,3066,298|Zásada,2615,3067,337|Červenice,2624,3068,377
+Pěnčín|16|2688,3236,561|Alšovice,2679,3236,522|Bratříkov,2679,3255,468|Dolní Černá Studnice,2704,3211,678|Huť,2694,3235,526|Jistebsko,2690,3223,589|Krásná,2694,3218,634
+Pěnčín|48|1567,5013,323
+Pětihosty|46|1886,2705,350
+Pětikozly|31|2411,2812,301
+Pětipsy|8|2321,1350,272|Vidolice,2323,1332,282
+Pěčice|31|2351,3004,221
+Pěčnov|45|1053,1942,623
+Pěčín|54|2154,4425,503
+Pňov-Předhradí|25|2086,3148,192|Klipec,2081,3132,194|Pňov,2086,3148,192|Předhradí,2092,3148,192
+Pňovany|44|1779,1122,426|Chotěšovičky,1765,1103,454|Rájov,1785,1138,381
+Pňovice|37|1721,5162,228
+Přeborov|49|1479,2357,482
+Přebuz|56|2366,620,885
+Přechovice|57|1180,1895,447
+Přeckov|63|1276,3916,489
+Předboj|46|2225,2477,212
+Předenice|42|1624,1397,344
+Předhradí|9|1832,4038,440|Dolívka,1825,4018,469
+Předklášteří|4|1353,4402,261|Závist,1334,4400,302
+Předmíř|57|1489,1770,490|Metly,1501,1764,500|Zámlyní,1489,1761,491|Řiště,1481,1800,505
+Předměřice nad Jizerou|31|2255,2781,188|Kačov,2269,2778,195
+Předměřice nad Labem|15|2256,3816,244
+Přední Výtoň|73|631,2164,753
+Přední Zborovice|57|1219,1892,418
+Předotice|49|1365,2053,478|Kožlí u Čížové,1370,2020,492|Křešice,1370,2065,471|Malčice,1390,2045,468|Podolí II,1371,2041,467|Soběšice,1370,2034,476|Třebkov,1354,2050,504|Vadkovice,1363,2045,486|Šamonice,1357,2031,488
+Předslav|24|1447,1354,416|Hůrka,1427,1421,503|Makov,1448,1390,427|Měcholupy,1443,1375,410|Němčice,1434,1429,461|Petrovičky,1436,1393,420|Třebíšov,1433,1409,433
+Předslavice|57|1132,1935,527|Kakovice,1145,1962,511|Marčovice,1139,1946,524|Všechlapy,1133,1959,515|Úlehle,1127,1926,552
+Předín|63|1198,3674,620|Hory,1185,3654,670
+Přehořov|62|1248,2756,421|Hrušova Lhota,1244,2779,428|Kvasejovice,1254,2765,430
+Přehvozdí|25|2027,2840,298
+Přehýšov|44|1703,1127,371|Bítov,1695,1098,409|Radějovice,1695,1072,442
+Přelouč|40|2040,3560,219|Klenovka,2024,3600,236|Lhota,2033,3527,210|Lohenice,2044,3596,213|Mělice,2036,3618,214|Tupesy,1995,3570,251|Škudly,2026,3526,211|Štěpánov,2017,3586,229
+Přelovice|40|2073,3615,225
+Přelíc|23|2206,2046,302
+Přemyslovice|48|1556,4956,412|Štarnov,1572,4926,453
+Přepeře|55|2583,3113,248
+Přepeře|31|2468,3102,290
+Přepychy|40|2106,3520,226
+Přepychy|54|2236,4107,310
+Přerov|50|1455,5451,221|Přerov I-Město,1455,5451,221|Přerov II-Předmostí,1468,5437,226|Přerov III-Lověšice,1427,5449,205|Přerov IV-Kozlovice,1464,5488,217|Přerov IX-Lýsky,1480,5458,216|Přerov V-Dluhonice,1455,5416,211|Přerov VI-Újezdec,1431,5473,226|Přerov VII-Čekyně,1492,5429,263|Přerov VIII-Henčlov,1437,5391,204|Přerov X-Popovice,1475,5447,218|Přerov XI-Vinary,1488,5445,241|Přerov XII-Žeravice,1491,5396,227|Přerov XIII-Penčice,1519,5421,265
+Přerov nad Labem|35|2160,2825,179
+Přerubenice|52|2217,1841,371|Dučice,2217,1829,391
+Přeskače|68|1012,4107,358
+Přestanov|69|2687,1920,218
+Přestavlky|42|1600,1244,378|Lažany,1597,1214,398
+Přestavlky|50|1390,5482,268
+Přestavlky|29|2404,2194,188
+Přestavlky|9|1938,3926,261
+Přestavlky u Čerčan|0|1853,2744,413|Borka,1855,2727,388|Chlum,1847,2736,415|Doubravice 1.díl,1864,2753,361|Dubsko,1869,2740,389|Čistec,1844,2745,459
+Převýšov|15|2152,3410,231
+Přezletice|46|2155,2575,236
+Přešovice|63|1050,4061,416
+Přeštice|42|1573,1334,353|Skočice,1560,1299,388|Zastávka,1601,1297,377|Žerovice,1582,1301,391
+Přeštěnice|49|1480,2420,572|Držkrajov,1464,2400,505|Mlčkov,1473,2418,594|Týnice,1475,2401,558
+Přešťovice|57|1277,1974,393|Brusy,1304,2017,424|Kbelnice,1295,1985,431
+Přibice|4|962,4573,187
+Přibyslav|36|2374,4169,466
+Přibyslav|13|1577,3739,489|Dobrá,1582,3735,474|Dolní Jablonná,1556,3721,490|Hřiště,1586,3776,550|Poříčí,1567,3750,465|Ronov nad Sázavou,1570,3771,468|Utín,1587,3691,477|Česká Jablonná,1546,3744,512
+Přibyslavice|4|1279,4266,499|Radoškov,1283,4305,458
+Přibyslavice|63|1261,3778,434
+Přimda|59|1675,674,696|Kundratice,1673,722,535|Malé Dvorce,1658,720,539|Mlýnec,1701,702,535|Málkov,1648,680,574|Rájov,1640,700,546|Třískolupy,1644,717,508|Velké Dvorce,1682,705,556|Újezd pod Přimdou,1694,684,576
+Přistoupim|25|2054,2879,238
+Přišimasy|25|2050,2762,325|Horka,2051,2766,338|Skřivany,2050,2773,342
+Přáslavice|37|1587,5390,320|Kocourovec,1583,5411,323
+Příbor|34|1641,6145,286|Hájov,1636,6191,327|Prchalov,1648,6122,295
+Příbram|51|1690,2010,510|Brod,1660,2013,527|Bytíz,1681,2073,522|Jerusalem,1662,2036,540|Jesenice,1659,2055,563|Kozičín,1674,1951,586|Lazec,1677,1964,551|Orlov,1687,1950,632|Příbram I,1690,2010,510|Příbram II,1690,2027,555|Příbram III,1685,2008,488|Příbram IV,1687,2000,511|Příbram IX,1689,2035,558|Příbram V-Zdaboř,1674,1985,543|Příbram VI-Březové Hory,1682,1986,529|Příbram VII,1676,1993,513|Příbram VIII,1674,1994,523|Zavržice,1632,1984,566|Žežice,1653,1996,605
+Příbram na Moravě|4|1195,4299,446
+Příbraz|19|1051,2938,470
+Příchovice|42|1562,1339,357|Kucíny,1561,1371,400|Zálesí,1536,1351,429
+Přídolí|73|782,2352,667|Dubová,749,2340,625|Práčov,757,2340,646|Sedlice,773,2391,654|Spolí,772,2323,651|Všeměry,740,2335,589|Zahořánky,760,2375,817|Záluží,760,2355,700
+Příkazy|37|1644,5143,228|Hynkov,1669,5173,223
+Příkosice|53|1668,1663,496
+Příkrý|55|2625,3365,512|Škodějov,2640,3391,544
+Přílepy|52|2123,1633,356
+Přílepy|26|1320,5616,285
+Příluka|58|1865,4157,451
+Příseka|13|1671,3426,421
+Přísečná|73|833,2345,536
+Přísnotice|4|1003,4614,181
+Přítluky|6|855,4774,172|Nové Mlýny,858,4732,166
+Přívrat|70|1925,4397,440
+Přívětice|53|1835,1612,428|Sklená Huť,1820,1634,511
+Příčina|52|2066,1667,471
+Příčovy|51|1673,2390,362
+Příšov|44|1812,1304,385
+Příšovice|28|2578,3084,241
+Příštpo|63|1074,3935,420
+Pšov|21|2052,1171,531|Borek,2055,1144,522|Chlum,2018,1206,546|Kobylé,2067,1178,538|Kolešov,2068,1199,523|Močidlec,2056,1225,511|Novosedly,2039,1204,480|Semtěš,2071,1145,579
+Pšovlky|52|2108,1591,365
+Pšánky|15|2294,3621,256
+Rabakov|31|2386,3102,266
+Rabyně|0|1814,2436,372|Blaženice,1789,2470,376|Loutí,1797,2456,344|Měřín,1790,2428,364|Nedvězí,1807,2466,343
+Rabí|24|1281,1618,486|Bojanovice,1294,1637,441|Čepice,1269,1594,454
+Rabštejnská Lhota|9|1916,3768,306|Rabštejn,1904,3756,390|Smrkový Týnec,1895,3761,383
+Racková|67|1277,5625,233
+Radenice|75|1427,4065,595
+Radenín|62|1369,2841,563|Bítov,1379,2818,492|Hroby,1389,2846,497|Kozmice,1387,2867,538|Lažany,1398,2847,488|Nuzbely,1388,2841,466|Terezín,1356,2848,592
+Radešín|75|1470,4088,532
+Radešínská Svratka|75|1508,4085,520
+Radhostice|45|1079,1881,749|Dvorec,1073,1875,838|Libotyně,1082,1895,700|Lštění,1068,1878,883
+Radhošť|70|1988,4076,252|Sedlíšťka,1990,4065,250
+Radim|20|2459,3429,306|Lháň,2472,3416,344|Podhájí,2465,3435,333|Studeňany,2449,3417,293|Tužín,2464,3443,329
+Radim|25|2070,3012,211
+Radimovice|28|2626,3082,377
+Radimovice u Tábora|62|1457,2639,493
+Radimovice u Želče|62|1377,2648,492
+Radiměř|58|1699,4431,466
+Radkov|62|1466,2611,521|Paseka,1463,2592,529
+Radkov|38|1826,5770,477
+Radkov|75|1423,4158,515
+Radkov|58|1734,4742,328
+Radkov|18|1145,3475,493
+Radkova Lhota|50|1442,5621,252
+Radkovice|42|1548,1368,388
+Radkovice u Budče|63|1082,3622,497
+Radkovice u Hrotovic|63|1070,4007,447
+Radkovy|50|1436,5615,247
+Radnice|53|1857,1606,387|Svatá Barbora,1871,1592,363
+Radomyšl|57|1316,1930,457|Domanice,1299,1921,441|Leskovice,1325,1921,475|Láz,1346,1925,492|Podolí,1312,1895,449|Rojice,1348,1945,459
+Radonice|46|2143,2610,242
+Radonice|8|2298,1285,329|Háj,2288,1244,362|Kadaňský Rohozec,2279,1226,377|Kojetín,2310,1230,466|Miřetice u Vintířova,2315,1285,318|Obrovice,2283,1207,398|Radechov,2286,1269,337|Sedlec u Radonic,2263,1236,443|Vintířov,2305,1274,342|Vlkaň,2321,1246,503|Vojnín,2280,1245,360|Ždov,2293,1240,377
+Radonín|63|1280,3724,542
+Radostice|4|1134,4477,283
+Radostná pod Kozákovem|55|2577,3246,376|Kozákov,2586,3266,537|Lestkov,2577,3246,376|Volavec,2569,3242,388
+Radostov|15|2210,3664,246
+Radostín|75|1653,3876,626
+Radostín|13|1661,3543,552
+Radostín nad Oslavou|75|1462,3965,522|Zahradiště,1441,3945,546
+Radotice|63|980,3590,436
+Radotín|50|1480,5633,300
+Radovesice|29|2411,2068,167
+Radovesnice I|25|2010,3151,273
+Radovesnice II|25|2104,3368,225|Rozehnaly,2110,3388,219
+Radošov|63|1335,3786,580
+Radošovice|57|1234,1899,409|Jedraž,1202,1932,473|Kapsova Lhota,1232,1921,420|Milíkovice,1209,1931,453|Svaryšov,1213,1928,440
+Radošovice|72|1020,2273,435|Tupesy,1025,2296,420
+Radošovice|0|1741,2868,415|Lipiny u Radošovic,1748,2891,376|Onšovice,1740,2850,432
+Radslavice|50|1478,5517,224
+Radslavice|66|1323,5004,332|Radslavičky,1327,4993,366
+Raduň|38|1893,5943,282
+Radvanec|71|2753,2592,308|Maxov,2749,2607,325
+Radvanice|50|1510,5477,266
+Radvanice|61|2567,4062,529
+Radíkov|50|1596,5672,516
+Radíkovice|15|2209,3694,246
+Radíč|51|1715,2417,304|Dubliny,1719,2437,341|Hrazany,1729,2397,407|Žďár,1716,2386,374
+Radčice|16|2673,3278,534
+Radějov|14|859,5345,233
+Radějovice|57|1186,2026,522
+Radějovice|46|1947,2565,414|Olešky,1949,2573,404
+Radětice|51|1640,2079,529|Palivo,1645,2073,548
+Radětice|62|1319,2441,424
+Radňoves|75|1389,4214,529
+Radňovice|75|1564,4035,625
+Rajhrad|4|1090,4604,197
+Rajhradice|4|1092,4629,185
+Rajnochovice|26|1413,5813,395
+Rakousy|55|2620,3188,282
+Rakov|50|1492,5708,322
+Rakovice|49|1471,2055,440
+Rakovník|52|2104,1733,324|Rakovník I,2104,1733,324|Rakovník II,2107,1723,334
+Raková|53|1700,1582,487
+Raková u Konice|48|1607,4951,404
+Rakvice|6|858,4813,165
+Rakůvka|48|1610,4938,434
+Ralsko|71|2636,2780,286|Boreček,2639,2717,291|Horní Krupá,2554,2851,287|Hradčany,2618,2706,276|Hvězdov,2636,2780,286|Jabloneček,2605,2883,324|Kuřívody,2586,2804,336|Náhlov,2661,2904,411|Ploužnice,2634,2764,289|Svébořice,2662,2818,332
+Rantířov|18|1408,3515,491
+Raná|9|1796,3964,503|Medkovy Kopce,1778,3942,630|Oldřetice,1809,3975,450
+Raná|30|2412,1779,290|Hrádek,2411,1757,253
+Rančířov|18|1362,3588,526
+Rapotice|63|1192,4253,495
+Rapotín|74|2001,5019,354
+Rapšach|19|879,2933,473|Nová Ves u Klikova,903,2980,497
+Rasošky|36|2322,3912,262|Dolní Ples t. Vodní Ples,2335,3908,252
+Raspenava|28|2904,3115,325
+Rataje|0|1704,2970,451
+Rataje|62|1350,2446,408|Kozín,1358,2458,420
+Rataje|26|1271,5336,250|Popovice,1279,5332,252|Sobělice,1283,5342,236
+Rataje nad Sázavou|27|1842,2957,343|Malovidy,1829,2944,363|Mirošovice,1855,3009,445
+Ratboř|25|1978,3159,312|Sedlov,1963,3153,338|Těšínky,1956,3145,351
+Ratenice|25|2092,3059,196
+Ratiboř|19|1144,2915,500
+Ratiboř|65|1368,5915,343
+Ratibořské Hory|62|1463,2770,502|Dub,1455,2791,567|Malenín,1481,2768,525|Podolí,1467,2733,454|Ratibořice,1472,2761,505|Vřesce,1448,2752,440
+Ratměřice|0|1643,2756,501|Hrzín,1658,2780,457|Skrýšov,1662,2760,496
+Ratíškovice|14|920,5166,203
+Razová|5|1931,5532,555
+Račetice|8|2305,1365,292
+Račice|29|2461,2351,160
+Račice|52|2025,1923,244
+Račice|63|1108,4025,435
+Račice|75|1497,4139,544
+Račice nad Trotinou|15|2316,3796,253
+Račice-Pístovice|66|1276,4873,343|Pístovice,1273,4892,303|Račice,1276,4873,343
+Račiněves|29|2373,2219,226
+Račín|75|1617,3867,650
+Raškovice|12|1620,6473,404
+Rašov|4|1416,4454,515
+Rašovice|27|1883,3102,450|Jindice,1914,3084,416|Mančice,1898,3092,423|Netušil,1889,3098,437
+Rašovice|66|1121,4948,235
+Rašín|20|2333,3678,286
+Ražice|49|1241,2102,400|Štětice,1226,2095,434
+Rebešovice|4|1105,4635,205
+Rejchartice|74|2028,4978,502
+Rejštejn|24|1141,1515,570|Jelenov,1108,1498,726|Klášterský Mlýn,1144,1512,567|Malý Kozí Hřbet,1121,1531,832|Radešov,1156,1508,564|Svojše,1115,1507,798|Velký Kozí Hřbet,1121,1524,846|Velký Radkov,1149,1494,702|Zhůří,1083,1560,1152
+Rešice|68|1053,4171,309
+Roblín|47|1962,2249,378|Kuchařík,1976,2248,360
+Rochlov|44|1731,1146,382
+Rochov|29|2459,2117,198
+Rodinov|41|1283,3104,594
+Rodkov|75|1504,4228,497
+Rodná|62|1490,2842,658|Blanička,1478,2841,670|Nahořany,1502,2853,651
+Rodvínov|19|1171,3057,472|Jindřiš,1149,3059,477
+Rohatec|14|880,5183,183
+Rohatsko|31|2440,3105,236
+Rohenice|54|2309,4032,269
+Rohle|74|1860,5015,339|Janoslavice,1850,4994,326|Nedvězí,1873,5034,392
+Rohov|38|2016,6071,245
+Rohovládova Bělá|40|2106,3606,260
+Rohozec|4|1390,4483,434
+Rohozec|27|1976,3385,212
+Rohoznice|20|2392,3700,317
+Rohoznice|40|2127,3664,234
+Rohozná|58|1654,4408,578|Manova Lhota,1638,4402,588
+Rohozná|18|1350,3399,551
+Rohy|63|1306,4006,480
+Rojetín|4|1367,4257,475
+Rokle|8|2353,1299,346|Hradec,2360,1315,326|Krásný Dvoreček,2349,1285,380|Nová Víska u Rokle,2362,1330,315|Želina,2365,1292,281
+Rokycany|53|1743,1595,365|Borek,1751,1622,379|Nové Město,1735,1594,381|Plzeňské Předměstí,1742,1586,362|Střed,1743,1595,365
+Rokytnice|50|1466,5391,216
+Rokytnice|67|1066,5911,358|Kochavec,1036,5937,513
+Rokytnice nad Jizerou|55|2726,3434,517|Dolní Rokytnice,2726,3434,517|Františkov,2716,3482,679|Hleďsebe,2747,3436,910|Horní Rokytnice,2727,3464,581|Hranice,2740,3425,661|Rokytno,2728,3481,635|Studenov,2746,3442,897
+Rokytnice nad Rokytnou|63|1184,3773,537
+Rokytnice v Orlických horách|54|2165,4466,573|Nebeská Rybná,2188,4420,567
+Rokytno|40|2105,3889,232|Bohumileč,2101,3858,225|Drahoš,2100,3909,229
+Rokytovec|31|2407,2831,285|Malé Horky,2397,2825,277
+Rokytá|31|2565,2867,316|Dolní Rokytá,2550,2878,294|Horní Rokytá,2565,2867,316
+Rokytňany|20|2376,3137,267|Dolní Rokytňany,2377,3128,242|Horní Rokytňany,2376,3137,267
+Ronov nad Doubravou|9|1888,3531,258|Mladotice,1867,3547,274|Moravany,1845,3543,320
+Ropice|12|1705,6613,299
+Roprachtice|55|2648,3416,561
+Roseč|19|1128,2911,502
+Rosice|4|1182,4388,340
+Rosice|9|1922,3951,260|Bor u Chroustovic,1928,3989,277|Brčekoly,1935,3965,264|Synčany,1925,3961,259
+Rosička|19|1280,2954,528
+Rosička|75|1537,3850,610
+Rosovice|51|1757,2109,434|Sychrov,1763,2117,421
+Rostoklaty|25|2074,2801,256|Nová Ves II,2072,2822,255
+Rostěnice-Zvonovice|66|1239,4964,258|Rostěnice,1239,4964,258|Zvonovice,1234,4962,262
+Rotava|56|2296,573,522|Smolná,2310,536,616
+Roubanina|2|1615,4594,474
+Rouchovany|63|1070,4108,353|Šemíkovice,1055,4113,362
+Roudnice|15|2176,3652,235
+Roudnice nad Labem|29|2425,2262,177|Podlusky,2421,2226,180
+Roudno|5|1896,5514,596|Volárna,1890,5485,605
+Roudná|62|1304,2719,402|Janov,1301,2729,446
+Roudné|72|935,2487,394
+Roupov|42|1539,1249,422
+Rouské|50|1472,5779,360
+Rousměrov|75|1458,4033,580|Laštovičky,1466,4018,571
+Rousínov|66|1201,4882,236|Kroužek,1194,4895,260|Královopolské Vážany,1214,4869,263|Rousínovec,1197,4884,233|Slavíkovice,1196,4869,235|Vítovice,1218,4849,287|Čechyně,1206,4901,241
+Rovensko|74|1908,4876,303
+Rovensko pod Troskami|55|2535,3259,303|Blatec,2549,3247,379|Křečovice 2.díl,2542,3288,382|Liščí Kotce,2531,3281,360|Václaví,2566,3249,342|Štěpánovice,2546,3241,346
+Rovečné|75|1578,4363,578|Malé Tresné,1565,4369,546
+Rovná|57|1286,1954,425
+Rovná|56|2104,669,743|Podstrání,2106,699,708
+Rovná|41|1510,3129,512
+Rozdrojovice|4|1255,4510,309
+Rozhovice|9|1967,3714,266
+Rozhraní|58|1602,4533,367
+Rozkoš|68|1029,3978,411
+Rozseč|18|1156,3617,599
+Rozseč|75|1360,4219,500
+Rozseč nad Kunštátem|2|1524,4463,637
+Rozsochatec|13|1673,3634,479|Jahodov,1672,3657,541
+Rozsochy|75|1520,4200,527|Albrechtice,1521,4185,531|Blažejovice,1515,4202,520|Kundratice,1532,4181,576|Vojetín,1509,4217,504
+Rozstání|58|1735,4720,342
+Rozstání|48|1398,4840,554|Baldovec,1411,4821,508
+Rozsíčka|2|1552,4467,609
+Roztoky|47|2158,2398,190
+Roztoky|52|2027,1868,276
+Roztoky u Jilemnice|55|2564,3500,429
+Roztoky u Semil|55|2658,3372,523
+Rozvadov|59|1668,552,585|Diana,1631,594,532|Milíře,1665,620,595|Nové Domky,1691,540,608|Rozcestí,1677,586,519|Svatá Kateřina,1668,598,518
+Ročov|30|2253,1774,440|Břínkov,2277,1788,334|Úlovice,2264,1792,333
+Roštín|26|1189,5286,282
+Roštění|26|1367,5538,238
+Rožmberk nad Vltavou|73|654,2365,532|Přízeř,659,2343,645
+Rožmitál na Šumavě|73|701,2388,637|Hněvanov,682,2408,668|Michnice,714,2404,737|Zahrádka,743,2399,871|Čeřín,710,2354,580
+Rožmitál pod Třemšínem|51|1602,1864,524|Hutě pod Třemšínem,1594,1810,573|Nesvačily,1607,1913,515|Pňovice,1590,1911,522|Skuhrov,1596,1906,510|Starý Rožmitál,1607,1852,528|Strýčkovy,1617,1930,554|Voltuš,1593,1841,605|Zalány,1634,1859,606
+Rožnov|36|2338,3861,264|Neznášov,2337,3851,269
+Rožnov pod Radhoštěm|65|1459,6143,377
+Rožná|75|1477,4238,472|Josefov,1478,4265,550|Zlatkov,1492,4256,564
+Rožďalovice|35|2305,3170,203|Hasina,2327,3178,206|Ledečky,2285,3175,199|Podlužany,2287,3166,197|Podolí,2309,3175,205|Viničná Lhota,2284,3187,202|Zámostí,2298,3170,198
+Rpety|1|1828,1938,360
+Rtyně nad Bílinou|60|2604,1909,175|Kozlíky,2613,1886,186|Malhostice,2612,1923,188|Sezemice,2614,1905,211|Velvěty,2605,1891,174|Vrahožily,2600,1926,246
+Rtyně v Podkrkonoší|61|2505,4072,390
+Ruda|52|2141,1876,419
+Ruda|75|1322,4123,556|Lhotka,1305,4116,502
+Ruda nad Moravou|74|1981,4878,328|Bartoňov,1967,4878,339|Hostice,1995,4882,364|Hrabenov,1977,4907,386|Radomilov,1966,4893,436|Štědrákova Lhota,2022,4870,481
+Rudice|2|1337,4726,497
+Rudice|64|1056,5737,289
+Rudimov|67|1080,5828,373
+Rudka|4|1242,4331,449
+Rudlice|68|948,4066,278
+Rudná|47|2035,2234,384
+Rudná|58|1659,4573,537
+Rudná pod Pradědem|5|2018,5345,727|Nová Rudná,2018,5345,727|Stará Rudná,2020,5377,622
+Rudník|61|2578,3737,397|Arnultovice,2553,3722,371|Javorník,2584,3774,422
+Rudolec|75|1477,3830,621
+Rudolfov|72|993,2542,481|Hlinsko,981,2519,414
+Rudoltice|70|1898,4570,366
+Rudíkov|63|1288,3946,516
+Rumburk|11|2952,2557,388|Rumburk 1,2952,2557,388|Rumburk 2-Horní Jindřichov,2945,2575,368|Rumburk 3-Dolní Křečany,2963,2540,393
+Ruprechtov|66|1329,4851,512
+Rusava|26|1348,5689,386
+Rusín|5|2210,5734,294|Hrozová,2208,5717,276|Matějovice,2235,5752,261
+Rušinov|13|1792,3683,575|Hostětínky,1788,3703,560|Modletín,1792,3713,600|Vratkov,1795,3705,567
+Rybitví|40|2060,3705,221
+Rybnice|44|1908,1374,400
+Rybniště|11|2880,2515,465|Nová Chřibská,2874,2500,445
+Rybná nad Zdobnicí|54|2109,4366,409
+Rybné|18|1423,3736,560
+Rybník|10|1513,677,537|Liščí Hora,1559,687,665|Mostek,1544,669,522|Závist,1491,684,599
+Rybník|70|1889,4474,388
+Rybníky|51|1753,2206,371|Budín,1748,2188,372|Libice,1737,2207,425
+Rybníky|68|1026,4279,254
+Rybníček|13|1769,3509,479
+Rybníček|66|1274,5074,236
+Rybí|34|1601,6076,320
+Rychnov na Moravě|58|1829,4640,356
+Rychnov nad Kněžnou|54|2163,4275,325|Dlouhá Ves,2148,4299,331|Jámy,2149,4277,309|Lipovka,2178,4256,325|Litohrady,2184,4242,322|Lokot,2163,4240,297|Panská Habrová,2184,4300,354|Roveň,2141,4310,353
+Rychnov u Jablonce nad Nisou|16|2684,3150,440|Pelíkovice,2673,3128,520
+Rychnovek|36|2357,3970,267|Doubravice u České Skalice,2380,4001,276|Zvole,2364,3979,272
+Rychvald|22|1866,6376,227
+Ryjice|69|2688,2092,293
+Rymice|26|1342,5526,210
+Rynholec|52|2138,1922,464
+Rynoltice|28|2789,2819,348|Jítrava,2792,2856,387|Nová Starost,2780,2835,377|Polesí,2800,2818,385|Černá Louže,2797,2824,383
+Rynárec|41|1390,3235,520
+Ryžoviště|5|1876,5358,596
+Ráby|40|2073,3803,220
+Rácovice|63|1021,3687,461
+Rádlo|16|2698,3116,534|Milíře,2711,3110,598
+Rájec|74|1856,4903,274
+Rájec-Jestřebí|2|1411,4639,294|Holešín,1429,4654,390|Jestřebí,1410,4619,291|Karolín,1407,4668,463|Rájec,1411,4639,294
+Ráječko|2|1394,4645,292
+Rýmařov|5|1932,5272,605|Edrovice,1942,5260,606|Harrachov,1955,5287,640|Jamartice,1937,5320,564|Janovice,1947,5249,624|Ondřejov,1916,5288,629|Stránské,1896,5306,668
+Růžená|18|1270,3428,602
+Růžová|11|2842,2294,320|Kamenická Stráň,2851,2332,303
+Růžďka|65|1394,5996,390
+Sadov|21|2267,897,410|Bor,2265,936,439|Lesov,2267,911,403|Podlesí,2272,879,428|Stráň,2270,962,464
+Sadová|15|2297,3700,258
+Sadská|35|2136,2986,189
+Salačova Lhota|41|1524,2980,573|Malá Černá,1515,2977,522|Velká Černá,1518,2962,531
+Salaš|64|1141,5343,269
+Samopše|27|1861,2930,353|Budín,1869,2913,310|Mrchojedy,1865,2940,407|Přívlaky,1857,2927,301|Talmberk,1867,2955,362
+Samotišky|37|1630,5328,272
+Samšina|20|2459,3235,308|Betlem,2462,3248,311|Drštěkryje,2458,3252,327|Plhov,2465,3214,326|Všeliby,2464,3242,301
+Samšín|41|1486,3062,517|Přáslavice,1487,3085,503
+Sazená|23|2305,2287,182
+Sazomín|75|1509,3981,528
+Sazovice|67|1241,5569,203
+Sběř|20|2320,3424,246|Hrobičany,2309,3435,241|Velešice,2320,3431,248
+Schořov|27|1858,3380,319
+Sebečice|53|1870,1692,460|Biskoupky,1875,1682,471
+Sebranice|2|1497,4575,349
+Sebranice|58|1771,4249,494|Vysoký Les,1765,4294,510
+Sedlatice|18|1192,3613,628
+Sedlec|63|1168,4135,448
+Sedlec|31|2301,2796,254
+Sedlec|29|2450,2016,205
+Sedlec|44|2006,1427,524
+Sedlec|6|779,4694,183
+Sedlec|46|2187,2458,281
+Sedlec|72|1073,2286,399|Lékařova Lhota,1079,2263,404|Malé Chrášťany,1043,2300,412|Plástovice,1069,2304,398|Vlhlavy,1051,2295,406
+Sedlec-Prčice|51|1562,2527,422|Bolechovice,1611,2500,438|Bolešín,1557,2514,488|Božetín,1551,2573,490|Chotětice,1609,2543,441|Divišovice,1601,2531,407|Dvorce,1560,2585,489|Jetřichovice,1551,2527,454|Kvasejovice,1573,2492,425|Kvašťov,1580,2565,469|Lidkovice,1583,2503,428|Malkovice,1579,2485,419|Matějov,1568,2474,534|Moninec,1548,2521,506|Monín,1539,2547,553|Mrákotice,1602,2556,454|Myslkov,1564,2460,544|Měšetice,1582,2519,395|Nové Dvory,1574,2462,471|Náhlík,1559,2567,463|Násilov,1542,2552,532|Prčice,1578,2539,409|Přestavlky,1569,2551,432|Rohov,1564,2564,473|Sedlec,1572,2533,408|Staré Mitrovice,1568,2570,444|Stuchanov,1569,2496,454|Sušetice,1561,2507,496|Uhřice,1562,2527,422|Veletín,1555,2475,610|Vozerovice,1612,2519,438|Vrchotice,1545,2557,501|Víska,1570,2578,521|Včelákova Lhota,1542,2579,552|Záběhlice,1551,2588,515|Záhoří a Kozinec,1543,2534,571|Šanovice,1557,2541,441
+Sedlejov|18|1228,3496,556
+Sedletín|13|1708,3565,573|Veselá,1709,3556,581
+Sedlečko u Soběslavě|62|1283,2743,427
+Sedlice|41|1515,3256,485
+Sedlice|57|1377,1939,513|Důl,1398,1992,509|Holušice,1380,1992,513|Mužetice,1387,1981,543|Němčice,1394,1920,501
+Sedlice|51|1622,1881,555|Hoděmyšl,1613,1886,549
+Sedliště|58|1894,4275,329
+Sedliště|42|1527,1632,452
+Sedliště|12|1718,6369,332
+Sedliště|20|2394,3219,251
+Sedlnice|34|1658,6087,250
+Sedloňov|54|2338,4315,651|Polom,2351,4311,663
+Sedlčany|51|1661,2427,355|Doubravice,1638,2423,377|Hradišťko,1676,2462,415|Libíň,1626,2425,379|Oříkov,1641,2384,405|Sestrouň,1681,2444,351|Solopysky,1654,2385,382|Třebnice,1651,2359,397|Vítěž,1665,2452,407|Zberaz,1674,2441,376
+Sehradice|67|1144,5824,310
+Sejřek|75|1436,4309,527|Bor,1437,4289,512
+Sekeřice|20|2286,3381,279
+Seletice|35|2320,3097,273
+Selmice|40|2050,3441,205
+Seloutky|48|1441,5063,259
+Semanín|70|1869,4453,423
+Semechnice|54|2260,4148,285|Kruhovka,2258,4132,305|Podchlumí,2260,4183,297
+Semice|35|2164,2871,178
+Semily|55|2602,3336,324|Bítouchov,2616,3321,333|Podmoklice,2604,3327,324|Spálov,2634,3311,438
+Semněvice|10|1598,929,487|Pocinovice,1588,957,491|Šlovice,1590,966,471
+Semtěš|27|1960,3514,280
+Semín|40|2053,3520,211
+Semčice|31|2368,3007,235
+Sendraž|36|2368,4202,545
+Sendražice|15|2290,3796,268
+Senec|52|2067,1707,416
+Senetářov|2|1355,4804,550
+Senice|35|2184,3208,197
+Senice na Hané|37|1624,5086,240|Cakov,1627,5025,298|Odrlice,1642,5062,259
+Seninka|65|1273,5965,443
+Senička|37|1632,5056,264
+Senohraby|46|1895,2718,377
+Senomaty|52|2098,1654,338|Hostokryje,2085,1668,360|Nouzov,2109,1645,369
+Senorady|4|1124,4244,320
+Senožaty|41|1569,3198,467|Nečice,1553,3189,482|Otavožaty,1573,3234,450|Tukleky,1554,3208,452
+Sentice|4|1311,4447,300
+Sepekov|49|1429,2418,448|Líšnice,1423,2384,459|Zálší,1409,2410,459
+Sezemice|40|2067,3853,233|Dražkov,2091,3835,222|Kladina,2062,3876,226|Lukovna,2079,3844,222|Počaply,2065,3834,225|Velké Koloděje,2053,3876,225|Veská,2039,3860,227
+Sezemice|31|2586,3005,297|Jirsko 1.díl,2586,3019,288
+Sezimovo Ústí|62|1385,2685,401
+Seč|42|1588,1505,404
+Seč|9|1847,3656,536|Hoješín,1813,3643,516|Javorka,1837,3621,520|Kraskov,1868,3626,395|Počátky,1849,3621,407|Proseč,1825,3676,571|Prosíčka,1822,3695,581|Přemilov,1804,3702,547|Ústupky,1823,3653,507|Žďárec u Seče,1855,3636,478
+Seč|70|2026,4295,430
+Sibřina|46|2057,2669,281|Stupice,2053,2648,295
+Silůvky|4|1106,4468,271
+Sirá|53|1821,1738,499
+Sirákov|75|1505,3818,583
+Sivice|4|1204,4783,279
+Siřejovice|29|2478,2071,190
+Skalice|15|2276,3872,245|Skalička,2271,3856,243|Číbuz,2282,3884,249
+Skalice|68|964,4225,231
+Skalice|62|1303,2695,430|Radimov,1295,2658,463|Rybova Lhota,1289,2688,412|Třebiště,1312,2679,431
+Skalice nad Svitavou|2|1481,4604,310
+Skalice u České Lípy|71|2745,2531,328
+Skalička|50|1515,5796,269
+Skalička|4|1358,4516,302
+Skalka|14|1036,5207,234
+Skalka|48|1403,5170,224
+Skalka u Doks|71|2564,2620,300
+Skalná|7|2170,361,466|Kateřina,2155,402,446|Starý Rybník,2162,355,469|Vonšov,2155,378,447|Zelená,2166,379,447
+Skalsko|31|2427,2759,312
+Skapce|59|1657,990,503|Krtín,1654,1007,460|Zálezly,1647,996,457
+Skašov|42|1510,1431,515
+Skaštice|26|1332,5417,191
+Sklené|58|1707,4530,516
+Sklené|75|1609,4007,755
+Sklené nad Oslavou|75|1438,4057,571
+Skomelno|53|1847,1642,484
+Skopytce|62|1331,2798,500|Chabrovice,1331,2784,478
+Skorkov|13|1508,3476,581
+Skorkov|31|2232,2749,184|Otradovice,2208,2745,178|Podbrahy,2219,2745,181
+Skoronice|14|981,5153,194
+Skorotice|75|1457,4359,431|Chlébské,1471,4361,458
+Skorošice|17|2309,5081,401|Petrovice,2309,5045,465
+Skotnice|34|1658,6134,265
+Skočice|57|1186,2104,453|Lidmovice,1177,2128,408
+Skořenice|70|2031,4222,299
+Skořice|53|1678,1705,553
+Skrbeň|37|1641,5176,224
+Skrchov|2|1578,4549,353
+Skryje|52|1965,1764,327
+Skryje|4|1394,4311,334|Boudy,1384,4313,329
+Skryje|13|1843,3487,307|Chrastice,1842,3474,314|Hostačov,1847,3493,299
+Skrýchov u Malšic|62|1330,2597,473|Dudov,1321,2586,496
+Skršín|32|2466,1754,326|Chrámce,2469,1774,374|Dobrčice,2480,1764,367
+Skuhrov|1|1873,2147,339|Drahlovice,1870,2141,350|Hatě,1881,2164,326|Hodyně,1885,2174,308|Leč,1886,2150,288
+Skuhrov|13|1685,3532,504
+Skuhrov|16|2676,3213,495|Huntířov,2669,3214,432
+Skuhrov nad Bělou|54|2229,4292,388|Brocná,2235,4255,370|Debřece,2224,4303,438|Hraštice,2229,4283,435|Nová Ves,2239,4306,499|Rybníčky,2237,4295,434|Svinná,2243,4279,431
+Skuteč|9|1843,3997,408|Borek,1842,4057,421|Hněvětice,1833,4053,447|Lažany,1837,4018,444|Lešany,1816,4031,489|Lhota u Skutče,1858,4042,436|Nová Ves,1868,3989,369|Radčice,1818,3984,431|Skutíčko,1853,3972,371|Zbožnov,1854,4021,423|Zhoř,1852,4054,379|Štěpánov,1860,4002,394|Žďárec u Skutče,1827,3988,419
+Skvrňov|25|1897,3002,402
+Skály|57|1183,1993,498
+Skály|49|1220,2160,385|Budičovice,1216,2156,390
+Skřinářov|75|1347,4172,559
+Skřipel|1|1842,2067,352
+Skřipov|38|1819,5910,490|Hrabství,1820,5950,445
+Skřivany|15|2269,3499,236
+Skřípov|48|1584,4820,580
+Slabce|52|2000,1715,421|Kostelík,1974,1706,360|Malé Slabce,2012,1723,452|Modřejovice,1995,1692,390|Nová Ves,2022,1695,469|Rousínov,2020,1676,444|Skupá,2018,1723,430|Svinařov,2006,1693,425
+Slabčice|49|1327,2338,439|Březí,1312,2355,429|Nemějice,1326,2356,461|Písecká Smoleč,1321,2330,417
+Slaná|55|2581,3330,381|Bořkov,2587,3347,336|Hořensko,2577,3317,423|Nedvězí,2582,3341,362|Sutice,2582,3361,353|Světlá,2585,3314,546
+Slaník|57|1268,1952,399
+Slaný|23|2230,2087,280|Blahotice,2238,2120,251|Dolín,2252,2116,294|Kvíc,2213,2064,285|Kvíček,2220,2075,274|Lotouš,2250,2026,293|Netovice,2211,2096,308|Otruby,2252,2083,251|Trpoměchy,2250,2062,267|Želevčice,2258,2103,245
+Slapsko|62|1575,2763,463|Javor,1590,2733,475|Leština,1576,2740,482|Moraveč,1572,2772,490|Slupy,1583,2774,440|Vitanovice,1586,2761,443|Zahrádka,1586,2740,470
+Slapy|47|1815,2396,366
+Slapy|62|1387,2617,499|Hnojná Lhotka,1403,2619,478
+Slatina|44|1985,1634,414
+Slatina|23|2224,2221,231
+Slatina|24|1388,1744,488
+Slatina|68|1020,4018,366
+Slatina|29|2431,2038,181
+Slatina|34|1791,5980,413|Nový Svět,1791,5996,405
+Slatina|58|1630,4608,458|Březinka,1626,4585,493
+Slatina|70|1979,4159,264
+Slatina nad Zdobnicí|54|2134,4398,407
+Slatina nad Úpou|36|2454,4037,382
+Slatinice|37|1562,5100,234|Lípy,1547,5104,247
+Slatinky|48|1549,5094,264
+Slatiny|20|2367,3381,270|Milíčeves,2378,3395,260
+Slatiňany|9|1921,3814,267|Kochánovice,1898,3798,312|Kunčí,1903,3832,283|Trpišov,1890,3798,342|Škrovád,1907,3813,279
+Slavhostice|20|2309,3349,255
+Slavičky|63|1175,3968,488|Okrašovice,1185,3958,494|Pozďátky,1201,3955,466
+Slavičín|67|1088,5873,369|Divnice,1086,5912,349|Hrádek na Vlárské dráze,1078,5895,351|Nevšová,1109,5843,411
+Slavkov|38|1922,5836,303
+Slavkov|64|947,5612,303
+Slavkov pod Hostýnem|26|1377,5670,357
+Slavkov u Brna|66|1153,4876,212
+Slavníč|13|1515,3452,545
+Slavonice|19|998,3352,516|Kadolec,1002,3305,619|Maříž,986,3318,539|Mutišov,1014,3375,502|Rubašov,1029,3352,546|Stálkov,1029,3283,641|Vlastkovec,1028,3336,565
+Slavoňov|36|2344,4204,433|Blažkov,2346,4189,418
+Slavošov|27|1762,3152,427|Hranice,1786,3178,480|Věžníkov,1767,3177,441
+Slavíkov|13|1743,3781,604|Dlouhý,1751,3817,550|Dolní Vestec,1744,3762,621|Horní Vestec,1748,3763,651|Kocourov,1748,3796,570|Rovný,1736,3798,589|Zálesí,1735,3787,568|Štikov,1734,3764,601
+Slavíkovice|63|1004,3624,452
+Slavče|72|798,2615,572|Dobrkovská Lhotka,795,2596,566|Keblany,814,2595,539|Lniště,830,2615,500|Mohuřice,812,2614,541|Záluží,791,2613,589
+Slavětice|63|1104,4109,384
+Slavětín|30|2351,1908,230|Kystra,2374,1903,172
+Slavětín|37|1675,4964,429
+Slavětín|13|1669,3773,584
+Slavětín nad Metují|36|2329,4053,271
+Slepotice|40|1992,3961,243|Bělešovice,1983,3954,252|Lipec,1975,3970,261|Nové Holešovice,1976,3963,255
+Slezské Pavlovice|5|2312,5703,226
+Slezské Rudoltice|5|2207,5681,281|Amalín,2217,5667,288|Koberno,2220,5703,283|Víno,2191,5654,331
+Slopné|67|1157,5847,348
+Sloup|2|1415,4740,473
+Sloup v Čechách|71|2739,2589,304
+Sloupnice|58|1904,4304,353|Dolní Sloupnice,1926,4298,364|Horní Sloupnice,1921,4339,429|Končiny 1.díl,1907,4285,339|Končiny 2.díl,1904,4304,353
+Sloupno|13|1737,3750,478
+Sloupno|15|2257,3502,231
+Sloveč|35|2230,3327,221|Kamilov,2234,3357,235|Střihov,2226,3369,237
+Slověnice|0|1757,2885,372
+Sluhy|46|2192,2558,193
+Slunečná|71|2736,2482,384
+Slup|68|782,4199,193|Oleksovičky,781,4210,191
+Slušovice|67|1248,5802,275
+Sluštice|46|2039,2685,307
+Služovice|38|1989,5995,283|Vrbka,1985,6011,276
+Služátky|13|1685,3431,462
+Smetanova Lhota|49|1448,2087,417|Karlov,1437,2080,427|Vrábsko,1463,2108,429
+Smečno|23|2188,2040,370
+Smidary|15|2291,3477,243|Chotělice,2305,3466,242|Křičov,2272,3466,263|Loučná Hora,2303,3502,261|Červeněves,2283,3490,239
+Smilkov|0|1602,2617,526|Kouty,1612,2632,553|Líštěnec,1617,2638,555|Oldřichovec,1600,2661,667|Plachova Lhota,1604,2647,641|Zechov,1595,2644,584
+Smilovice|31|2307,2961,209|Bratronice,2300,2956,208|Rejšice,2318,2972,214|Újezd,2309,2953,210|Újezdec,2309,2945,209
+Smilovice|12|1661,6572,392
+Smilovice|52|2247,1808,357
+Smilovy Hory|62|1536,2876,648|Františkov,1521,2864,643|Malý Ježov,1537,2909,603|Obrátice,1529,2888,636|Radostovice,1514,2869,637|Stojslavice,1543,2883,636|Velký Ježov,1531,2919,603
+Smiřice|15|2300,3865,244|Rodov,2304,3824,255|Trotina,2289,3831,244
+Smolnice|30|2309,1848,321
+Smolné Pece|21|2291,765,545
+Smolotely|51|1621,2136,444
+Smrk|63|1226,4002,463
+Smrček|9|1868,3893,358|Smrček-Na sádkách,1855,3897,371
+Smrčná|18|1471,3538,589
+Smržice|48|1506,5107,224
+Smržov|15|2300,3918,250|Hubíles,2291,3902,247
+Smržov|19|1076,2682,434
+Smržovka|16|2738,3246,588
+Smědčice|53|1792,1515,372
+Snovídky|66|1133,5106,247
+Snědovice|29|2504,2388,226|Bylochov,2512,2476,299|Křešov,2494,2397,235|Mošnice,2527,2456,267|Strachaly,2513,2426,331|Střížovice,2517,2384,228|Sukorady,2531,2431,256|Velký Hubenov,2528,2402,249
+Snět|0|1626,3227,465
+Sněžné|75|1646,4122,675|Blatiny,1650,4093,695|Krátká,1642,4095,712|Milovy,1667,4094,596|Podlesí,1667,4109,676|Samotín,1649,4075,721|Vříšť,1635,4118,641
+Sněžné|54|2340,4277,619
+Sobkovice|70|2048,4595,555
+Sobotka|20|2467,3176,304|Kdanice,2452,3161,257|Lavice,2456,3211,366|Spyšova,2456,3184,279|Staňkova Lhota,2465,3195,361|Stéblovice,2483,3200,384|Trní,2445,3160,254|Zajakury,2448,3213,377|Čálovice,2474,3185,324
+Sobotovice|4|1060,4557,211
+Sobotín|74|2012,5091,438|Klepáčov,2011,5145,756|Rudoltice,1988,5105,512
+Sobíňov|13|1701,3767,563
+Sobíšky|50|1504,5451,275
+Sobčice|20|2372,3515,258
+Soběchleby|50|1479,5652,283
+Soběhrdy|0|1821,2734,409|Mezihoří,1835,2732,394|Phov,1830,2738,393|Žíňany,1821,2717,339|Žíňánky,1826,2710,334
+Soběkury|42|1576,1239,397|Horušany,1562,1259,480
+Soběnov|73|763,2546,633|Přísečno,762,2521,539|Smrhov,771,2525,581
+Soběraz|20|2463,3402,325
+Soběslav|62|1260,2719,407|Chlebov,1256,2749,446|Nedvědice,1274,2674,498|Soběslav I,1260,2719,407|Soběslav II,1256,2721,406|Soběslav III,1264,2702,409
+Soběslavice|28|2605,3034,324|Padařovice,2604,3046,313
+Soběsuky|26|1234,5359,284|Milovice,1222,5356,291|Skržice,1235,5348,228
+Sobětuchy|9|1931,3763,277|Pouchobrady,1935,3763,274|Vrcha,1946,3762,275
+Soběšice|24|1208,1684,653|Damíč,1204,1661,708|Mačice,1227,1680,570
+Soběšovice|12|1725,6466,329
+Soběšín|27|1791,2956,318|Otryby,1804,2977,421
+Sobůlky|14|1020,5079,235
+Sojovice|31|2222,2762,180
+Sokoleč|35|2098,3107,194
+Sokolnice|4|1114,4722,203
+Sokolov|56|2181,640,403|Hrušková,2155,713,599|Novina,2148,680,627|Vítkov,2159,687,487
+Solenice|51|1618,2196,310|Dolní Líšnice,1616,2181,323|Větrov,1628,2187,450
+Solnice|54|2204,4238,335|Ještětice,2224,4232,326
+Sopotnice|70|2059,4345,351
+Sopřeč|40|2094,3557,225
+Sosnová|71|2655,2532,268
+Sosnová|38|1999,5663,408
+Sousedovice|57|1232,1869,441|Smiradice,1228,1846,491
+Soutice|0|1726,3053,393|Kalná,1714,3072,398|Černýš,1738,3043,352
+Souňov|27|1880,3316,296
+Sovolusky|40|1969,3537,309
+Sovínky|31|2373,2787,280
+Sovětice|15|2307,3706,265|Horní Černůtky,2319,3691,300
+Spešov|2|1395,4629,286
+Spojil|40|2042,3822,223
+Spomyšl|33|2335,2361,181
+Spořice|8|2441,1392,333
+Spytihněv|67|1141,5498,188
+Spálené Poříčí|42|1614,1606,417|Hořehledy,1609,1647,466|Hořice,1635,1696,597|Karlov,1600,1588,498|Lipnice,1634,1601,499|Lučiště,1637,1653,554|Struhaře,1590,1599,537|Těnovice,1625,1632,514|Vlkov,1622,1575,399|Záluží,1628,1642,527|Číčov,1630,1687,547
+Spálov|34|1704,5722,553
+Spáňov|10|1415,987,434
+Spělkov|75|1675,4161,621
+Srbce|48|1302,5229,268
+Srbeč|52|2225,1883,332
+Srbice|10|1508,1119,432|Háje,1522,1155,434|Strýčkovice,1503,1163,430|Těšovice,1504,1141,447
+Srbice|60|2661,1869,206
+Srbsko|1|1937,2136,226
+Srbská Kamenice|11|2820,2353,230
+Srby|42|1519,1603,422
+Srby|10|1537,868,390|Medná,1537,851,408|Polžice,1536,886,388|Roudná,1554,869,428|Vítání,1552,838,408
+Srch|40|2085,3763,236|Hrádek,2079,3728,232|Pohránov,2079,3739,223
+Srnojedy|40|2039,3703,216
+Srní|24|1087,1480,858|Vchynice-Tetov I,1059,1505,930
+Srnín|73|845,2344,548
+Srubec|72|948,2541,519|Stará Pohůrka,961,2522,445
+Sruby|70|1997,4174,277|Hluboká,2003,4153,286
+Stachy|45|1102,1667,747|Jaroškov,1110,1675,777|Úbislav,1121,1668,759
+Stanovice|61|2401,3871,275
+Stanovice|21|2165,874,559|Dražov,2144,888,667|Hlinky,2126,887,723|Nové Stanovice,2160,889,560
+Stanoviště|4|1239,4253,499
+Starkoč|27|1937,3508,245
+Starosedlský Hrádek|51|1576,2008,470
+Starovice|6|952,4707,206
+Starovičky|6|907,4775,192
+Stará Huť|51|1782,2197,353
+Stará Lysá|35|2225,2799,187|Čihadla,2241,2787,218
+Stará Paka|20|2510,3494,414|Brdo,2493,3468,515|Karlov,2535,3494,462|Krsmol,2504,3450,484|Roškopov,2518,3479,406|Ústí,2516,3459,402
+Stará Ves|5|1958,5236,643|Žďárský Potok,1974,5209,716
+Stará Ves|50|1381,5492,277
+Stará Ves nad Ondřejnicí|39|1728,6188,234|Košatka,1732,6159,222|Stará Ves,1728,6188,234
+Stará Voda|15|2150,3531,231
+Stará Voda|7|1992,596,602|Sekerské Chalupy,1974,620,586|Vysoká,1982,553,666
+Stará Červená Voda|17|2329,5201,303|Nová Červená Voda,2311,5189,328
+Stará Říše|18|1180,3595,590|Nepomuky,1213,3573,673
+Staré Buky|61|2531,3860,378|Dolní Staré Buky,2537,3848,369|Horní Staré Buky,2523,3876,399|Prostřední Staré Buky,2531,3860,378
+Staré Bříště|41|1491,3363,523|Vlčí Hory,1496,3375,556
+Staré Hamry|12|1473,6446,531
+Staré Heřminovy|5|1933,5626,474
+Staré Hobzí|19|1010,3453,518|Janov,991,3435,445|Nové Dvory,1030,3476,552|Nové Hobzí,985,3449,448|Vnorovice,1036,3444,469
+Staré Hodějovice|72|945,2521,475
+Staré Hradiště|40|2065,3779,221|Brozany,2065,3799,220|Hradiště na Písku,2079,3781,238
+Staré Hrady|20|2386,3213,254
+Staré Hutě|64|1129,5278,394
+Staré Jesenčany|40|2000,3754,230
+Staré Křečany|11|2950,2496,403|Brtníky,2948,2441,409|Kopec,2946,2420,387|Nové Křečany,2959,2482,459|Panský,2951,2469,438|Valdek,2976,2512,432
+Staré Místo|20|2405,3342,286
+Staré Město|74|2162,4947,543|Chrastice,2138,4933,554|Kunčice,2188,4941,596|Nová Seninka,2200,4910,650|Stříbrnice,2179,4902,658
+Staré Město|64|1075,5433,192
+Staré Město|58|1794,4675,404|Bílá Studně,1785,4688,376|Petrušov,1815,4735,437|Radišov,1804,4660,402
+Staré Město|5|2004,5432,563|Nová Véska,2015,5409,570
+Staré Město|12|1670,6363,298
+Staré Město pod Landštejnem|19|1003,3254,543|Dobrotín,994,3239,563|Landštejn,1025,3231,637|Návary,979,3213,639|Podlesí,1005,3239,545|Pomezí,1024,3226,607|Veclov,980,3232,557|Vitíněves,1031,3235,590
+Staré Sedliště|59|1744,694,499|Labuť,1710,669,527|Mchov,1724,717,503|Nové Sedliště,1730,673,513|Úšava,1746,677,508
+Staré Sedlo|59|1666,864,434|Darmyšl,1641,878,442|Racov,1640,844,468
+Staré Sedlo|56|2182,720,429
+Staré Smrkovice|20|2337,3495,252
+Staré Těchanovice|38|1818,5692,463|Jánské Koupele,1835,5705,409
+Staré Ždánice|40|2124,3721,227
+Starý Bydžov|15|2258,3452,274
+Starý Hrozenkov|64|966,5863,381
+Starý Jičín|34|1577,5962,376|Dub,1572,5885,295|Heřmanice,1560,5861,345|Janovice,1560,5952,373|Jičina,1572,5962,321|Palačov,1551,5920,296|Petřkovice,1546,5951,398|Starojická Lhota,1571,5919,297|Vlčnov,1580,5953,334
+Starý Kolín|25|2010,3294,201|Bašta,2013,3296,199
+Starý Mateřov|40|2002,3715,232
+Starý Petřín|68|890,3734,421|Jazovice,899,3743,434|Nový Petřín,884,3757,447
+Starý Plzenec|43|1698,1474,348|Sedlec,1696,1495,344
+Starý Poddvorov|14|875,4988,221
+Starý Vestec|35|2144,2846,187
+Starý Šachov|11|2715,2360,252|Malý Šachov,2716,2369,247
+Statenice|47|2143,2319,267|Černý Vůl,2148,2334,257
+Stavenice|74|1787,4974,255
+Stavěšice|14|1002,5030,221
+Staňkov|10|1553,1070,360|Krchleby,1544,1108,452|Ohučov,1570,1080,360|Staňkov I,1553,1070,360|Staňkov II,1551,1075,367|Vránov,1541,1040,365
+Staňkov|19|980,2953,474
+Staňkovice|27|1875,3015,435|Chlum,1872,3001,459|Nová Ves,1883,3035,415|Ostašov,1871,3029,434|Smilovice,1870,2991,442
+Staňkovice|29|2589,2167,390
+Staňkovice|30|2350,1571,203|Selibice,2343,1614,211|Staňkovice Průmyslová zóna Triangle,2370,1582,274|Tvršice,2342,1587,200
+Stařechovice|48|1533,5054,249|Služín,1541,5043,255
+Stařeč|63|1198,3828,452|Kracovice,1194,3840,473
+Staříč|12|1686,6273,324
+Stašov|1|1883,1958,302
+Stašov|58|1675,4369,582
+Stebno|69|2615,2017,407|Chvalov,2602,2058,360|Milbohov,2624,2018,426|Podlešín,2623,2035,428|Suchá,2612,1999,347
+Stehelčeves|23|2172,2191,274
+Stehlovice|49|1393,2323,496
+Stochov|23|2146,1963,440|Honice,2151,1957,428|Čelechovice,2169,1956,397
+Stod|42|1639,1165,340|Lelov,1620,1165,361
+Stojice|40|1956,3614,311
+Stojčín|41|1238,3222,625
+Stolany|9|1928,3745,282
+Stonava|22|1817,6525,242
+Stonařov|18|1282,3586,583|Sokolíčko,1300,3610,634
+Stošíkovice na Louce|68|897,4215,194
+Stožec|45|859,1821,784|Dobrá,894,1828,766|České Žleby,878,1775,924
+Stožice|57|1132,2150,439|Křepice,1125,2138,473|Libějovické Svobodné Hory,1113,2122,532
+Strachotice|68|796,4172,198|Micmanice,795,4183,195
+Strachotín|6|905,4651,173
+Strachoňovice|18|1135,3488,518
+Strachujov|75|1613,4227,497
+Stradonice|23|2291,2047,239
+Stradouň|70|1972,4066,256
+Strahovice|38|2002,6087,240
+Strakonice|57|1261,1902,407|Dražejov,1273,1866,431|Hajská,1258,1949,395|Modlešovice,1250,1972,432|Přední Ptákovice,1248,1922,446|Strakonice I,1261,1902,407|Strakonice II,1257,1909,394|Střela,1268,1851,401|Virt,1266,1865,415
+Strakov|58|1867,4367,435
+Straky|35|2234,2959,193
+Stranný|0|1754,2494,448|Břevnice,1754,2515,417
+Strančice|46|1948,2677,421|Kašovice,1944,2640,437|Otice,1964,2645,360|Předboř,1946,2627,441|Sklenka,1953,2629,412|Svojšovice,1959,2656,386|Všechromy,1948,2651,429
+Stratov|35|2193,2910,196
+Stračov|15|2302,3641,284|Klenice,2313,3663,277
+Strašice|57|1202,1730,588|Škůdra,1218,1740,559
+Strašice|53|1736,1758,509
+Straškov-Vodochody|29|2364,2250,212|Straškov,2364,2250,212|Vodochody,2359,2250,213
+Strašnov|31|2352,2889,258
+Strašov|40|2087,3523,217
+Strašín|24|1179,1640,636|Maleč,1173,1677,850|Nahořánky,1182,1651,710|Věštín,1193,1641,642|Zuklín,1158,1652,874
+Stražisko|48|1543,4930,345|Maleny,1549,4923,355|Růžov,1545,4947,383
+Strenice|31|2393,2823,229
+Strhaře|4|1436,4436,502|Žleby,1447,4432,491
+Strmilov|19|1158,3199,541|Leština,1143,3213,572|Malý Jeníkov,1150,3234,577|Palupín,1180,3226,624|Česká Olešná,1191,3169,560
+Strojetice|0|1652,3066,412
+Stropešín|63|1154,4077,439
+Struhařov|0|1766,2762,450|Babčice,1752,2724,396|Bořeňovice,1763,2792,482|Budkov,1757,2735,394|Býkovice,1767,2820,430|Dolní Podhájí,1754,2717,388|Hliňánky,1746,2732,413|Horní Podhájí,1748,2721,389|Jezero,1775,2779,496|Myslíč,1767,2724,378|Pecínov,1750,2735,403|Skalice,1758,2720,374|Střížkov,1786,2776,461|Svatý Jan,1769,2817,441|Věřice,1785,2770,481
+Struhařov|46|1952,2744,481
+Strukov|37|1733,5175,229
+Strunkovice nad Blanicí|45|1084,2055,458|Blanička,1095,2075,442|Malý Bor,1083,2109,496|Protivec,1077,2088,477|Svojnice,1065,2071,492|Velký Bor,1075,2134,499|Šipoun,1087,2093,465|Žíchovec,1078,2046,472
+Strunkovice nad Volyňkou|57|1208,1889,439
+Strupčice|8|2471,1531,257|Hošnice,2456,1538,270|Okořín,2474,1504,280|Sušany,2444,1554,277
+Stružinec|55|2551,3358,467|Bezděčín,2555,3316,454|Pohoří,2569,3366,452|Tuhaň,2560,3334,487
+Stružnice|71|2697,2450,242|Bořetín,2669,2473,365|Jezvé,2699,2431,241|Stráž u České Lípy,2682,2470,284
+Stružná|21|2183,1006,656|Horní Tašovice,2168,1010,663|Nová Víska,2178,984,622|Peklo,2179,968,591|Žalmanov,2188,986,622
+Stránecká Zhoř|75|1380,3927,502|Frankův Zhořec,1364,3925,472|Kochánov,1386,3947,529|Nová Zhoř,1372,3911,521
+Stránka|33|2423,2661,321|Ostrý,2415,2702,314|Tajná,2418,2681,315
+Strání|64|902,5707,389|Květná,885,5720,359
+Stráž|59|1669,775,452|Bernartice,1627,801,508|Bonětice,1666,827,435|Bonětičky,1667,841,435|Borek,1636,777,463|Dehetná,1624,770,476|Jadruž,1654,739,517|Olešná,1650,821,474|Souměř,1678,757,468|Strachovice,1634,819,513|Valcha,1649,780,460
+Stráž|10|1415,913,508
+Stráž nad Nežárkou|19|1070,2906,451|Dolní Lhota,1063,2945,458|Dvorce,1070,2942,465
+Stráž nad Nisou|28|2791,3027,363|Svárov,2793,3006,339
+Stráž nad Ohří|21|2337,1051,332|Boč,2362,1083,329|Kamenec,2356,1081,377|Korunní,2348,1077,369|Malý Hrzín,2376,1074,554|Osvinov,2355,1032,580|Peklo,2350,1040,451|Smilov,2373,1100,380|Srní,2376,1054,709
+Stráž pod Ralskem|71|2703,2801,315
+Strážek|75|1441,4193,437|Jemnice,1438,4173,512|Krčma,1419,4218,503|Meziboří,1409,4221,466|Mitrov,1441,4219,497|Moravecké Janovice,1411,4245,475
+Strážiště|31|2592,2929,369|Kozmice,2614,2923,380
+Strážkovice|72|900,2569,544|Lomec,898,2544,511|Řevňovice,885,2555,502
+Strážnice|14|901,5317,179
+Strážná|70|1911,4711,599
+Strážné|61|2669,3618,769
+Strážný|45|909,1720,836|Hliniště,910,1746,807|Kořenný,917,1726,865|Řasnice,912,1763,815
+Strážov|24|1303,1246,480|Božtěšice,1285,1264,517|Brtí,1294,1277,522|Horní Němčice,1275,1270,587|Javoříčko,1302,1285,599|Kněžice,1318,1290,518|Krotějov,1284,1227,517|Lehom,1319,1258,516|Lukavice,1311,1273,539|Mladotice,1274,1259,649|Opálka,1305,1231,480|Rovná,1314,1236,457|Splž,1281,1244,558|Viteň,1288,1258,497|Zahorčice,1297,1222,517|České Hamry,1306,1200,583
+Strážovice|14|1009,5047,321
+Strýčice|72|1012,2266,412
+Studenec|63|1200,4065,443
+Studenec|55|2553,3549,534|Rovnáčov,2567,3544,536|Zálesní Lhota,2568,3566,474
+Studená|44|1961,1643,378
+Studená|19|1185,3287,624|Domašín,1205,3273,644|Horní Bolíkov,1191,3314,636|Horní Pole,1207,3299,668|Maršov,1145,3283,597|Olšany,1137,3255,616|Skrýchov,1168,3303,644|Sumrakov,1174,3321,656|Světlá,1210,3333,714|Velký Jeníkov,1147,3260,583
+Studené|70|2067,4589,570|Bořitov,2060,4586,574
+Studený|0|1607,3128,476|Petrova Lhota,1614,3118,493
+Studeněves|23|2224,2044,291
+Studnice|9|1738,3903,630|Košinov,1710,3890,629|Zalíbené,1717,3902,617
+Studnice|36|2421,4090,333|Bakov,2435,4086,384|Starkoč,2409,4099,334|Třtice,2426,4080,316|Všeliby,2441,4075,384|Zblov,2413,4076,304|Řešetova Lhota,2428,4100,343
+Studnice|66|1376,4881,545|Odrůvky,1394,4879,574
+Studnice|63|1291,4029,462
+Studánka|59|1781,604,585
+Studénka|34|1723,6079,241|Butovice,1718,6036,250|Nová Horka,1692,6069,245
+Stupava|64|1117,5249,346
+Stvolová|2|1589,4540,351|Skřib,1590,4544,361|Vlkov,1585,4530,393
+Stvolínky|71|2632,2429,281|Kolné,2652,2430,383|Novina,2672,2435,526|Stvolínecké Petrovice,2667,2433,509|Taneček,2660,2421,438
+Stádlec|62|1380,2495,454|Hájky,1389,2508,477|Křída,1360,2490,449|Slavňovice,1384,2515,458|Staré Sedlo,1366,2470,450
+Stáj|18|1458,3803,601
+Stálky|68|870,3685,435
+Stárkov|36|2534,4158,436|Bystré,2517,4140,478|Chlívce,2514,4122,532|Horní Dřevíč,2522,4176,412|Vápenka,2540,4135,448
+Stéblová|40|2092,3746,224
+Stínava|48|1495,4934,401
+Stěbořice|38|1937,5805,309|Jamnice,1960,5789,339|Nový Dvůr,1932,5771,320
+Stěžery|15|2216,3748,258|Charbuzice,2227,3744,282|Hřibsko,2197,3735,263|Stěžírky,2224,3735,278
+Středokluky|47|2132,2234,328
+Střelice|68|994,3983,322
+Střelice|4|1152,4504,274
+Střelice|42|1630,1135,355
+Střelná|65|1177,6098,510
+Střelské Hoštice|57|1298,1756,419|Kozlov,1298,1749,423|Sedlo,1318,1804,441|Střelskohoštická Lhota,1311,1787,414
+Střemošice|9|1892,4072,392|Bílý Kůň,1882,4067,337
+Střemy|33|2384,2566,265|Jenichov,2375,2589,281
+Střevač|20|2404,3274,290|Batín,2420,3230,315|Nadslav,2423,3261,322|Štidla,2433,3256,372
+Střezetice|15|2258,3718,271|Dlouhé Dvory,2267,3728,282
+Střezimíř|0|1532,2611,596|Bonkovice,1527,2595,607|Dolní Dobřejov,1543,2601,570|Horní Dobřejov,1538,2599,591|Černotice,1524,2585,620
+Střeň|37|1692,5154,226
+Stříbrnice|50|1328,5246,202
+Stříbrnice|64|1057,5307,236
+Stříbrná|56|2357,526,603
+Stříbrná Skalice|46|1898,2846,325|Hradec,1922,2827,329|Hradové Střimelice,1902,2818,394|Kostelní Střimelice,1916,2807,400
+Stříbrné Hory|13|1601,3691,478
+Stříbro|59|1753,1004,406|Butov,1770,1058,390|Jezerce,1756,935,431|Lhota u Stříbra,1729,1048,450|Milíkov,1746,938,395|Otročín,1770,948,457|Těchlovice,1774,974,465
+Stříbřec|19|1030,2878,445|Libořezy,1025,2931,476|Mníšek,1030,2913,473
+Střílky|26|1140,5215,368
+Střítež|75|1440,4257,563|Nivy,1436,4239,490
+Střítež|12|1679,6569,359
+Střítež|73|776,2434,670|Kaplice-nádraží,776,2465,609|Raveň,766,2467,608
+Střítež|63|1191,3893,488
+Střítež|18|1456,3628,489
+Střítež|41|1364,3127,635|Bor,1380,3127,636|Krumvald,1363,3109,671
+Střítež nad Bečvou|65|1459,6057,331
+Střítež nad Ludinou|50|1609,5739,354
+Střítež pod Křemešníkem|41|1434,3320,576
+Střížov|72|890,2528,529
+Střížovice|42|1612,1458,473
+Střížovice|26|1257,5450,190
+Střížovice|19|1140,3157,536|Budkov,1145,3180,537|Vlčice,1149,3157,529
+Suchdol|27|1952,3167,368|Dobřeň,1939,3149,368|Malenovice,1945,3135,358|Solopysky,1936,3128,370|Vysoká,1942,3179,430
+Suchdol|48|1547,4897,490|Jednov,1546,4879,521|Labutice,1547,4862,579
+Suchdol nad Lužnicí|19|893,2877,465|Bor,883,2817,485|Františkov,894,2939,464|Hrdlořezy,869,2869,473|Klikov,905,2912,457|Tušť,890,2890,453
+Suchdol nad Odrou|34|1656,5928,272|Kletné,1671,5906,353
+Suchodol|51|1724,2082,451|Líha,1723,2072,471
+Suchohrdly|68|866,4089,282
+Suchohrdly u Miroslavi|68|943,4363,217
+Suchomasty|1|1895,2057,353|Borek,1887,2045,400
+Suchonice|37|1527,5382,274
+Suchov|14|907,5563,380
+Suchovršice|61|2523,3998,364
+Suchá|18|1301,3577,570|Beranovec,1318,3570,556|Prostředkovice,1293,3581,568
+Suchá Lhota|58|1877,4174,426
+Suchá Loz|64|970,5714,297
+Suchý|2|1483,4762,665
+Suchý Důl|36|2540,4265,500|Slavný,2537,4286,607
+Sudice|63|1182,4238,439
+Sudice|2|1530,4669,376
+Sudice|38|2032,6068,222
+Sudislav nad Orlicí|70|1989,4313,441|Orlík,1994,4294,391
+Sudkov|74|1919,4945,292
+Sudoměř|31|2445,2739,312
+Sudoměřice|14|867,5257,183
+Sudoměřice u Bechyně|62|1290,2538,434|Bechyňská Smoleč,1310,2548,464|Bežerovice,1298,2518,405
+Sudoměřice u Tábora|62|1510,2658,519
+Sudovo Hlavno|46|2263,2685,181
+Sudslava|70|2041,4286,434
+Sudějov|27|1861,3104,498
+Sukorady|31|2426,3029,221|Martinovice,2436,3042,226
+Sukorady|20|2325,3583,268|Kouty,2320,3561,256
+Sulejovice|29|2499,2037,162
+Sulice|46|1926,2557,445|Hlubočinka,1933,2560,448|Nechánice,1914,2540,402|Želivec,1916,2582,429
+Sulimov|26|1227,5423,270
+Sulislav|59|1749,1073,459
+Sulkovec|75|1609,4310,687|Polom,1597,4310,625
+Sulíkov|2|1545,4490,571|Vřesice,1547,4503,491
+Supíkovice|17|2298,5255,415
+Sušice|50|1486,5537,227
+Sušice|24|1231,1520,477|Albrechtice,1200,1566,743|Chmelná,1250,1571,508|Divišov,1209,1513,504|Dolní Staňkov,1221,1479,521|Humpolec,1181,1555,772|Milčice,1199,1544,629|Nuzerov,1195,1482,572|Páteček,1209,1500,491|Rok,1221,1548,631|Stráž,1202,1473,693|Sušice I,1231,1520,477|Sušice II,1238,1517,479|Sušice III,1227,1527,493|Volšovy,1216,1490,512|Vrabcov,1214,1524,550|Záluží,1210,1548,685|Červené Dvorce,1216,1504,490
+Sušice|64|1122,5452,197
+Svatava|56|2192,625,407
+Svatobořice-Mistřín|14|971,5084,186|Mistřín,971,5084,186|Svatobořice,984,5095,193
+Svatojanský Újezd|20|2426,3543,315
+Svatoslav|63|1319,3848,547
+Svatoslav|4|1302,4309,483
+Svatoňovice|38|1794,5667,530
+Svatá|1|1939,1962,446
+Svatá Maří|45|1065,1831,766|Brdo,1074,1842,792|Smrčná,1085,1815,613|Trhonín,1057,1824,714|Vícemily,1050,1840,781|Štítkov,1073,1830,764
+Svaté Pole|51|1751,2169,387|Budínek,1755,2190,376
+Svatý Jan|51|1637,2311,419|Bražná,1628,2298,381|Brzina,1636,2298,346|Drážkov,1651,2285,332|Hojšín,1654,2267,325|Hrachov,1666,2295,308|Skrýšov,1646,2300,364|Řadovy,1632,2276,400
+Svatý Jan nad Malší|72|824,2509,614|Chlum,800,2515,559|Sedlce,827,2496,535
+Svatý Jan pod Skalou|1|1969,2133,253|Sedlec,1978,2135,265|Záhrabská,1973,2120,382
+Svatý Jiří|70|1972,4270,399|Loučky,1981,4259,353|Sítiny,1965,4273,398
+Svatý Mikuláš|27|1991,3350,207|Lišice,1998,3392,207|Sulovice,2000,3405,212|Svatá Kateřina,2005,3334,203
+Sviadnov|12|1689,6328,277
+Svijanský Újezd|28|2587,3043,262|Jirsko 2.díl,2588,3024,295|Močítka,2581,3042,262
+Svijany|28|2572,3057,258
+Svinaře|1|1892,2184,281|Halouny,1888,2205,348|Lhotka,1903,2190,279
+Svinařov|23|2181,2050,305
+Svinošice|2|1334,4576,379
+Sviny|75|1364,4085,588
+Sviny|62|1187,2636,420|Kundratice,1178,2644,423
+Svinčany|40|1977,3640,259|Dolní Raškovice,1958,3646,280|Horní Raškovice,1963,3639,302
+Svitavy|58|1756,4468,441|Lačnov,1777,4475,440|Lány,1740,4479,431|Město,1756,4468,441|Předměstí,1760,4463,442
+Svitávka|2|1502,4598,317|Sasina,1514,4584,341
+Svoboda nad Úpou|61|2626,3816,519
+Svobodné Heřmanice|5|1946,5674,400
+Svojanov|58|1625,4410,461|Dolní Lhota,1602,4428,439|Hutě,1598,4445,423|Předměstí,1614,4421,448|Starý Svojanov,1624,4428,495|Studenec,1606,4436,523
+Svojek|55|2553,3456,443|Tample,2547,3467,402
+Svojetice|46|1971,2738,476
+Svojetín|52|2190,1621,390|Veclov,2175,1620,419
+Svojkov|71|2719,2599,366
+Svojkovice|18|1166,3636,633
+Svojkovice|53|1760,1648,395
+Svojšice|25|2003,3041,265|Bošice,2016,3032,249|Nová Ves III,1990,3035,273
+Svojšice|51|1573,2043,482|Kletice,1580,2049,490
+Svojšice|40|1965,3601,295
+Svojšín|59|1766,911,398|Holyně,1759,913,441|Nynkov,1760,894,486|Řebří,1763,881,462
+Svor|71|2792,2597,429|Rousínov,2803,2602,444
+Svrabov|62|1447,2627,481|Hejlov,1445,2634,474
+Svratka|75|1711,4032,638|Moravská Cikánka,1707,4051,639|Moravská Svratka,1707,4032,634|Česká Cikánka,1710,4052,633
+Svratouch|9|1724,4034,659|Karlštejn,1717,4055,741
+Svrkyně|47|2171,2295,302|Hole,2181,2264,322
+Svárov|64|1116,5625,292
+Svárov|23|2062,2151,386
+Svébohov|74|1920,4839,423
+Svémyslice|46|2146,2648,243
+Svépravice|41|1496,3233,515
+Svéradice|24|1371,1740,451
+Svésedlice|37|1572,5381,277
+Svídnice|54|2086,4223,320|Suchá Rybná,2098,4235,362
+Svídnice|9|1890,3814,293|Práčov,1876,3810,369
+Světce|19|1271,2941,521
+Světec|60|2576,1812,207|Chotějovice,2580,1792,202|Úpoř,2580,1839,312|Štrbice,2563,1841,321
+Světice|46|1970,2666,378
+Světlá|2|1566,4718,439
+Světlá Hora|5|2052,5379,631|Dětřichovice,2054,5438,590|Podlesí,2035,5341,692|Stará Voda,2052,5379,631|Suchá Rudná,2063,5358,689|Světlá,2045,5401,609
+Světlá nad Sázavou|13|1668,3404,404|Benetice,1683,3355,560|Dolní Březinka,1666,3382,434|Dolní Dlužiny,1717,3400,471|Horní Březinka,1676,3380,472|Horní Dlužiny,1711,3401,489|Josefodol,1691,3424,413|Kochánov,1647,3379,444|Leštinka,1664,3351,441|Lipnička,1657,3388,434|Mrzkovice,1663,3373,422|Opatovice,1701,3357,520|Radostovice,1639,3400,465|Závidkovice,1650,3409,450|Žebrákov,1686,3374,494
+Světlá pod Ještědem|28|2711,2986,540|Dolení Paseky,2712,2965,482|Hodky,2715,2973,555|Hoření Paseky,2721,2967,585|Jiříčkov,2709,2992,502|Křižany,2740,2966,650|Rozstání,2710,2972,504|Vesec,2709,2987,506
+Světlík|73|732,2211,779
+Světnov|75|1621,3955,605
+Světí|15|2257,3775,267
+Sychrov|28|2626,3089,387|Radostín,2633,3085,336|Sedlejovice,2638,3096,384|Třtí,2636,3069,317|Vrchovina,2648,3072,422
+Synalov|4|1433,4414,521
+Synkov-Slemeno|54|2147,4230,290|Jedlina,2152,4243,326|Slemeno,2147,4230,290|Synkov,2145,4215,287
+Syrov|41|1578,3178,449
+Syrovice|4|1080,4546,224
+Syrovátka|15|2155,3663,252
+Syrovín|14|1026,5264,235
+Sytno|59|1740,1042,422
+Syřenov|55|2499,3428,469|Újezdec,2485,3419,450|Žďár u Kumburku,2499,3404,509
+Sádek|58|1693,4226,535
+Sádek|51|1733,1983,484
+Sány|35|2125,3248,199
+Sázava|70|1908,4641,369
+Sázava|75|1560,3857,506|Česká Mez,1549,3871,581
+Sázava|0|1872,2897,295|Bělokozly,1850,2900,449|Dojetřice,1868,2873,406|Černé Budy,1877,2896,312|Čeřenice,1835,2918,414
+Sázavka|13|1734,3411,496
+Sýkořice|52|2035,1932,354
+Tachlovice|47|2014,2241,359
+Tachov|71|2543,2638,338
+Tachov|59|1795,634,491|Bíletín,1812,678,494|Malý Rapotín,1785,656,496|Mýto,1794,578,562|Oldřichov,1795,670,479|Světce,1803,609,500|Velký Rapotín,1768,652,503|Vilémov,1804,669,502|Vítkov,1815,654,529
+Tanvald|16|2737,3306,477|Šumburk nad Desnou,2742,3314,499|Žďár,2751,3301,543
+Tasov|14|907,5430,206
+Tasov|75|1288,4095,419
+Tasovice|2|1496,4442,642
+Tasovice|68|836,4156,214
+Tatce|25|2091,2977,205
+Tatenice|70|1871,4697,346
+Tatiná|44|1849,1300,437
+Tatobity|55|2571,3273,405|Žlábek,2568,3295,467
+Tatrovice|56|2277,697,589
+Tavíkovice|68|1034,4103,372|Dobronice,1025,4076,397
+Tašov|69|2615,2136,456
+Tchořovice|57|1437,1810,458
+Tehov|46|1972,2694,446
+Tehov|0|1735,2967,457|Nemíž,1743,2934,412|Petříny,1736,2941,431
+Tehovec|46|1981,2730,447
+Telecí|58|1695,4181,575
+Telnice|69|2733,1958,455|Liboňov,2726,1956,439|Varvažov,2723,1964,332
+Telnice|4|1102,4718,196|Nádražní čtvrť,1109,4730,209
+Telč|18|1184,3453,523|Studnice,1224,3455,612|Telč-Podolí,1181,3461,520|Telč-Staré Město,1182,3446,521|Telč-Vnitřní Město,1184,3453,523|Telč-Štěpnice,1187,3458,524
+Temelín|72|1193,2349,488|Březí u Týna nad Vltavou,1181,2387,492|Knín,1164,2385,476|Kočín,1160,2365,465|Křtěnov,1185,2381,500|Lhota pod Horami,1182,2316,438|Litoradlice,1174,2422,442|Podhájí,1180,2400,493|Sedlec,1174,2325,434|Temelínec,1176,2355,480|Zvěrkovice,1197,2407,450
+Temešvár|49|1356,2264,417
+Teplice|60|2640,1825,232|Hudcov,2629,1781,252|Nová Ves,2622,1823,343|Prosetice,2632,1843,204|Sobědruhy,2660,1853,221|Trnovany,2660,1843,251|Řetenice,2637,1803,240
+Teplice nad Bečvou|50|1529,5740,331
+Teplice nad Metují|36|2593,4170,469|Bohdašín,2592,4196,493|Dolní Teplice,2584,4173,465|Dědov,2566,4183,466|Horní Teplice,2606,4167,505|Javor,2566,4177,454|Lachov,2581,4190,506|Libná,2652,4109,601|Skály,2573,4138,657|Zdoňov,2632,4139,516
+Teplička|21|2149,852,459
+Teplá|7|1982,863,683|Babice,2005,807,717|Beranov,2001,899,727|Beranovka,1942,843,732|Beroun,1951,924,688|Bezvěrov,1947,823,729|Bohuslav,2033,805,702|Heřmanov,1957,917,709|Horní Kramolín,1979,804,731|Hoštěc,1992,826,701|Jankovice,1982,835,711|Kladruby,1996,920,711|Klášter,1967,877,665|Křepkovice,1943,881,697|Mrázov,1960,832,681|Nezdice,1951,906,686|Popovice,2024,811,678|Poutnov,2020,836,689|Pěkovice,1942,858,698|Rankovice,2011,856,691|Služetín,1990,800,755|Staré Sedlo,1941,942,621|Zahrádka,1934,920,619|Číhaná,2007,791,688
+Teplýšovice|0|1806,2802,466|Humenec,1795,2811,442|Kochánov,1794,2779,447|Zálesí,1817,2819,507|Čeňovice,1793,2794,464
+Terezín|14|956,4943,187
+Terezín|29|2511,2151,152|Nové Kopisty,2504,2121,150|Počaply,2521,2198,151|České Kopisty,2525,2168,150
+Terešov|53|1897,1700,407|Bílá Skála,1885,1678,447
+Tetov|40|2080,3446,213
+Tetín|1|1949,2102,279|Koda,1931,2117,325
+Tetín|20|2425,3632,344|Vidoň,2423,3647,349
+Tetčice|4|1170,4406,299
+Tečovice|67|1221,5587,209
+Tichonice|0|1777,2992,403|Chochol,1777,2979,403|Kácovec,1780,2978,382|Kácovská Lhota,1761,2996,411|Pelíškův Most,1789,2989,327|Soušice,1764,3007,382
+Tichov|67|1177,5983,461
+Tichá|34|1570,6221,360
+Tis|13|1705,3493,544|Kněž,1719,3486,544
+Tis u Blatna|44|2086,1348,596|Balková,2083,1301,493|Kračín,2091,1315,577
+Tisem|0|1756,2608,349
+Tismice|25|2056,2821,241|Limuzy,2058,2790,290
+Tisovec|9|1824,3915,436|Dřeveš,1831,3923,418|Kvasín,1842,3932,405|Otáňka,1834,3933,435|Vrbětice,1835,3917,440
+Tisová|70|1936,4225,290|Zaháj,1955,4217,289
+Tisová|59|1765,714,501|Hlinné,1757,748,482|Jemnice,1770,750,479|Kumpolec,1788,722,471|Lhotka,1778,716,489|Trnová,1778,690,487
+Tisá|69|2784,2031,541
+Tišice|33|2270,2554,165|Chrást,2263,2568,168|Kozly,2256,2560,168
+Tišnov|4|1349,4424,275|Hajánky,1371,4469,392|Hájek,1374,4475,430|Jamné,1379,4463,369|Pejškov,1315,4377,383
+Tišnovská Nová Ves|4|1384,4294,432
+Tištín|48|1307,5165,220
+Tlumačov|10|1404,929,464|Filipova Hora,1380,924,593
+Tlumačov|67|1254,5496,188
+Tlustice|1|1850,1886,375
+Tlučná|44|1724,1235,336
+Tmaň|1|1907,2034,355|Lounín,1905,2017,391|Slavíky,1916,2021,371
+Tochovice|51|1595,1992,491|Hořejany,1590,2016,497
+Tojice|42|1492,1627,438
+Tomice|0|1645,3157,438
+Topolany|66|1277,5040,233
+Topolná|64|1122,5544,201
+Toušice|25|1988,3006,262|Mlékovice,1981,3026,279
+Toužetín|30|2315,1886,339|Donín,2316,1894,344|Sulec,2309,1886,362
+Toužim|21|2060,985,613|Bezděkov,2007,976,692|Branišov,1993,1006,620|Dobrá Voda,1988,963,673|Dřevohryzy,1983,941,658|Kojšovice,2082,1007,624|Komárov,2041,1065,600|Kosmová,2035,974,632|Lachovice,2083,1039,607|Luhov,2032,1035,646|Nežichov,2010,1017,660|Políkno,2043,1019,639|Prachomety,2010,951,688|Radyně,2064,1038,607|Smilov,2058,1053,618|Třebouň,2023,1014,691
+Tovačov|50|1431,5288,203|Tovačov I-Město,1431,5288,203|Tovačov II-Annín,1419,5286,199
+Tovéř|37|1640,5319,248
+Točník|1|1885,1883,335
+Traplice|64|1131,5436,211
+Travčice|29|2503,2190,154|Nučničky,2507,2219,151
+Trboušany|4|1051,4463,212
+Trhanov|10|1420,846,452|Pila,1414,856,457
+Trhová Kamenice|9|1787,3816,530|Hluboká,1785,3784,602|Kameničky,1799,3789,553|Petrkov 3.díl,1787,3844,576|Polom,1780,3773,633|Rohozná,1806,3813,594|Zubří,1777,3801,630
+Trhové Dušníky|51|1714,2012,455
+Trhové Sviny|72|842,2639,466|Bukvice,846,2672,477|Březí,844,2601,447|Hrádek,828,2684,499|Jedovary,873,2579,470|Nežetice,850,2586,438|Něchov,832,2569,541|Otěvěk,855,2618,510|Pěčín,816,2672,486|Rankov,867,2601,494|Todně,838,2563,523|Třebíčko,865,2654,492|Veselka,874,2585,443|Čeřejov,868,2617,510
+Trhový Štěpánov|0|1711,3014,417|Dalkovice,1733,3005,392|Dubějovice,1702,3049,433|Sedmpány,1699,3067,436|Střechov nad Sázavou,1750,3012,386|Štěpánovská Lhota,1739,3025,374
+Trmice|69|2643,1994,149|Koštov,2632,1993,162|Újezd,2637,2006,212
+Trnava|67|1296,5842,353
+Trnava|63|1255,3924,433
+Trnov|54|2245,4164,295|Houdkovice,2228,4169,303|Zádolí,2242,4148,320|Záhornice,2237,4129,360
+Trnovany|29|2543,2179,213|Podviní,2548,2176,229
+Trnová|44|1861,1324,414
+Trnová|47|1915,2358,339
+Trnové Pole|68|945,4409,209
+Trnávka|40|2033,3461,207
+Trnávka|34|1685,6178,251
+Trojanovice|34|1520,6238,503
+Trojovice|9|1933,3920,255
+Trokavec|53|1647,1702,609
+Troskotovice|4|919,4438,195
+Troskovice|55|2512,3222,350|Jivina,2513,3218,344|Křenovy,2500,3223,323|Tachov,2518,3221,364
+Trotina|61|2410,3716,385
+Troubelice|37|1817,5081,255|Dědinka,1805,5059,278|Lazce,1803,5101,244|Pískov,1821,5049,316
+Troubky|50|1432,5349,199
+Troubky-Zdislavice|26|1230,5269,267|Troubky,1230,5269,267|Zdislavice,1224,5261,313
+Troubsko|4|1170,4511,268
+Trpišovice|13|1655,3332,481|Bilantova Lhota,1660,3328,456|Dobrovítova Lhota,1665,3316,452|Koňkovice,1649,3337,508|Remuta,1652,3353,410|Smrčná,1660,3345,386
+Trpík|70|1847,4570,405
+Trpín|58|1595,4402,606|Hlásnice,1611,4395,649
+Trpísty|59|1823,1059,448|Sviňomazy,1829,1042,452
+Trstěnice|7|1919,676,548|Horní Ves,1919,653,583
+Trstěnice|68|987,4195,267
+Trstěnice|58|1794,4349,422
+Trubská|1|1955,1993,346
+Trubín|1|1944,2002,286
+Truskovice|57|1104,2161,500|Dlouhá Ves,1107,2141,539
+Trusnov|40|2000,4044,261|Franclina,2002,4059,261|Opočno,1985,4044,249|Žíka,1998,4065,262
+Trutnov|61|2562,3924,422|Adamov,2542,3978,381|Babí,2618,3903,533|Bohuslavice,2549,3981,399|Bojiště,2546,3912,450|Dolní Předměstí,2566,3926,413|Dolní Staré Město,2574,3897,427|Horní Předměstí,2562,3901,436|Horní Staré Město,2579,3890,432|Kryblice,2562,3924,422|Lhota,2577,3981,428|Libeč,2601,3932,447|Nový Rokytník,2526,3919,500|Oblanov,2552,3871,451|Poříčí,2574,3949,394|Starý Rokytník,2537,3946,419|Studenec,2506,3942,491|Střední Předměstí,2565,3905,420|Střítež,2512,3911,513|Vnitřní Město,2561,3913,428|Volanov,2559,3878,399|Voletiny,2585,3936,434
+Tršice|37|1541,5427,265|Hostkovice,1549,5374,272|Lipňany,1531,5401,269|Přestavlky,1538,5376,279|Vacanovice,1546,5390,276|Zákřov,1546,5449,325
+Tržek|58|1886,4260,308
+Tuchlovice|23|2138,1991,391|Srby,2143,2022,387
+Tuchoměřice|47|2135,2282,311
+Tuchoraz|25|2049,2849,274
+Tuchořice|30|2285,1663,306|Nečemice,2241,1641,330|Třeskonice,2269,1652,397
+Tuhaň|33|2295,2517,164
+Tuhaň|71|2536,2467,277|Dolní Dubová Hora,2543,2497,292|Domašice,2562,2435,329|Obrok,2557,2449,300|Pavličky,2544,2492,281|Tuhanec,2549,2458,292
+Tuklaty|25|2085,2770,250|Tlustovousy,2091,2759,235
+Tulešice|68|1039,4207,296
+Tuněchody|9|1979,3841,237
+Tupadly|33|2442,2475,199
+Tupadly|27|1869,3403,291
+Tupesy|64|1084,5370,214
+Turkovice|40|1952,3549,353|Bumbalka,1949,3540,355|Rašovy,1964,3581,309
+Turnov|55|2587,3157,268|Bukovina,2607,3178,332|Daliměřice,2593,3150,287|Dolánky u Turnova,2603,3172,264|Hrubý Rohozec,2599,3157,286|Kadeřavec,2565,3137,309|Kobylka,2608,3171,332|Loužek,2616,3190,264|Malý Rohozec,2609,3158,307|Mašov,2573,3152,304|Mokřiny,2618,3155,355|Pelešany,2573,3159,288|Vazovec,2609,3162,289
+Turovec|62|1378,2769,423
+Turovice|50|1424,5581,238
+Tursko|47|2191,2322,296
+Tutleky|54|2134,4241,309|Dubí,2135,4260,335
+Tučapy|66|1233,4918,256
+Tučapy|64|1048,5331,315
+Tučapy|62|1291,2803,452|Brandlín,1306,2787,472|Dvorce,1285,2786,440
+Tučín|50|1454,5515,255
+Tuř|20|2395,3417,264
+Tuřany|7|2084,522,452|Lipoltov,2088,499,437|Návrší,2095,519,463
+Tuřany|23|2232,2029,324|Byseň,2238,2036,285
+Tuřice|31|2249,2769,185|Sobětuchy,2255,2763,196
+Tušovice|51|1576,2031,500
+Tužice|24|1335,1510,552
+Tvarožná|4|1192,4771,255
+Tvarožná Lhota|14|877,5359,200
+Tvorovice|48|1374,5222,234
+Tvořihráz|68|918,4136,221
+Tvrdkov|5|1895,5178,632|Mirotínek,1883,5159,474|Ruda,1863,5187,533
+Tvrdonice|6|760,4994,181
+Tvrzice|45|1122,1967,511
+Tymákov|43|1719,1510,400
+Tábor|62|1414,2658,456|Hlinice,1431,2720,440|Horky,1398,2646,485|Klokoty,1417,2645,452|Měšice,1405,2703,452|Náchod,1436,2661,460|Smyslov,1420,2720,435|Stoklasná Lhota,1449,2676,450|Větrovy,1390,2642,516|Všechov,1432,2617,481|Zahrádka,1428,2621,482|Záluží,1424,2708,460|Zárybničná Lhota,1405,2744,419|Čekanice,1427,2680,456|Čelkovice,1409,2662,411
+Tálín|49|1248,2227,394|Kukle,1257,2238,421
+Tísek|34|1793,6015,427
+Týn nad Bečvou|50|1517,5618,238
+Týn nad Vltavou|72|1223,2421,370|Hněvkovice na levém břehu Vltavy,1194,2443,363|Koloděje nad Lužnicí,1251,2420,356|Malá Strana,1220,2419,362|Netěchovice,1251,2446,448|Nuzice,1272,2456,397|Předčice,1220,2453,436|Vesce,1259,2423,369
+Týnec|24|1347,1264,510|Horní Lhota,1342,1279,544|Loreta,1360,1281,476|Rozpáralka,1343,1252,458
+Týnec|6|779,5013,171
+Týnec nad Labem|25|2042,3358,237|Lžovice,2038,3341,226|Vinařice,2035,3361,229
+Týnec nad Sázavou|0|1833,2590,270|Brodce,1834,2598,264|Chrást nad Sázavou,1841,2574,282|Krusičany,1805,2600,276|Pecerady,1837,2609,296|Podělusy,1836,2575,271|Zbořený Kostelec,1852,2593,265|Čakovice,1873,2593,311
+Týniště|42|1521,1418,528
+Týniště nad Orlicí|54|2151,4078,255|Křivice,2179,4111,284|Petrovice,2172,4043,245|Petrovičky,2171,4032,244|Rašovice,2148,4131,288|Štěpánovsko,2150,4056,250
+Týnišťko|70|1999,4097,265
+Týček|53|1869,1794,477
+Těchařovice|51|1599,2049,519
+Těchlovice|11|2696,2205,153
+Těchlovice|15|2208,3711,278
+Těchobuz|41|1510,2931,545
+Těchonín|70|2065,4618,492|Celné,2080,4617,480|Stanovník,2060,4616,516
+Těmice|14|1002,5265,209
+Těmice|41|1352,3060,629|Babín,1341,3081,625|Drahoňov,1359,3085,659|Dráchov,1329,3067,615|Knížata,1361,3095,666|Nový Drahoňov,1361,3073,656
+Těně|53|1751,1796,534
+Těrlicko|22|1766,6525,330|Dolní Těrlicko,1766,6525,330|Horní Těrlicko,1752,6483,313|Hradiště,1729,6520,306
+Těšany|4|1040,4770,214
+Těšetice|37|1593,5126,227|Rataje,1587,5111,228|Vojnice,1597,5140,230
+Těšetice|68|889,4158,227
+Těškov|53|1802,1698,514
+Těškovice|38|1814,6021,441
+Těšovice|56|2182,677,406
+Těšovice|45|1057,2024,504|Běleč,1049,2037,524|Bělečská Lhota,1039,2032,562
+Třanovice|12|1712,6529,305
+Třebařov|58|1830,4703,356
+Třebechovice pod Orebem|15|2201,3992,243|Krňovice,2191,3979,240|Nepasice,2208,3956,237|Polánky nad Dědinou,2214,4024,248|Štěnkov,2182,3999,243
+Třebelovice|63|1022,3666,475
+Třebenice|29|2476,1990,225|Kocourov,2524,1942,405|Kololeč,2477,1975,261|Lhota,2507,1904,478|Lipá,2511,1926,381|Medvědice,2517,1926,393|Mrsklesy,2507,1925,374|Sutom,2501,1973,366|Teplá,2490,1965,270
+Třebenice|63|1164,4016,483|Chroustov,1162,4050,434|Plešice,1164,4037,452
+Třebestovice|35|2125,2958,199
+Třebeň|7|2129,400,439|Chocovice,2115,414,426|Doubí,2119,402,429|Dvorek,2135,408,444|Horní Ves,2127,376,452|Lesina,2130,442,431|Lesinka,2127,418,444|Nový Drahov,2138,392,441|Povodí,2137,430,432|Vokov,2112,430,424
+Třebešice|27|1928,3338,228
+Třebešice|0|1775,2832,430
+Třebešov|54|2168,4204,307
+Třebichovice|23|2190,2079,273|Saky,2197,2098,262
+Třebihošť|61|2433,3710,438|Dolní Dehtov,2428,3725,439|Horní Dehtov,2426,3732,466
+Třebnouševes|20|2339,3652,276|Ostrov,2335,3643,270|Vinice,2342,3634,283
+Třeboc|52|2214,1753,456
+Třebohostice|57|1333,1861,487|Zadní Zborovice,1331,1844,508
+Třebom|38|2046,6025,228
+Třebonín|27|1870,3313,337
+Třebosice|40|1997,3735,236
+Třebotov|47|1972,2291,355|Kala,1964,2281,314|Solopisky,1963,2294,281
+Třebovice|70|1859,4502,417
+Třebovle|25|2027,2962,257|Borek,2032,2945,312|Království,2015,2947,307|Miškovice,2034,2993,228
+Třeboň|19|1004,2771,439|Branná,964,2783,440|Břilice,1018,2742,434|Holičky,1008,2802,442|Nová Hlína,1033,2794,432|Přeseka,1041,2731,431|Stará Hlína,1040,2811,431|Třeboň I,1004,2771,439|Třeboň II,1006,2763,435
+Třebsko|51|1626,1968,531
+Třebusice|23|2201,2181,286|Holousy,2198,2166,298
+Třebušín|29|2600,2205,334|Dolní Týnec,2599,2238,350|Horní Týnec,2604,2237,401|Kotelice,2588,2230,349|Řepčice,2609,2191,429
+Třebívlice|29|2458,1899,276|Blešno,2481,1904,436|Dřemčice,2474,1913,346|Dřevce,2497,1876,572|Leská,2479,1887,402|Skalice,2497,1889,513|Staré,2480,1895,364|Šepetely,2468,1890,339
+Třebíz|23|2270,1991,312
+Třebíč|63|1218,3874,414|Borovina,1206,3856,428|Budíkovice,1256,3873,487|Horka-Domky,1207,3880,471|Jejkov,1215,3886,399|Nové Dvory,1220,3885,434|Nové Město,1215,3892,406|Pocoucov,1243,3895,447|Podklášteří,1218,3874,414|Ptáčov,1229,3927,431|Račerovice,1249,3834,492|Slavice,1176,3877,490|Sokolí,1227,3831,412|Stařečka,1214,3871,405|Týn,1224,3873,456|Vnitřní Město,1215,3882,405|Zámostí,1218,3880,410|Řípov,1216,3848,403
+Třebčice|42|1483,1612,426
+Třebějice|62|1244,2820,457
+Třebětice|26|1319,5519,204
+Třebětice|19|1048,3521,487
+Třebětín|27|1771,3269,566|Hostkovice,1769,3290,521|Víckovice,1795,3274,473
+Třemešná|5|2205,5575,368|Damašek,2222,5569,366|Rudíkovy,2186,5580,398
+Třemešné|59|1625,696,511|Bezděkov,1622,691,490|Dubec,1630,723,493|Nová Ves,1629,646,606|Pavlíkov,1617,718,512
+Třemošnice|9|1869,3580,305|Hedvikov,1870,3592,365|Kubíkovy Duby,1847,3597,410|Lhůty,1886,3572,389|Podhradí,1879,3589,470|Skoranov,1880,3620,439|Starý Dvůr,1876,3607,416|Závratec,1880,3569,313
+Třemošná|44|1816,1395,350|Záluží,1813,1369,352
+Třesov|63|1180,4083,450
+Třesovice|15|2265,3689,252|Popovice,2255,3682,249
+Třešovice|57|1211,1981,464
+Třeštice|18|1246,3453,586
+Třeština|74|1796,4964,258
+Třešť|18|1291,3482,551|Buková,1309,3446,617|Salavice,1331,3489,541|Čenkov,1283,3441,571
+Tři Dvory|25|2032,3256,199
+Tři Sekery|7|1942,617,670|Chodovská Huť,1920,608,595|Krásné,1957,615,680|Tachovská Huť,1934,603,623
+Tři Studně|75|1613,4036,733
+Třibřichy|9|1965,3739,253
+Třinec|12|1678,6671,310|Dolní Líštná,1687,6676,320|Guty,1649,6596,440|Horní Líštná,1692,6704,366|Kanada,1673,6643,347|Karpentná,1631,6681,416|Kojkovice,1703,6691,410|Konská,1684,6631,322|Lyžbice,1667,6682,320|Nebory,1680,6615,330|Oldřichovice,1653,6631,399|Osůvky,1703,6666,374|Staré Město,1678,6671,310|Tyra,1621,6648,460
+Třtice|52|2185,1863,448
+Třtěnice|20|2377,3469,254
+Ublo|67|1233,5901,388
+Ubušínek|75|1610,4282,599
+Uhelná|17|2365,5027,312|Dolní Fořt,2373,5036,284|Horní Fořt,2375,5016,304|Hraničky,2316,4974,718|Nové Vilémovice,2334,4987,604|Červený Důl,2353,4991,503
+Uhelná Příbram|13|1768,3586,486|Jarošov,1755,3579,506|Petrovice u Uhelné Příbramě,1775,3560,445|Pukšice,1772,3610,438|Přísečno,1780,3614,416
+Uhersko|40|1992,4018,250
+Uherské Hradiště|64|1070,5460,182|Jarošov,1086,5503,187|Mařatice,1064,5487,236|Míkovice,1038,5504,190|Rybárny,1074,5461,179|Sady,1051,5479,182|Vésky,1045,5502,192
+Uherský Brod|64|1025,5647,248|Havřice,1035,5618,201|Maršov,1073,5679,294|Těšov,1033,5675,225|Újezdec,1037,5686,229
+Uherský Ostroh|64|986,5390,178|Kvačice,990,5411,182|Ostrožské Předměstí,987,5402,176
+Uherčice|68|913,3630,430|Mešovice,924,3593,440
+Uherčice|6|968,4653,177
+Uhlířov|38|1897,5841,300
+Uhlířská Lhota|25|2079,3391,243|Rasochy,2090,3408,240
+Uhlířské Janovice|27|1880,3065,426|Bláto,1890,3029,405|Janovická Lhota,1860,3079,482|Kochánov,1846,3056,500|Malejovice,1847,3036,491|Mitrov,1855,3048,503|Opatovice II,1853,3030,477|Silvánka,1865,3046,457
+Uhy|23|2284,2274,206
+Uhřice|66|1172,5079,267
+Uhřice|2|1595,4735,408
+Uhřice|26|1282,5201,247
+Uhřice|14|1050,4948,223
+Uhřičice|50|1372,5290,200
+Uhřínov|75|1350,3938,497|Šeborov,1357,3936,501
+Ujkovice|31|2367,3100,251
+Ujčov|75|1488,4331,344|Dolní Čepí,1478,4348,335|Horní Čepí,1487,4358,475|Kovářová,1472,4316,535|Lískovec,1482,4317,503
+Unhošť|23|2085,2130,390
+Uničov|37|1771,5121,243|Benkov,1768,5073,241|Brníčko,1772,5141,238|Dolní Sukolom,1790,5134,240|Dětřichov,1736,5124,231|Horní Sukolom,1803,5136,249|Nová Dědina,1799,5121,244|Renoty,1740,5104,231|Střelice,1752,5090,232
+Unkovice|4|1019,4604,180
+Unín|4|1382,4491,461
+Unčín|75|1608,4246,479
+Urbanice|15|2180,3727,242
+Urbanice|40|1974,3567,296
+Urbanov|18|1214,3514,555
+Určice|48|1430,5073,254
+Uzenice|57|1473,1960,491
+Uzeničky|57|1489,1952,511|Černívsko,1475,1937,467
+Vacenovice|14|945,5174,202
+Vacov|45|1137,1729,732|Benešova Hora,1123,1698,757|Javorník,1139,1664,969|Lhota nad Rohanovem,1139,1689,817|Milíkov,1147,1693,753|Miřetice,1133,1737,723|Mladíkov,1123,1718,722|Nespice,1117,1746,686|Ptákova Lhota,1128,1755,809|Přečín,1143,1742,662|Rohanov,1134,1703,737|Vlkonice,1131,1727,728|Čábuze,1115,1712,675|Žár,1115,1763,652
+Vacovice|57|1140,1781,709
+Val|54|2311,4181,353|Provoz,2300,4193,374
+Val|62|1146,2756,423|Hamr,1156,2759,418
+Valašská Bystřice|65|1415,6110,472
+Valašská Polanka|65|1262,5997,388
+Valašská Senice|65|1225,6117,551
+Valašské Klobouky|67|1141,6008,404|Lipina,1132,5985,426|Mirošov,1148,5980,392|Smolina,1158,5996,412
+Valašské Meziříčí|65|1472,5971,309|Bynina,1496,5974,309|Hrachovec,1465,6002,317|Juřinka,1488,5939,343|Krásno nad Bečvou,1477,5975,296|Lhota,1483,5915,367|Podlesí,1453,5978,316
+Valašské Příkazy|67|1166,6054,434
+Valchov|2|1470,4720,484
+Valdice|20|2455,3385,309
+Valdíkov|63|1247,3985,444
+Valeč|21|2174,1255,520|Jeřeň,2166,1257,523|Kostrčany,2151,1262,475|Nahořečice,2148,1276,462|Velký Hlavákov,2163,1204,615
+Valeč|63|1144,4036,443
+Valkeřice|11|2702,2322,413|Sluková,2682,2298,508
+Valtice|6|741,4755,195|Úvaly,744,4702,212
+Valtrovice|68|794,4221,193
+Valy|7|1977,655,566
+Valy|40|2030,3617,218
+Valšov|5|1933,5438,525
+Vamberk|54|2118,4291,316|Merklovice,2109,4305,356|Peklo,2130,4311,342
+Vanov|18|1208,3414,587
+Vanovice|2|1567,4666,432|Drválovice,1565,4650,463
+Vanůvek|18|1222,3423,606
+Varnsdorf|11|2912,2618,338|Studánka,2909,2567,522|Světliny 1.díl,2899,2578,523
+Varvažov|49|1439,2143,430|Zbonín,1448,2180,404|Štědronín-Plazy,1422,2187,377
+Vatín|75|1525,3967,558
+Vavřinec|2|1403,4720,542|Nové Dvory,1379,4715,517|Punkevní žleb,1373,4722,431|Suchdol,1392,4721,509|Veselice,1396,4712,548
+Vavřinec|27|1914,3033,405|Chmeliště,1898,3053,402|Žíšov,1904,3064,396
+Vchynice|29|2510,2020,201|Radostice,2508,2013,274
+Vedrovice|68|1021,4378,254
+Vejprnice|44|1730,1276,334
+Vejprty|8|2492,1032,724|Výsada,2446,1022,801|České Hamry,2440,1016,803
+Vejvanov|53|1869,1652,459
+Vejvanovice|9|1971,3880,240
+Velatice|4|1197,4754,249
+Velehrad|64|1105,5394,212
+Velemyšleves|30|2403,1564,242|Minice,2393,1579,242|Truzenice,2395,1573,244|Velemyšleves-Průmyslová zóna Triangle,2379,1577,280|Zálezly,2407,1552,251
+Velemín|29|2539,1977,292|Boreč,2509,1989,334|Bílinka,2521,2002,271|Bílý Újezd,2547,1976,327|Březno,2525,1975,322|Dobkovičky,2557,2007,304|Hrušovka,2554,1985,350|Kletečná,2568,1985,472|Milešov,2540,1938,381|Oparno,2539,2009,279|Režný Újezd,2518,1994,292
+Velenice|35|2214,3226,202
+Velenice|71|2719,2664,284
+Velenka|35|2140,2896,195
+Velenov|2|1487,4733,569
+Veletiny|64|1037,5562,196
+Veletov|25|2028,3305,200
+Velečín|44|2074,1402,439|Ostrovec,2073,1422,460
+Veleň|46|2173,2554,214|Mírovice,2168,2543,221
+Velešovice|66|1179,4849,229
+Velešín|73|829,2463,554|Bor,813,2450,557|Chodeč,815,2464,548|Holkov,844,2455,542|Skřidla,831,2435,554
+Velhartice|24|1265,1390,609|Braníčkov,1264,1344,695|Chotěšov,1257,1356,706|Drouhavec,1265,1428,651|Hory Matky Boží,1268,1435,678|Jarkovice,1230,1342,825|Konín,1274,1419,651|Nemilkov,1267,1362,644|Radvanice,1241,1351,765|Stojanovice,1249,1371,699|Tvrdoslav,1275,1345,592
+Velichov|21|2284,1010,347
+Velichovky|36|2357,3842,305|Hustířany,2351,3815,299
+Veliká Ves|46|2244,2455,192
+Veliká Ves|8|2270,1375,277|Nové Třebčice,2281,1354,288|Podlesice,2279,1331,300|Vitčice,2285,1341,293|Široké Třebčice,2282,1385,272
+Velim|25|2060,3107,207|Vítězov,2047,3119,220
+Veliny|40|2071,4054,290
+Veliš|0|1669,2823,444|Lipiny u Veliše,1666,2805,500|Nespery,1679,2801,448|Sedlečko,1659,2806,453
+Veliš|20|2408,3318,320|Vesec,2400,3322,294
+Velká Bukovina|11|2730,2397,323|Karlovka,2742,2398,374|Malá Bukovina,2746,2377,418
+Velká Buková|52|2035,1847,433|Kalubice,2049,1825,367|Malá Buková,2034,1804,433
+Velká Bystřice|37|1594,5364,249
+Velká Bíteš|75|1289,4226,477|Bezděkov,1301,4175,528|Březka,1285,4163,488|Holubí Zhoř,1292,4141,484|Janovice,1287,4234,485|Jestřabí,1271,4192,489|Jindřichov,1265,4200,527|Jáchymov,1304,4159,530|Košíkov,1267,4238,519|Ludvíkov,1255,4258,518|Pánov,1316,4287,493
+Velká Chmelištná|52|2064,1552,524|Hůrky,2075,1559,547
+Velká Chyška|41|1512,3037,575
+Velká Dobrá|23|2110,2070,405
+Velká Hleďsebe|7|1962,668,559|Klimentov,1966,664,562|Malá Hleďsebe,1947,650,591
+Velká Jesenice|36|2361,4038,284|Veselice,2347,4019,266|Volovka,2355,4006,262
+Velká Kraš|17|2363,5146,256
+Velká Lečice|51|1815,2323,304
+Velká Lhota|65|1438,6036,532|Malá Lhota,1440,6019,617
+Velká Losenice|75|1581,3837,545|Pořežín,1578,3806,540
+Velká Polom|39|1864,6093,337
+Velká Skrovnice|70|2030,4317,411|Malá Skrovnice,2039,4310,412
+Velká Turná|57|1340,1959,445
+Velká nad Veličkou|14|883,5521,286
+Velká Štáhle|5|1930,5357,551
+Velké Albrechtice|34|1750,6044,246
+Velké Bílovice|6|849,4892,178
+Velké Březno|69|2663,2142,149|Valtířov,2674,2126,143
+Velké Chvojno|69|2732,2037,419|Arnultovice,2714,2046,451|Luční Chvojno,2723,2054,458|Malé Chvojno,2740,2028,411|Mnichov,2723,2076,486|Žďár,2727,2022,397
+Velké Hamry|16|2714,3315,409|Bohdalovice,2716,3326,468
+Velké Heraltice|38|1975,5729,350|Košetice,1959,5689,386|Malé Heraltice,1981,5685,432|Sádek,1952,5748,362|Tábor,1997,5749,334
+Velké Hostěrádky|6|1033,4870,218
+Velké Hoštice|38|1936,5974,252
+Velké Hydčice|24|1299,1668,436
+Velké Janovice|75|1588,4220,592
+Velké Karlovice|65|1361,6284,511|Malé Karlovice,1345,6324,628
+Velké Kunětice|17|2317,5266,351
+Velké Losiny|74|2032,5041,397|Bukovice,2073,5059,529|Ludvíkov,2026,5013,429|Maršíkov,2036,5072,433|Žárová,2054,5015,489
+Velké Meziříčí|75|1355,4012,427|Dolní Radslavice,1349,4058,501|Hrbov,1366,3955,532|Kúsky,1354,4073,558|Lhotky,1357,4061,552|Mostiště,1379,4017,453|Olší nad Oslavou,1403,3992,543|Svařenov,1368,3946,525
+Velké Němčice|6|992,4672,183
+Velké Opatovice|2|1612,4679,380|Bezděčí,1608,4616,537|Brťov u Velkých Opatovic,1617,4640,431|Korbelova Lhota,1616,4620,470|Svárov,1592,4617,469|Velká Roudka,1595,4658,439
+Velké Pavlovice|6|905,4816,183
+Velké Petrovice|36|2517,4206,485|Maršov nad Metují,2530,4190,446|Petrovice,2517,4206,485|Petrovičky,2509,4198,502
+Velké Popovice|46|1923,2639,418|Brtnice,1914,2635,385|Dub,1895,2669,378|Dubiny,1889,2654,379|Klenové,1891,2639,371|Krámský,1903,2658,375|Křivá Ves,1894,2661,356|Lojovice,1897,2649,427|Mokřany,1894,2634,352|Řepčice,1903,2622,380
+Velké Poříčí|36|2462,4189,361
+Velké Přílepy|47|2160,2314,281
+Velké Přítočno|23|2116,2128,389
+Velké Svatoňovice|61|2532,4029,373|Markoušovice,2563,4010,507
+Velké Tresné|75|1575,4380,570
+Velké Všelisy|31|2379,2745,283|Krušiny,2371,2769,275|Malé Všelisy,2383,2748,275|Zamachy,2385,2718,284
+Velké Žernoseky|29|2539,2064,152
+Velký Beranov|18|1405,3667,531|Bradlo,1393,3656,515|Jeclov,1385,3672,516
+Velký Bor|24|1365,1701,452|Jetenovice,1376,1669,476|Slivonice,1370,1785,504
+Velký Borek|33|2345,2515,179|Mělnická Vrutice,2347,2553,199|Skuhrov,2340,2511,184
+Velký Chlumec|1|1828,2087,418|Malý Chlumec,1819,2086,461
+Velký Karlov|68|805,4305,204
+Velký Luh|7|2199,372,485
+Velký Malahov|10|1624,955,507|Jivjany,1631,979,460|Ostromeč,1612,961,510
+Velký Osek|25|2099,3186,192
+Velký Ořechov|67|1109,5668,379
+Velký Ratmírov|19|1178,2937,516
+Velký Rybník|41|1490,3308,480
+Velký Týnec|37|1552,5338,225|Vsisko,1552,5314,214|Čechovice,1557,5360,246
+Velký Třebešov|36|2393,4006,278
+Velký Valtinov|71|2743,2735,312
+Velký Vřešťov|61|2358,3752,273
+Velký Újezd|37|1579,5483,374
+Velký Šenov|11|2991,2374,362|Janovka,2980,2407,453|Knížecí,2976,2414,485|Leopoldka,2983,2389,383|Malý Šenov,2987,2391,377|Staré Hraběcí,2974,2402,414
+Veltruby|25|2071,3185,192|Hradišťko I,2058,3189,194
+Veltrusy|33|2270,2329,176
+Veltěže|30|2353,1875,204
+Velvary|23|2282,2236,191|Ješín,2264,2191,202|Malá Bučina,2256,2253,251|Velká Bučina,2269,2247,232
+Vendolí|58|1740,4413,492
+Vendryně|12|1667,6713,359
+Vepřová|75|1612,3827,632
+Vepříkov|13|1744,3571,504|Miřátky,1742,3529,490
+Verměřovice|70|2005,4563,391
+Verneřice|11|2661,2301,499|Loučky,2659,2327,461|Příbram,2670,2259,556|Rychnov,2687,2262,606|Rytířov,2696,2238,475|Čáslav,2662,2274,535
+Vernéřovice|36|2615,4221,459
+Vernířovice|74|2032,5130,521
+Verušičky|21|2142,1174,577|Albeřice,2165,1166,627|Budov,2139,1146,598|Hřivínov,2156,1116,620|Luka,2156,1151,608|Malý Hlavákov,2174,1203,660|Týniště,2146,1182,567|Vahaneč,2140,1126,626|Záhoří,2152,1136,646
+Ves Touškov|42|1662,1119,386|Mířovice,1655,1083,403
+Vesce|62|1250,2677,467|Mokrá,1256,2673,465|Čeraz,1247,2692,428
+Veselice|31|2396,3127,343
+Veselá|41|1319,3227,628
+Veselá|55|2547,3309,372|Bítouchov,2533,3304,413|Kotelsko,2552,3293,357|Vranovsko,2550,3332,528|Žďár,2543,3308,393
+Veselá|67|1237,5775,354
+Veselá|53|1695,1603,452
+Veselé|11|2785,2374,267|Veselíčko 1.díl,2766,2385,352
+Veselí|40|2011,3619,236
+Veselí nad Lužnicí|62|1184,2697,430|Horusice,1164,2671,420|Veselí nad Lužnicí I,1184,2697,430|Veselí nad Lužnicí II,1187,2707,410
+Veselí nad Moravou|14|954,5376,172|Milokošť,968,5395,173|Zarazice,939,5365,177
+Veselíčko|50|1532,5509,289|Tupec,1539,5520,281
+Veselíčko|49|1388,2357,468|Bilina,1382,2366,464
+Veselý Žďár|13|1640,3526,501
+Vestec|47|1980,2505,331
+Vestec|36|2422,4021,338|Hostinka,2427,4010,357|Větrník,2418,4012,331
+Vestec|35|2240,3146,191
+Veverská Bítýška|4|1276,4437,235
+Veverské Knínice|4|1237,4402,336
+Vevčice|68|962,4044,267
+Veřovice|34|1539,6114,414
+Vidice|27|1917,3165,427|Karlov t. Doubrava,1929,3173,421|Nová Lhota,1919,3204,344|Roztěž,1909,3194,373|Tuchotice,1924,3183,398
+Vidice|10|1614,836,502|Chřebřany,1582,856,455|Libosváry,1598,840,465
+Vidim|33|2468,2526,351
+Vidlatá Seč|58|1836,4205,437
+Vidnava|17|2372,5186,234
+Vidochov|20|2513,3566,477|Stupná,2495,3584,402
+Vidonín|75|1380,4222,526
+Vidov|72|927,2495,400
+Vidče|65|1442,6095,381
+Vigantice|65|1444,6184,410
+Vikantice|74|2136,4993,609
+Vikýřovice|74|1978,5012,335
+Vilantice|61|2366,3789,303|Chotěborky,2360,3788,334
+Vilice|62|1564,2864,495|Hrnčíře,1583,2857,441
+Vilémov|11|2991,2335,336|Dolina,2988,2318,350
+Vilémov|37|1635,4995,392
+Vilémov|13|1816,3536,356|Dálčice,1786,3562,432|Hostovlice,1785,3528,418|Jakubovice,1785,3517,413|Klášter,1810,3530,344|Košťany,1786,3550,425|Spytice,1837,3522,314|Zhoř,1787,3508,425|Ždánice,1794,3554,407
+Vilémov|8|2301,1312,303|Blov,2326,1296,316|Vinaře,2332,1313,298|Zahořany,2312,1311,294
+Vilémovice|2|1364,4747,494
+Vilémovice|13|1686,3322,431
+Vimperk|45|1052,1774,696|Arnoštka,1004,1776,865|Boubská,1068,1799,715|Bořanovice,1078,1804,607|Cejsice,1074,1756,842|Hrabice,1065,1764,805|Klášterec,1036,1756,783|Korkusova Huť,1014,1769,842|Křesanov,1069,1743,852|Lipka,1021,1735,899|Michlova Huť,1018,1709,946|Modlenice,1078,1766,766|Pravětín,1043,1807,768|Skláře,1039,1782,881|Solná Lhota,1030,1763,818|Sudslavice,1089,1792,607|U Sloupů,1061,1737,867|Veselka,1026,1821,918|Vimperk I,1052,1774,696|Vimperk II,1062,1774,744|Vimperk III,1056,1794,705|Vnarovy,1089,1779,712|Výškovice,1087,1781,687
+Vinary|15|2290,3429,255|Janovice,2274,3423,248|Kozojídky,2293,3408,252|Smidarská Lhota,2286,3456,255
+Vinary|70|1959,4060,276
+Vinaře|27|1909,3501,242|Vinice,1920,3491,235
+Vinařice|1|1893,2098,414
+Vinařice|23|2176,2091,354
+Vinařice|31|2374,2952,294
+Vinařice|30|2266,1823,305|Divice,2277,1815,333
+Vincencov|48|1406,5062,343
+Vinec|31|2395,2870,246
+Viničné Šumice|4|1214,4825,299
+Vintířov|56|2234,717,455
+Vitice|25|2031,2915,301|Chotýš,2020,2898,289|Dobré Pole,2001,2927,338|Hřiby,2035,2920,290|Lipany,2035,2939,307|Močedník,2018,2911,303
+Vitiněves|20|2393,3378,267
+Vitín|72|1089,2546,506
+Vitčice|48|1312,5241,244
+Vitějovice|45|1046,2073,517
+Vizovice|67|1223,5855,291|Chrastěšov,1250,5856,369
+Višňová|51|1706,2145,410
+Višňová|28|2967,3025,235|Andělka,3002,2994,300|Filipovka,2988,3020,238|Loučná,2992,3010,300|Minkovice,2952,3029,238|Poustka,2960,3033,235|Předlánce,2972,3040,233|Saň,2986,3003,260|Víska,2944,3028,243
+Višňová|19|1219,2841,481
+Višňové|68|982,4150,338
+Vižina|1|1857,2105,350
+Vlachova Lhota|67|1150,5953,450
+Vlachovice|67|1124,5940,348|Vrbětice,1113,5940,340
+Vlachovice|75|1597,4041,756
+Vlachovo Březí|45|1081,1958,554|Chocholatá Lhota,1080,1989,543|Dachov,1057,1917,736|Dolní Kožlí,1062,1933,750|Doubrava,1079,1932,683|Horní Kožlí,1063,1920,820|Mojkov,1065,1905,828|Uhřice,1084,1914,756
+Vladislav|63|1210,3988,387|Hostákov,1232,3972,456|Střížov,1198,3977,461
+Vlasatice|4|934,4484,183
+Vlastec|49|1366,2212,440|Struhy,1367,2238,399|Červený Újezdec,1373,2223,430
+Vlastiboř|16|2665,3312,494
+Vlastiboř|62|1258,2637,433|Svinky,1270,2619,444|Záluží,1248,2658,451
+Vlastibořice|28|2619,3052,386|Jivina,2626,3059,403|Sedlíšťka,2623,3035,379|Slavíkov,2635,3055,311
+Vlastislav|29|2497,1955,293
+Vlastějovice|27|1731,3175,361|Budčice,1721,3183,344|Březina,1730,3161,340|Kounice,1718,3171,430|Milošovice,1716,3159,433|Pavlovice,1743,3214,505|Skala,1723,3180,372|Volavá Lhota,1734,3207,469
+Vlačice|27|1943,3437,223|Výčapy,1945,3452,216
+Vlašim|0|1706,2899,371|Bolina,1680,2954,474|Domašín,1715,2877,382|Hrazená Lhota,1705,2842,402|Nesperská Lhota,1694,2829,407|Polánka,1697,2853,379|Znosim,1701,2870,384
+Vlkaneč|27|1806,3403,430|Kozohlody,1814,3414,408|Přibyslavice,1842,3406,377
+Vlkanov|10|1489,805,451
+Vlkanov|13|1716,3357,538
+Vlkančice|46|1902,2897,362|Pyskočely,1879,2865,299
+Vlkava|31|2271,2961,208|Bor,2286,2948,207
+Vlkov|62|1151,2725,417
+Vlkov|75|1324,4200,506
+Vlkov|72|1113,2522,506
+Vlkov|36|2313,3898,254
+Vlkov pod Oškobrhem|35|2156,3220,233
+Vlkovice|7|1949,739,668|Martinov,1938,750,645
+Vlkoš|14|990,5164,195
+Vlkoš|50|1396,5419,201|Kanovsko,1393,5422,200
+Vlksice|49|1481,2441,474|Dobřemilice,1490,2430,518|Klokočov,1493,2444,609|Střítež,1500,2431,554
+Vlčatín|63|1306,3949,532
+Vlčetínec|19|1264,3055,548
+Vlčeves|62|1357,2900,560|Svatá Anna,1367,2910,594
+Vlčice|61|2563,3822,381
+Vlčice|17|2345,5046,352|Bergov,2337,5053,372|Dolní Les,2349,5067,339|Vojtovice,2323,5034,466
+Vlčkov|58|1908,4350,422
+Vlčkovice v Podkrkonoší|61|2413,3911,287|Dolní Vlčkovice,2413,3911,287|Horní Vlčkovice,2411,3928,295
+Vlčková|67|1311,5763,378
+Vlčnov|64|1010,5582,223
+Vlčtejn|42|1615,1496,522|Chlumánky,1611,1502,482
+Vlčí|42|1512,1360,484
+Vlčí Habřina|40|2086,3596,224
+Vnorovy|14|931,5350,183|Lidéřovice,923,5340,182
+Vochov|44|1757,1279,354
+Vodice|62|1464,2909,607|Babčice,1468,2896,628|Domamyšl,1467,2877,657|Hájek,1459,2894,631|Malešín,1455,2905,620|Osikovec,1476,2895,636
+Vodochody|46|2207,2398,256|Hoštice,2202,2407,255
+Vodranty|27|1890,3336,268
+Vodslivy|0|1850,2837,461
+Voděrady|2|1482,4558,374
+Voděrady|70|1950,4285,384|Džbánov,1952,4308,429
+Voděrady|54|2209,4153,368|Ježkovice,2191,4139,421|Nová Ves,2207,4121,430|Uhřínovice,2192,4160,345|Vojenice,2217,4132,382|Vyhnanice,2199,4115,430
+Vodňany|57|1148,2175,405|Hvožďany,1123,2192,428|Křtětice,1175,2149,413|Pražák,1147,2141,421|Radčice,1170,2188,402|Vodňanské Svobodné Hory,1131,2124,505|Vodňany I,1148,2175,405|Vodňany II,1142,2178,405|Újezd,1126,2197,427|Čavyně,1159,2209,398
+Vohančice|4|1322,4394,325
+Vojkov|0|1652,2520,452|Bezmíř,1652,2539,504|Křenovice,1636,2535,436|Lhotka,1650,2563,553|Minartice,1668,2533,472|Podolí,1648,2519,418|Sledovice,1679,2538,475|Voračice,1662,2554,498|Zahrádka,1630,2537,482
+Vojkovice|21|2303,1016,337|Jakubov,2310,1032,362
+Vojkovice|12|1682,6468,313
+Vojkovice|4|1051,4608,184
+Vojkovice|33|2296,2375,171|Bukol,2315,2394,168|Dědibaby,2311,2360,168|Křivousy,2306,2372,167
+Vojníkov|49|1354,2177,424|Držov,1362,2169,422|Louka,1378,2164,421
+Vojnův Městec|75|1679,3878,589|Nová Huť,1672,3916,698
+Vojslavice|41|1593,3229,431
+Vojtanov|7|2168,317,523|Antonínova Výšina,2139,322,498|Mýtinka,2146,304,510|Zelený Háj,2154,304,523
+Vojtěchov|9|1789,3974,530|Pláňavy,1769,3953,634
+Vokov|41|1396,3220,533
+Volanice|20|2336,3398,263
+Volary|45|909,1887,762|Chlum,866,1909,783|Mlynářovice,963,1898,792
+Volduchy|53|1776,1623,406
+Volenice|57|1252,1748,467|Ohrazenice,1234,1746,465|Tažovice,1231,1766,485|Tažovická Lhota,1236,1771,524|Vojnice,1226,1708,545
+Volenice|51|1548,1884,564|Bubovice,1552,1928,509|Nouzov,1552,1877,608|Pročevily,1555,1891,561
+Volevčice|18|1211,3445,541
+Volevčice|32|2435,1690,219
+Voleč|40|2117,3573,267
+Volfartice|71|2730,2453,324|Nová Ves,2746,2444,359
+Volfířov|19|1107,3370,498|Brandlín,1142,3316,601|Lipová,1126,3389,543|Poldovka,1154,3332,703|Radlice,1123,3325,578|Velká Lhota,1141,3335,603|Řečice,1138,3368,547|Šach,1125,3358,548
+Volyně|57|1166,1886,463|Račí,1149,1911,482|Starov,1154,1848,603|Zechovice,1157,1865,525|Černětice,1143,1908,497
+Volárna|25|2092,3240,195
+Vonoklasy|47|1950,2277,332
+Vortová|9|1713,3936,612|Lhoty,1714,3945,669
+Votice|0|1640,2638,497|Amerika,1631,2657,578|Beztahov,1640,2611,538|Buchov,1612,2662,632|Budenín,1650,2680,607|Bučovice,1635,2556,449|Hory,1619,2672,648|Hostišov,1617,2657,616|Javor,1641,2651,507|Kaliště,1660,2687,633|Košovice,1645,2595,542|Lysá,1634,2662,585|Martinice,1633,2577,489|Mladoušov,1656,2638,460|Mysletice,1621,2666,630|Nazdice,1628,2603,524|Nezdice,1638,2568,511|Otradovice,1641,2679,555|Srbice,1649,2630,451|Střelítov,1631,2613,498|Vranov,1640,2589,552|Větrov,1632,2668,625|Zdeboř,1612,2649,594
+Voznice|51|1817,2217,375|Chouzavá,1837,2227,431
+Vraclav|70|1968,4090,334|Sedlec,1949,4094,363|Svatý Mikuláš,1972,4093,310
+Vracov|14|975,5211,195
+Vracovice|0|1662,2932,505|Malovidy,1661,2959,497
+Vracovice|68|902,3899,433
+Vranov|59|1764,1042,393|Svinná,1753,1030,436
+Vranov|0|1853,2777,366|Bezděkov,1859,2766,388|Bučina,1844,2788,410|Doubravice 2.díl,1864,2758,343|Klokočná,1839,2770,408|Mačovice,1849,2779,396|Naháč,1862,2790,352|Vranovská Lhota,1847,2761,415|Údolnice,1857,2790,387
+Vranov|4|1309,4614,459
+Vranov nad Dyjí|68|895,3813,315
+Vranovice|4|966,4607,177
+Vranovice|51|1623,1899,543
+Vranovice-Kelčice|48|1401,5112,222|Kelčice,1401,5112,222|Vranovice,1404,5100,235
+Vranovská Ves|68|951,3918,418
+Vranová|2|1554,4525,401
+Vranová Lhota|58|1711,4825,295
+Vrané nad Vltavou|47|1936,2377,230
+Vraný|23|2327,2017,284|Horní Kamenice,2322,2059,249|Lukov,2338,2054,288
+Vrančice|51|1611,2042,538|Mýšlovice,1608,2068,534|Životice,1611,2052,527
+Vratimov|39|1770,6310,247|Horní Datyně,1767,6357,242
+Vratislávka|4|1386,4244,504
+Vratěnín|68|904,3595,470
+Vračovice-Orlov|70|1950,4247,309|Orlov,1950,4247,309|Vračovice,1953,4252,299
+Vraňany|33|2317,2362,171|Mlčechvosty,2318,2339,187
+Vražkov|29|2373,2268,211
+Vražné|34|1629,5867,272|Emauzy,1635,5833,316|Hynčice,1619,5834,291
+Vrbatův Kostelec|9|1856,3941,361|Cejřov,1841,3952,405|Habroveč,1844,3913,398|Louka,1847,3922,392
+Vrbice|45|1141,1716,749
+Vrbice|35|2181,3231,208
+Vrbice|6|915,4898,293
+Vrbice|20|2369,3429,253|Stříbrnice,2356,3453,264
+Vrbice|21|2150,1234,565|Bošov,2136,1233,560|Skřipová,2139,1203,555
+Vrbice|29|2483,2286,166|Mastířovice,2485,2309,171|Vetlá,2472,2289,186
+Vrbice|54|2089,4252,426|Chlínky,2083,4245,407
+Vrbičany|23|2308,1996,311
+Vrbičany|29|2463,2085,208
+Vrbka|26|1228,5413,298
+Vrbno nad Lesy|30|2323,1907,335
+Vrbno pod Pradědem|5|2121,5383,529|Bílý Potok,2131,5319,640|Mnichov,2137,5380,551|Vidly,2105,5269,783|Železná,2128,5362,563
+Vrbovec|68|800,4101,215|Hnízdo,772,4133,222
+Vrbová Lhota|35|2112,3063,189
+Vrbátky|48|1508,5200,213|Dubany,1515,5191,217|Štětovice,1496,5209,212
+Vrbčany|25|2050,2993,231
+Vrchlabí|61|2627,3609,486|Hořejší Vrchlabí,2636,3607,508|Podhůří,2598,3626,441
+Vrchoslavice|48|1333,5218,207|Dlouhá Ves,1334,5230,201
+Vrchotovy Janovice|0|1667,2578,425|Braštice,1686,2572,411|Hůrka,1715,2594,366|Libohošť,1701,2589,380|Manělovice,1691,2585,389|Mrvice,1681,2559,468|Rudoltice,1693,2598,397|Sedlečko,1691,2527,459|Velká Lhota,1654,2568,490|Šebáňovice,1683,2545,483
+Vrchovany|71|2553,2571,325
+Vrchovnice|15|2323,3758,284
+Vrchy|34|1751,5871,490
+Vrcovice|49|1345,2174,414
+Vrdy|27|1922,3472,225|Dolní Bučice,1925,3463,227|Horní Bučice,1926,3448,233|Zbyslav,1941,3474,233
+Vrhaveč|24|1346,1296,431|Malá Víska,1353,1297,424|Neznašovy,1327,1301,442|Radinovy,1326,1308,450
+Vroutek|30|2180,1380,335|Lužec,2159,1354,370|Mlýnce,2160,1317,388|Mukoděly,2148,1400,328|Skytaly,2167,1301,408|Vesce,2157,1331,376|Vidhostice,2156,1373,339|Vrbička,2177,1294,438
+Vrskmaň|8|2488,1496,305|Zaječice,2486,1480,298
+Vrutice|29|2502,2290,167|Svařenice,2500,2300,168
+Vrábče|72|917,2376,519|Koroseky,923,2389,488|Kroclov,905,2385,506|Slavče,927,2345,518
+Vrátkov|25|2047,2835,282
+Vrátno|31|2433,2694,315
+Vráto|72|988,2527,432
+Vráž|49|1382,2128,438|Jistec,1385,2148,354|Nová Vráž,1391,2129,420|Stará Vráž,1382,2128,438
+Vráž|1|1983,2129,324
+Vrážné|58|1676,4778,351
+Vrčeň|42|1508,1619,420
+Vršce|20|2324,3323,268
+Vršovice|38|1885,5935,335
+Vršovice|30|2368,1842,178
+Vršovka|36|2323,4120,331
+Vsetín|65|1339,5996,344|Horní Jasenka,1353,5999,385|Rokytnice,1325,5982,357
+Vstiš|42|1645,1248,333
+Vydří|19|1092,2946,481
+Vyklantice|41|1560,3032,570|Kateřinky,1558,3024,599|Nové Vyklantice,1552,3042,619|Nový Smrdov,1560,3032,570|Petrovsko,1566,3060,583|Staré Vyklantice,1554,3040,602|Starý Smrdov,1565,3036,561
+Vykáň|35|2120,2817,210
+Vyskeř|55|2529,3158,376|Drahoňovice,2535,3178,384|Lažany,2517,3176,339|Mladostov,2542,3146,366|Poddoubí,2527,3148,278|Skalany,2541,3132,276
+Vyskytná|41|1428,3366,625|Branišov,1421,3338,635|Sedliště,1438,3339,587
+Vyskytná nad Jihlavou|18|1419,3508,532|Hlávkov,1437,3490,626|Jiřín,1433,3470,597|Rounek,1406,3505,557
+Vysokov|36|2404,4117,351
+Vysoká|13|1562,3622,516
+Vysoká|58|1664,4810,537
+Vysoká|33|2413,2538,317|Bosyně,2414,2549,313|Chodeč,2418,2526,296|Strážnice,2407,2512,291|Střednice,2406,2519,273
+Vysoká|5|2261,5590,307|Bartultovice,2273,5588,288|Pitárné,2246,5602,302
+Vysoká Lhota|41|1417,3042,618
+Vysoká Libyně|44|2022,1451,560
+Vysoká Pec|21|2347,699,705|Rudné,2352,685,751
+Vysoká Pec|8|2520,1470,319|Drmaly,2523,1458,358|Pyšná,2546,1437,655
+Vysoká Srbská|36|2488,4228,494|Zlíčko,2484,4221,481|Závrchy,2478,4251,543
+Vysoká nad Labem|15|2153,3825,236
+Vysoká u Příbramě|51|1634,1948,576
+Vysoké|75|1582,3965,631
+Vysoké Chvojno|40|2109,3973,304
+Vysoké Mýto|70|1935,4132,329|Brteč,1924,4120,404|Choceňské Předměstí,1957,4162,266|Domoradice,1936,4087,346|Knířov,1927,4145,310|Lhůta,1921,4136,314|Litomyšlské Předměstí,1948,4165,279|Pražské Předměstí,1951,4150,295|Svařeň,1922,4096,387|Vanice,1935,4132,329|Vysoké Mýto-Město,1953,4162,289
+Vysoké Pole|67|1177,5937,432
+Vysoké Popovice|4|1183,4285,463
+Vysoké Studnice|18|1394,3730,576
+Vysoké Veselí|20|2331,3436,254|Veselská Lhota,2340,3439,245
+Vysoké nad Jizerou|55|2686,3402,697|Helkovice,2655,3385,512|Horní Tříč,2689,3420,587|Sklenařice,2705,3388,615|Stará Ves,2671,3384,564
+Vysoký Chlumec|51|1618,2390,500|Bláhova Lhota,1610,2341,467|Hrabří,1632,2340,464|Hradce,1630,2361,471|Jezvina,1634,2361,453|Pořešice,1611,2352,462|Vápenice,1620,2408,422|Víska,1615,2389,473
+Vysoký Újezd|1|1992,2206,425|Kozolupy,1974,2194,394|Kuchař,1982,2236,381
+Vysoký Újezd|15|2240,4020,313
+Vysoký Újezd|0|1813,2476,401|Větrov,1818,2483,449
+Vysočany|68|941,3690,440
+Vysočany|2|1433,4813,579|Housko,1429,4800,565|Molenburk,1433,4813,579
+Vysočina|9|1771,3841,554|Dřevíkov,1764,3829,568|Možděnice,1765,3795,569|Petrkov 1.díl,1784,3854,583|Rváčov,1770,3853,577|Svatý Mikuláš,1771,3841,554|Svobodné Hamry,1774,3833,537|Veselý Kopec,1762,3836,555
+Vystrkov|41|1520,3349,584
+Vystrčenovice|18|1151,3530,562
+Vyšehněvice|40|2102,3584,261
+Vyšehořovice|46|2118,2774,239|Kozovazy,2126,2780,210
+Vyšehoří|74|1934,4878,334
+Vyškov|66|1286,4988,250|Brňany,1275,5002,247|Dědice,1295,4977,260|Hamiltony,1306,4968,273|Křečkovice,1276,5009,240|Lhota,1312,4954,336|Nosálovice,1273,4979,253|Nouzka,1266,4979,266|Opatovice,1303,4955,279|Pazderna,1286,4988,250|Pařezovice,1317,4932,363|Rychtářov,1328,4919,388|Vyškov-Město,1277,4999,254|Vyškov-Předměstí,1281,5005,245
+Vyškovec|64|940,5852,444
+Vyšní Lhoty|12|1636,6457,378
+Vyšší Brod|73|616,2312,574|Dolní Drkolná,595,2353,656|Dolní Jílovice,649,2274,631|Herbertov,607,2355,690|Hrudkov,633,2340,625|Lachovice,640,2313,695|Studánky,589,2326,682|Těchoraz,609,2334,684
+Vyžice|9|1923,3621,384|Slavkovice,1922,3598,417
+Vyžlovka|46|1985,2789,419
+Václavice|0|1789,2614,295|Vatěkov,1779,2633,334|Zbožnice,1795,2639,348
+Václavov u Bruntálu|5|1981,5364,616|Dolní Václavov,1975,5376,587|Horní Václavov,1981,5364,616
+Václavovice|39|1755,6372,263
+Václavy|52|2064,1594,435
+Vápenice|64|968,5841,415
+Vápenná|17|2283,5098,410|Polka,2267,5092,495
+Vápenný Podol|9|1889,3667,483|Cítkov,1888,3680,466|Nerozhovice,1902,3668,436
+Vápno|40|2104,3533,246
+Vápovice|18|1155,3581,550
+Vážany|64|1034,5312,311
+Vážany|66|1244,5050,276
+Vážany|2|1531,4689,370
+Vážany nad Litavou|66|1129,4857,210
+Vémyslice|68|1022,4257,255
+Vícemil|19|1264,2894,538
+Víceměřice|48|1344,5172,210
+Vícenice|63|1089,3812,461
+Vícenice u Náměště nad Oslavou|63|1203,4126,437
+Víchová nad Jizerou|55|2630,3488,412|Horní Sytová,2632,3461,396|Víchovská Lhota,2650,3492,558
+Vícov|48|1488,4960,363
+Vídeň|75|1392,4032,512
+Vílanec|18|1335,3577,544|Loučky,1325,3561,576
+Vír|75|1557,4324,390
+Víska|13|1770,3653,392
+Víska u Jevíčka|58|1653,4708,394
+Vísky|53|1651,1683,565
+Vísky|2|1538,4626,422
+Vítanov|9|1749,3882,551|Stan,1752,3873,557
+Vítkov|38|1774,5749,465|Jelenice,1805,5835,520|Klokočov,1748,5741,540|Lhotka,1803,5735,489|Nové Těchanovice,1807,5715,500|Podhradí,1803,5767,361|Prostřední Dvůr,1786,5788,495|Zálužné,1823,5713,404
+Vítkovice|55|2679,3531,589
+Vítonice|68|919,4199,204
+Vítonice|26|1447,5693,275
+Vítějeves|58|1616,4465,466
+Vítězná|61|2472,3808,455|Bukovina,2468,3812,446|Huntířov,2472,3808,455|Hájemství,2490,3774,519|Kocléřov,2488,3800,495|Komárov,2460,3824,429|Nové Záboří,2480,3844,515|Záboří,2480,3829,482
+Výkleky|50|1555,5476,318
+Výprachtice|70|1987,4664,583|Koburk,1973,4668,552|Valteřice,1993,4706,744
+Výrava|15|2270,3979,255|Dolní Černilov,2261,3960,260
+Výrov|44|1962,1463,449|Hadačka,1965,1453,458
+Výrovice|68|928,4120,221
+Výsluní|8|2466,1237,760|Kýšovice,2472,1251,748|Sobětice,2465,1247,696|Třebíška,2459,1228,736|Volyně,2450,1210,748|Úbočí,2457,1236,730
+Výčapy|63|1144,3878,475|Štěpánovice,1123,3888,451
+Výškov|30|2395,1672,226|Počerady,2418,1687,219
+Výšovice|48|1416,5139,220
+Výžerky|46|1945,2883,355
+Včelnička|41|1304,3042,570
+Včelná|72|924,2454,439
+Včelákov|9|1818,3884,489|Bystřice,1815,3876,504|Dolní Babákov,1809,3899,500|Hůrka,1816,3919,476|Příkrakov,1818,3906,466|Střítež,1816,3912,457|Vyhnánov,1818,3899,488
+Věchnov|75|1499,4279,573
+Věcov|75|1616,4170,601|Jimramovské Pavlovice,1617,4201,552|Koníkov,1602,4143,720|Míchov,1605,4188,669|Odranec,1615,4136,733|Roženecké Paseky,1604,4155,708
+Vědomice|29|2434,2254,157
+Vělopolí|12|1700,6571,333
+Věrovany|37|1461,5288,206|Nenakonice,1470,5286,204|Rakodavy,1465,5286,207
+Věstín|75|1567,4340,541|Bolešín,1542,4361,492|Věstínek,1564,4350,570
+Věteřov|14|1029,5056,263
+Větrný Jeníkov|18|1476,3479,670|Velešov,1486,3451,654
+Větrušice|46|2191,2383,277
+Větřkovice|38|1781,5820,468|Nové Vrbno,1763,5812,463
+Větřní|73|774,2286,597|Dobrné,762,2310,569|Hašlovice,743,2312,601|Lužná,762,2297,622|Nahořany,697,2311,650|Němče,782,2287,572|Zátoň,727,2338,518|Zátoňské Dvory,728,2332,530
+Věšín|51|1615,1824,558|Buková,1628,1824,597
+Věž|13|1564,3459,549|Jedouchov,1578,3460,555|Leština,1559,3427,588|Mozerov,1575,3443,587|Skála,1557,3440,534
+Věžky|26|1285,5281,282|Vlčí Doly,1292,5260,292
+Věžky|50|1405,5423,202
+Věžnice|13|1515,3694,459
+Věžnice|18|1407,3759,565
+Věžnička|18|1460,3705,493
+Věžná|75|1461,4271,475|Jabloňov,1461,4255,448|Pernštejnské Janovice,1474,4273,558
+Věžná|41|1414,2989,573|Brná,1408,2976,580
+Věžovatá Pláně|73|776,2409,694|Dolní Pláně,777,2419,645
+Vřesina|39|1824,6126,257
+Vřesina|38|1946,6190,244
+Vřeskovice|24|1525,1271,409|Mstice,1533,1282,405
+Vřesník|20|2438,3628,427
+Vřesovice|14|1059,5215,269
+Vřesovice|48|1402,5139,223
+Vřesová|56|2259,696,488
+Všechlapy|0|1779,2914,417
+Všechlapy|35|2221,3028,201
+Všechovice|50|1463,5758,351
+Všechovice|4|1357,4494,327
+Všehrdy|44|1964,1585,371
+Všehrdy|8|2420,1461,283
+Všejany|31|2255,2954,198|Vanovice,2258,2951,199
+Všekary|42|1603,1042,433
+Všelibice|28|2646,2951,388|Benešovice,2609,2965,381|Budíkov,2663,2949,436|Březová,2632,2973,386|Chlístov,2598,2964,267|Lísky,2619,2960,374|Malčice,2630,2954,393|Nantiškov,2626,2945,393|Nesvačily,2602,2956,362|Podjestřábí,2621,2975,289|Přibyslavice,2609,2938,376|Roveň,2657,2968,417|Vrtky,2619,2949,411
+Všemina|67|1281,5877,387
+Všemyslice|72|1217,2358,427|Bohunice,1211,2380,398|Neznašov,1232,2379,424|Slavětice,1224,2352,434|Všeteč,1227,2328,469
+Všenice|53|1818,1561,377
+Všenory|47|1929,2304,231
+Všepadly|10|1451,1105,473
+Všeradice|1|1874,2105,347
+Všeradov|9|1748,3837,575|Jasné Pole,1742,3857,558|Milesimov,1753,3846,557
+Všeruby|44|1842,1229,429|Chrančovice,1847,1156,499|Chrástov,1833,1146,476|Klenovice,1856,1185,486|Kokořov,1837,1267,423|Popovice,1855,1167,502|Radimovice,1851,1204,469
+Všeruby|10|1341,983,445|Brůdek,1367,1010,474|Chalupy,1335,1039,465|Hyršov,1333,1028,465|Hájek,1353,1003,451|Kosteliště,1355,948,448|Maxov,1353,930,486|Pláně,1321,1032,468|Pomezí,1327,1013,478|Studánky,1363,992,512
+Všestary|46|1959,2685,412|Menčice,1954,2701,400
+Všestary|15|2257,3760,268|Bříza,2241,3766,267|Chlum,2278,3748,323|Lípa,2280,3731,308|Rosnice,2248,3753,285|Rozběřice,2267,3752,282
+Všestudy|8|2457,1508,316
+Všestudy|33|2291,2343,174|Dušníky nad Vltavou,2311,2338,169
+Všesulov|52|2040,1611,473
+Všetaty|33|2282,2593,180|Přívory,2288,2581,181
+Všetaty|52|2046,1758,415
+Vševily|51|1565,1883,583
+Všeň|55|2557,3105,265|Mokrý,2562,3098,240|Ploukonice,2561,3086,243
+Xaverov|0|1843,2886,461
+Zabrušany|60|2605,1787,213|Straky,2613,1807,271|Všechlapy,2609,1790,221|Štěrbina,2613,1798,265|Želénky,2599,1779,203
+Zachotín|41|1462,3348,563|Petrkov,1456,3359,562|Častonín,1449,3354,587
+Zachrašťany|15|2211,3483,231
+Zadní Chodov|59|1890,655,521|Kyjov,1887,679,521
+Zadní Střítež|62|1494,2917,616
+Zadní Třebaň|1|1918,2208,221
+Zadní Vydří|18|1134,3417,514
+Zadní Zhořec|75|1431,3939,558
+Zahnašovice|26|1305,5560,216
+Zahorčice|57|1209,1818,568
+Zahořany|47|1849,2295,412
+Zahořany|10|1434,1002,410|Bořice,1428,972,436|Hříchovice,1455,1038,431|Oprechtice,1429,1034,464|Sedlice,1437,992,405|Stanětice,1442,1025,481
+Zahrádka|63|1244,4098,413|Častotice,1234,4091,422
+Zahrádka|44|1881,1212,541|Hůrky,1884,1183,520|Mostice,1877,1220,543
+Zahrádky|19|1201,3242,602|Horní Dvorce,1185,3241,606
+Zahrádky|71|2634,2525,270|Borek,2618,2531,259|Šváby,2605,2528,291
+Zahájí|72|1090,2371,412
+Zaječice|9|1910,3884,269|Studená Voda,1883,3883,322
+Zaječov|1|1774,1841,460|Kvaň,1772,1858,559|Nová Ves,1762,1842,484
+Zaječí|6|873,4766,243
+Zajíčkov|41|1378,3258,583|Rovná,1373,3248,574
+Zakřany|4|1171,4325,378
+Zalešany|25|2036,3008,241|Přebozy,2025,3027,242
+Zaloňov|36|2374,3888,299|Horní Dolce,2367,3894,286|Rtyně,2362,3871,274|Vestec,2371,3877,282
+Zalužany|51|1542,2086,471
+Zastávka|4|1188,4363,320
+Zavidov|52|2057,1620,456
+Zavlekov|24|1337,1490,557|Mladice,1330,1496,531|Plichtice,1355,1505,581|Skránčice,1353,1470,589|Vlčnov,1340,1459,581
+Zašovice|63|1258,3726,611|Nová Brtnice,1270,3706,628
+Zašová|65|1474,6044,335|Veselá,1457,6027,376
+Zbelítov|49|1457,2329,494
+Zbenice|51|1592,2089,532
+Zbečno|52|2042,1920,251|Újezd nad Zbečnem,2038,1918,260
+Zbilidy|18|1444,3423,640
+Zbinohy|18|1487,3480,642
+Zbiroh|53|1860,1773,429|Chotětín,1857,1726,401|Jablečno,1884,1759,414|Přísednice,1883,1750,386|Třebnuška,1892,1721,410
+Zbizuby|27|1823,3022,481|Hroznice,1833,3032,493|Koblasko,1813,3036,466|Makolusky,1839,3011,458|Nechyba,1830,3024,493|Vestec,1828,3028,477|Vlková,1831,3046,462|Vranice,1802,3004,414
+Zblovice|68|958,3705,447
+Zborov|74|1944,4836,517
+Zborovice|26|1249,5285,250|Medlov,1261,5266,310
+Zborovy|24|1381,1516,580
+Zbožíčko|35|2226,2940,192
+Zbraslav|4|1222,4294,466
+Zbraslavec|2|1484,4528,374
+Zbraslavice|27|1812,3183,503|Borová,1798,3182,509|Chotěměřice t. Pančava,1808,3167,437|Hodkov,1784,3149,435|Kateřinky,1827,3179,487|Krasoňovice,1798,3141,501|Lipina,1777,3120,503|Malá Skalice,1819,3156,458|Ostrov,1768,3194,423|Radvančice,1804,3209,505|Rápošov,1832,3170,470|Velká Skalice,1827,3160,488|Útěšenovice,1795,3184,488
+Zbrašín|30|2299,1766,306|Hořany,2294,1749,319|Senkov,2294,1782,339
+Zbuzany|47|2024,2287,359
+Zbyslavice|39|1805,6075,348
+Zbytiny|45|943,1978,792|Blažejovice,953,1950,772|Koryto,933,2020,921|Skříněřov,945,2014,810|Spálenec,904,1965,857|Sviňovice,958,1986,916
+Zbýšov|66|1131,4806,208
+Zbýšov|4|1155,4350,352
+Zbýšov|27|1812,3353,396|Březí,1846,3359,371|Chlum,1786,3367,468|Damírov,1812,3322,418|Klucké Chvalovice,1806,3379,399|Krchlebská Lhota,1812,3341,396|Opatovice,1825,3350,371|Zbudovice,1848,3380,371
+Zběšičky|49|1392,2426,463|Hanov,1403,2441,418|Popovec,1385,2427,460
+Zbůch|44|1678,1226,355|Červený Újezd,1682,1245,348
+Zdechovice|15|2225,3562,278
+Zdechovice|40|2013,3469,231|Spytovice,2022,3495,215|Zbraněves,2012,3458,266
+Zdelov|54|2101,4142,276
+Zdemyslice|42|1607,1520,383
+Zderaz|9|1829,4100,486
+Zdeňkov|18|1140,3620,623
+Zdiby|46|2168,2451,292|Brnky,2158,2409,227|Přemyšlení,2169,2427,254|Veltěž,2168,2438,276
+Zdice|1|1912,1977,270|Knížkovice,1911,1951,363|Černín,1928,1975,344
+Zdislava|28|2765,2876,418
+Zdislavice|0|1686,2974,454
+Zdobnice|54|2238,4409,659
+Zdobín|61|2415,3705,414
+Zdounky|26|1228,5319,231|Cvrčovice,1224,5338,245|Divoky,1210,5309,249|Lebedov,1212,5288,252|Nětčice,1249,5311,278|Těšánky,1222,5293,227
+Zduchovice|51|1639,2209,413|Žebrákov,1620,2231,306
+Zdíkov|45|1085,1697,729|Branišov,1098,1706,796|Hodonín,1110,1691,723|Masákova Lhota,1086,1680,786|Nový Dvůr,1077,1662,863|Putkov,1102,1748,710|Račov,1095,1733,745|Zdíkovec,1097,1690,722|Žírec,1084,1721,772
+Zděchov|65|1261,6078,504
+Zdětín|31|2313,2812,249
+Zdětín|48|1506,4989,345
+Zelenecká Lhota|20|2402,3179,333|Záhuby,2398,3172,292
+Zeleneč|46|2134,2661,256|Mstětice,2142,2693,245
+Zelená Hora|66|1329,5014,366
+Zemětice|42|1578,1186,378|Chalupy,1589,1194,407|Čelákovy,1588,1172,374
+Zhoř|49|1501,2383,562|Blehov,1492,2399,570|Březí,1500,2359,524|Osletín,1482,2391,522|Zbislav,1490,2373,510
+Zhoř|4|1415,4479,490
+Zhoř|18|1443,3771,564
+Zhoř|59|1660,970,502
+Zhoř u Mladé Vožice|62|1544,2765,469
+Zhoř u Tábora|62|1358,2658,448
+Zhořec|41|1490,2962,595
+Zichovec|23|2271,1926,334
+Zlatníky-Hodkovice|47|1970,2483,352|Hodkovice,1970,2483,352|Zlatníky,1960,2481,362
+Zlatá|46|2040,2710,310
+Zlatá Koruna|73|855,2370,469|Plešovice,863,2354,515|Rájov,846,2365,466
+Zlatá Olešnice|16|2709,3354,498|Lhotka,2690,3338,496|Návarov,2681,3325,427|Stanový,2690,3357,528
+Zlatá Olešnice|61|2618,3945,481
+Zlaté Hory|17|2264,5396,408|Dolní Údolí,2239,5345,523|Horní Údolí,2218,5350,629|Ondřejovice,2258,5349,433|Rejvíz,2230,5307,764|Rožmitál,2267,5406,429|Salisov,2277,5335,395
+Zlechov|64|1074,5379,205
+Zliv|72|1066,2366,392
+Zlobice|26|1302,5313,227|Bojanovice,1310,5312,245
+Zlonice|23|2288,2092,225|Břešťany,2285,2117,220|Lisovice,2288,2066,232|Tmáň,2285,2131,210|Vyšínek,2298,2070,250
+Zlonín|46|2216,2508,196
+Zlončice|33|2229,2358,236|Dolánky,2217,2355,181
+Zlosyň|33|2278,2369,186
+Zlukov|62|1193,2745,443
+Zlámanec|64|1130,5628,248
+Zlátenka|41|1423,3059,608
+Zlín|67|1227,5666,225|Chlum,1231,5609,277|Jaroslavice,1209,5706,372|Klečůvka,1229,5772,350|Kostelec,1260,5702,261|Kudlov,1204,5684,391|Lhotka,1233,5590,229|Louky,1220,5617,207|Lužkovice,1223,5747,246|Malenovice,1207,5598,208|Mladcová,1237,5644,287|Prštné,1223,5637,209|Příluky,1227,5713,290|Salaš,1173,5626,373|Velíková,1282,5758,351|Štípa,1267,5727,275
+Znojmo|68|856,4049,291|Derflice,811,4142,217|Kasárna,891,4000,358|Konice,831,4025,307|Mramotice,903,4000,329|Načeratice,819,4113,234|Oblekovice,838,4081,208|Popice,822,4015,285|Přímětice,884,4035,327
+Znětínek|75|1470,3927,557
+Zruč nad Sázavou|27|1740,3106,337|Domahoř,1732,3108,346|Dubina,1758,3110,396|Nesměřice,1728,3078,339|Želivec,1762,3131,395
+Zruč-Senec|44|1808,1426,366|Senec,1798,1417,378|Zruč,1808,1426,366
+Zubrnice|69|2649,2220,297|Týniště,2638,2218,380
+Zubčice|73|794,2407,622|Markvartice,815,2426,545|Zubčická Lhotka,801,2428,564
+Zubří|75|1571,4124,670
+Zubří|65|1466,6092,359
+Zvole|74|1840,4914,266
+Zvole|75|1494,4175,529|Branišov,1517,4155,542|Olešínky,1485,4158,485
+Zvole|47|1935,2418,369|Černíky,1919,2423,368
+Zvolenovice|18|1163,3506,565
+Zvoleněves|23|2231,2182,223
+Zvotoky|57|1212,1758,515
+Zvánovice|46|1932,2780,432
+Zvíkov|72|981,2617,484
+Zvíkov|73|803,2449,580
+Zvíkovec|53|1954,1689,323
+Zvíkovské Podhradí|49|1427,2201,403
+Zvěrkovice|63|1026,3863,403
+Zvěrotice|62|1272,2745,445
+Zvěstov|0|1633,2792,410|Bořkovice,1613,2799,463|Hlohov,1618,2778,486|Laby,1620,2824,446|Libouň,1634,2821,404|Ondřejovec,1655,2800,471|Otradov,1605,2807,451|Roudný,1619,2807,454|Vestec,1638,2809,405|Vlastišov,1645,2811,417|Šlapánov,1625,2788,461
+Zvěstovice|13|1848,3513,288
+Zvěřínek|35|2153,3006,185
+Zábeštní Lhota|50|1512,5431,290
+Záblatí|19|1107,2686,424
+Záblatí|45|999,1931,594|Albrechtovice,973,1963,823|Hlásná Lhota,982,1936,755|Horní Záblatí,1001,1935,599|Křišťanovice,965,1946,805|Saladín,1003,1927,612|Zvěřenice,992,1920,634|Řepešín,1000,1908,645
+Záblatí|75|1321,4166,529
+Záborná|18|1487,3757,531
+Záboří|57|1379,1827,555
+Záboří|72|990,2267,433|Dobčice,997,2234,503|Lipanovice,981,2247,503
+Záboří nad Labem|27|2025,3350,202|Habrkovice,1999,3377,205
+Zábrdí|45|1028,1939,645
+Zábrodí|36|2460,4112,429|Horní Rybníky,2454,4134,451|Končiny,2463,4129,460
+Zábřeh|74|1883,4872,302|Dolní Bušínov,1833,4827,390|Hněvkov,1866,4818,303|Pivonín,1892,4817,411|Václavov,1908,4828,383
+Zábřezí-Řečice|61|2415,3738,431|Zábřezí,2411,3736,415|Řečice,2415,3738,431
+Záchlumí|59|1800,965,509
+Záchlumí|70|2095,4376,407|Bohousová,2086,4386,416|Litice nad Orlicí,2088,4352,388
+Zádolí|70|1903,4127,410|Stříhanov,1903,4131,414
+Zádub-Závišín|7|1971,743,766|Milhostov,1959,758,678|Zádub,1971,743,766|Závišín,1975,749,762
+Zádveřice-Raková|67|1216,5804,269|Raková,1238,5817,340|Zádveřice,1216,5804,269
+Záhornice|35|2248,3291,215|Poušť,2239,3255,213
+Záhorovice|64|1023,5779,249
+Záhoří|19|1213,2798,466
+Záhoří|55|2612,3274,488|Dlouhý,2626,3256,500|Pipice,2616,3266,480|Proseč,2628,3293,428|Smrčí,2622,3267,455
+Záhoří|49|1350,2214,450|Dolní Záhoří,1350,2214,450|Horní Záhoří,1343,2213,483|Jamný,1351,2243,445|Kašina Hora,1356,2229,450|Svatonice,1342,2199,466|Třešně,1338,2221,454
+Záhoří|62|1240,2513,441
+Zájezd|23|2166,2220,288|Bůhzdař,2162,2212,298
+Zájezdec|9|1932,3927,259
+Zákolany|23|2197,2249,226|Kováry,2189,2250,254|Trněný Újezd,2199,2259,284
+Zákupy|71|2685,2645,271|Božíkov,2670,2646,265|Brenná,2657,2639,296|Kamenice,2695,2681,300|Lasvice,2705,2636,339|Veselí,2643,2636,275|Šidlov,2706,2607,296
+Zálesná Zhoř|4|1250,4290,446
+Zálesí|68|954,3782,440
+Zálezlice|33|2308,2437,165|Kozárovice,2312,2425,163|Zátvor,2310,2437,164
+Zálezly|45|1107,1895,557|Bolíkovice,1090,1900,693|Kovanín,1103,1895,554|Setěchovice,1096,1904,618
+Zálužice|30|2321,1604,195|Rybňany,2329,1598,200|Stekník,2325,1623,203
+Záluží|1|1843,1860,374
+Záluží|29|2460,2322,158|Kozlovice,2457,2311,155
+Zálší|62|1218,2599,424|Klečaty,1234,2589,427
+Zálší|70|1965,4241,299|Nořín,1967,4222,301
+Zámostí-Blata|20|2471,3264,296|Blata,2471,3264,296|Zámostí,2471,3254,290
+Zámrsk|70|1986,4129,264|Janovičky,1992,4101,254|Nová Ves,1985,4119,268
+Zámrsky|50|1506,5828,336
+Záměl|54|2097,4299,294
+Zápy|46|2165,2680,210
+Zárubice|63|1124,3981,502
+Záryby|46|2221,2626,170|Martinov,2213,2635,179
+Zásada|16|2698,3270,528
+Zásmuky|25|1955,3031,346|Doubravčany,1961,3004,288|Nesměň,1936,3018,389|Sobočice,1943,3040,393|Vršice,1954,3012,340
+Zástřizly|26|1150,5235,313
+Zátor|5|2034,5593,413|Loučky,2045,5590,365
+Závada|38|1954,6166,260
+Závist|2|1375,4572,371
+Závišice|34|1613,6103,279
+Závraty|72|938,2382,437
+Zářecká Lhota|70|1993,4246,338
+Záříčí|26|1383,5353,196
+Úbislavice|20|2473,3470,360|Chloumek,2483,3439,443|Stav,2463,3474,341|Zboží,2484,3453,431|Česká Proseč,2481,3479,424|Štěpanice,2484,3470,399
+Úboč|10|1444,1087,507
+Údlice|8|2441,1457,290|Přečaply,2432,1473,283
+Údrnice|20|2374,3262,269|Bílsko,2349,3267,255|Únětice,2361,3266,251
+Úherce|44|1701,1214,344
+Úherce|30|2298,1949,311
+Úherčice|9|1917,3682,393
+Úhlejov|20|2427,3687,435|Chroustov,2430,3673,450
+Úholičky|47|2161,2335,258
+Úhonice|47|2043,2186,386
+Úhořilka|13|1525,3531,537
+Úhřetice|9|1979,3867,238
+Úhřetická Lhota|40|1989,3873,249
+Újezd|1|1831,1837,421
+Újezd|10|1436,870,508|Petrovice,1443,892,463
+Újezd|68|1024,4053,412
+Újezd|75|1509,3870,578
+Újezd|37|1764,5180,240|Haukovice,1782,5192,251|Rybníček,1769,5199,245
+Újezd|67|1168,5906,437
+Újezd nade Mží|44|1789,1195,395
+Újezd pod Troskami|20|2507,3263,302|Hrdoňovice,2494,3258,313|Semínova Lhota,2515,3278,310|Čímyšl,2503,3285,307
+Újezd u Boskovic|2|1464,4654,523
+Újezd u Brna|4|1104,4757,193
+Újezd u Chocně|70|2027,4165,321|Chloumek,2024,4187,286|Prochody,2034,4150,297
+Újezd u Plánice|24|1418,1458,506
+Újezd u Přelouče|40|2102,3495,222
+Újezd u Rosic|4|1222,4254,493
+Újezd u Sezemic|40|2114,3856,233|Zástava,2111,3837,232
+Újezd u Svatého Kříže|53|1860,1570,428
+Újezd u Tišnova|4|1366,4325,300
+Újezd u Černé Hory|2|1369,4541,368
+Újezdec|19|1208,2785,450
+Újezdec|58|1878,4206,357
+Újezdec|45|1108,1964,532
+Újezdec|64|1036,5272,336
+Újezdec|33|2283,2421,173
+Újezdeček|60|2646,1790,247
+Úlehle|57|1201,1838,517|Radkovice,1195,1833,495|Švejcarova Lhota,1220,1832,610
+Úlibice|20|2434,3437,285|Řeheč,2422,3426,275
+Úlice|44|1761,1148,420|Hracholusky,1782,1161,382|Jezná,1775,1144,402|Kníje,1759,1170,417|Nová Jezná,1776,1162,388
+Úmonín|27|1889,3271,345|Březová,1878,3255,372|Hájek,1899,3288,310|Korotice,1864,3265,388|Lomec,1868,3287,384|Lomeček,1859,3284,404
+Úmyslovice|35|2203,3178,191|Ostrov,2193,3181,190
+Únanov|68|901,4064,290
+Únehle|59|1792,1015,449
+Únice|57|1312,1868,473|Hubenov,1304,1875,491
+Únějovice|10|1462,1119,463
+Únětice|47|2150,2354,247
+Únětice|42|1584,1470,498
+Úněšov|44|1883,1149,526|Budeč,1901,1093,577|Hvožďany,1872,1122,506|Lípa,1864,1149,516|Podmokly,1868,1179,483|Vojtěšín,1919,1112,609|Čbán,1907,1146,548|Číhaná,1894,1123,578|Štipoklasy,1915,1093,613
+Úpice|61|2512,4016,356|Radeč,2508,3987,399
+Úpohlavy|29|2463,2036,177
+Úsilné|72|1013,2507,404
+Úsilov|10|1397,1127,474
+Úsobrno|2|1589,4763,422
+Úsobí|13|1514,3502,559|Chyška,1509,3532,570|Kosovy,1498,3509,650
+Úsov|74|1798,5011,286|Bezděkov u Úsova,1832,5000,304
+Ústrašice|62|1340,2684,407
+Ústrašín|41|1382,3169,561
+Ústup|2|1565,4463,636
+Ústí|50|1517,5766,258
+Ústí|65|1308,6003,359
+Ústí|18|1474,3415,587|Branišov,1467,3433,628
+Ústí nad Labem|69|2660,2041,153|Božtěšice,2692,2023,263|Brná,2622,2077,165|Bukov,2685,2001,243|Církvice,2589,2037,155|Habrovice,2702,2003,254|Hostovice,2643,2018,279|Klíše,2669,2017,209|Kojetice,2645,2089,333|Krásné Březno,2671,2072,173|Mojžíř,2682,2114,169|Neštěmice,2672,2103,155|Olešnice,2662,2118,214|Předlice,2659,1989,153|Sebuzín,2593,2066,160|Severní Terasa,2675,2036,285|Skorotice,2690,2007,232|Strážky,2706,2016,313|Střekov,2652,2064,228|Svádov,2663,2103,142|Vaňov,2634,2048,144|Všebořice,2684,1993,251|Ústí nad Labem-centrum,2660,2041,153
+Ústí nad Orlicí|70|1974,4394,344|Dolní Houžovec,1969,4475,456|Horní Houžovec,1960,4476,447|Hylváty,1956,4406,337|Kerhartice,1970,4369,321|Knapovec,1959,4450,416|Oldřichovice,1983,4405,356|Černovír,1984,4433,369
+Ústín|37|1587,5158,237
+Úsuší|4|1335,4356,469|Čížky,1328,4366,390
+Úterý|44|1940,1004,491|Olešovice,1937,1012,566|Vidžín,1966,981,654
+Útušice|42|1678,1382,339|Robčice,1669,1370,360
+Útvina|21|2071,955,597|Chylice,2091,971,625|Přílezy,2092,941,653|Sedlo,2056,941,645|Svinov,2100,983,607|Český Chloumek,2114,949,715
+Útěchov|58|1728,4645,375
+Útěchovice|41|1478,3116,533
+Útěchovice pod Stražištěm|41|1538,3029,593
+Útěchovičky|41|1461,3100,554
+Úvalno|5|2047,5745,323
+Úvaly|46|2074,2731,249
+Úštěk|29|2588,2349,229|Brusov,2628,2321,359|Bílý Kostelec,2635,2336,419|Dolní Vysoké,2604,2297,338|Držovice,2613,2326,312|Dubičná,2614,2355,290|Habřina,2596,2310,286|Julčín,2532,2372,279|Kalovice,2558,2405,339|Konojedy,2628,2351,325|Lhota,2576,2334,298|Ličenice,2606,2346,281|Lukov,2604,2368,271|Ostré,2585,2372,336|Rašovice,2571,2401,359|Robeč,2541,2422,272|Rochov,2548,2343,207|Starý Týn,2606,2330,305|Tetčiněves,2561,2346,210|Třebín,2641,2312,455|Vědlice,2527,2347,194|Zelený,2639,2300,505|Úštěk-Vnitřní Město,2585,2343,239|Úštěk-Českolipské Předměstí,2588,2349,229|Úštěk-České Předměstí,2583,2333,245
+Úžice|27|1872,2973,412|Benátky,1902,2931,353|Chrastná,1893,2975,383|Františkov,1899,2983,398|Karlovice,1886,2970,406|Mělník,1894,2912,439|Nechyba,1887,2918,399|Radvanice,1884,2929,378|Smrk,1887,2983,401|Čekanov,1881,2950,401
+Úžice|33|2253,2379,194|Kopeč,2249,2423,204|Netřeba,2262,2423,176|Červená Lhota,2263,2391,192
+Čachotín|13|1695,3609,570
+Čachovice|31|2275,2946,206|Struhy,2284,2940,203
+Čachrov|24|1265,1303,714|Bradné,1260,1288,755|Březí,1276,1290,615|Chvalšovice,1237,1318,798|Chřepice,1252,1267,861|Dobřemilice,1257,1332,794|Javorná,1219,1305,841|Jesení,1247,1296,743|Kunkovice,1250,1326,773|Onen Svět,1232,1281,776|Předvojovice,1245,1332,777|Svinná,1224,1329,863|Zahrádka,1266,1329,731
+Čakov|72|981,2308,447|Holubovská Bašta,996,2300,412|Čakovec,969,2321,438
+Čakov|0|1826,2836,460|Tatouňovice,1820,2836,460|Vlkov,1814,2832,432
+Čakovičky|33|2232,2531,179
+Čaková|5|2050,5548,486
+Čankovice|9|1964,3937,247
+Častohostice|63|1014,3819,416
+Častolovice|54|2129,4181,269
+Častrov|41|1308,3180,607|Ctiboř,1294,3214,605|Jakubín,1289,3196,599|Metánov,1294,3170,618|Pelec,1320,3139,657|Perky,1304,3196,624
+Časy|40|2069,3898,247
+Čavisov|39|1829,6081,349
+Čebín|4|1313,4478,281
+Čechočovice|63|1203,3794,497
+Čechtice|0|1624,3048,476|Dobříkovice,1626,2972,533|Jeníkov,1626,3000,513|Krčmy,1606,3091,534|Malá Paseka,1604,3056,504|Nakvasovice,1624,2988,539|Nové Práchňany,1602,3014,556|Otročice,1643,3036,452|Palčice,1614,2970,602|Růžkovy Lhotice,1606,3072,505|Staré Práchňany,1603,3017,553|Sudislavice,1607,3040,539|Zhoř,1616,2991,598|Černičí,1620,3076,455
+Čechtín|63|1293,3820,539
+Čechy|50|1429,5534,228
+Čechy pod Kosířem|48|1551,5038,277
+Čehovice|48|1432,5175,210
+Čejetice|57|1253,2020,380|Mladějovice,1230,2049,402|Sedliště,1215,2068,455|Sedlíkovice,1251,1992,406|Sudoměř,1250,2048,381
+Čejkovice|27|1792,3350,449
+Čejkovice|72|1014,2383,390
+Čejkovice|14|906,4942,211
+Čejkovice|68|878,4287,232
+Čejov|41|1566,3379,493|Hadina,1563,3364,490
+Čejč|14|947,4965,186
+Čeladná|12|1549,6338,424
+Čelechovice|50|1510,5372,235
+Čelechovice na Hané|48|1516,5094,236|Kaple,1531,5102,293|Studenec,1517,5108,242
+Čelistná|41|1360,3206,592
+Čeložnice|14|1052,5155,285
+Čelákovice|46|2160,2750,182|Císařská Kuchyně,2162,2792,177|Sedlčánky,2169,2787,174|Záluží,2144,2745,207
+Čelčice|48|1412,5194,209
+Čeminy|44|1800,1253,355
+Čenkov|51|1778,2001,397
+Čenkov u Bechyně|72|1233,2501,420
+Čenkovice|70|2011,4682,668
+Čeperka|40|2133,3773,227
+Čepí|40|1985,3718,247
+Čepřovice|57|1155,1975,530|Jiřetice,1145,1983,521|Koječín,1136,1993,523
+Čeradice|30|2309,1494,299|Kličín,2290,1455,349|Větrušice,2304,1460,321
+Čermná|10|1532,1117,439
+Čermná|61|2550,3770,396
+Čermná nad Orlicí|54|2081,4146,269|Korunka,2064,4142,268|Malá Čermná,2076,4132,261|Velká Čermná,2081,4146,269|Číčová,2070,4158,269
+Čermná ve Slezsku|38|1782,5702,546
+Čermákovice|68|1032,4195,312
+Černava|21|2291,711,627|Rájec,2289,722,644
+Černilov|15|2263,3923,255|Bukovina,2265,3885,255|Újezd,2274,3893,258
+Černiv|29|2445,2059,185
+Černolice|47|1910,2299,406
+Černotín|50|1532,5772,259|Hluzov,1542,5778,286
+Černousy|28|3004,3050,266|Boleslav,3007,3030,227|Ves,3017,3028,220
+Černouček|29|2361,2307,240
+Černov|41|1344,3314,648
+Černovice|2|1484,4423,619
+Černovice|41|1373,2961,596|Benešov,1337,3005,647|Dobešov,1359,2962,590|Panské Mlýny,1354,2940,551|Rytov,1356,2984,666|Střítež,1387,2943,676|Svatava,1374,2993,643|Vackov,1373,2980,600|Vlkosovice,1340,2957,631
+Černovice|42|1616,997,438|Nemněnice,1600,987,463
+Černovice|8|2448,1359,385
+Černošice|47|1960,2320,228
+Černošín|59|1816,884,500|Krásné Údolí,1803,907,476|Lažany,1799,880,502|Lhota,1833,912,532|Ostrovce,1789,887,457|Pytlov,1797,921,508|Třebel,1820,843,492|Víchov,1793,944,502|Záhoří,1800,844,499
+Černožice|15|2319,3874,257
+Černuc|23|2301,2202,197|Bratkovice,2284,2190,201|Miletice,2305,2235,212|Nabdín,2281,2202,198
+Černvír|4|1445,4346,320
+Černá|75|1426,3864,524|Milíkov,1431,3880,571
+Černá Hora|2|1414,4581,324
+Černá Voda|17|2308,5147,328
+Černá u Bohdanče|40|2056,3672,216
+Černá v Pošumaví|73|738,2111,727|Bližná,722,2095,772|Dolní Vltavice,698,2080,750|Mokrá,758,2132,804|Muckov,738,2152,801|Plánička,723,2134,789
+Černé Voděrady|46|1942,2807,432
+Černíkov|24|1423,1130,508|Nevděk,1377,1147,591|Rudoltice,1411,1138,470|Slavíkovice,1388,1151,482|Vílov,1397,1148,462
+Černíkovice|44|1975,1567,418
+Černíkovice|54|2187,4207,309|Domašín,2180,4223,335
+Černíky|25|2102,2820,240
+Černín|68|983,4021,285
+Černíny|27|1840,3219,448|Bahno,1870,3233,414|Hetlín,1835,3187,469|Krasoňovice,1876,3231,389|Předbořice,1856,3220,421|Zdeslavice,1821,3235,486
+Černíč|18|1128,3459,484|Myslůvka,1142,3443,494|Slaviboř,1135,3465,484
+Černý Důl|61|2635,3711,598|Fořt,2598,3692,441|Čistá v Krkonoších,2615,3707,501
+Černýšovice|62|1325,2520,430|Hutě,1311,2504,364
+Černčice|30|2361,1845,186
+Černčice|36|2336,4103,299
+Černěves|29|2454,2243,154
+Červenka|37|1719,5084,234
+Červená Hora|36|2450,4059,370
+Červená Lhota|63|1284,3806,500
+Červená Třemešná|20|2399,3644,329
+Červená Voda|70|2040,4743,528|Bílá Voda,2018,4748,506|Dolní Orlice,2063,4753,572|Horní Orlice,2059,4774,628|Mlýnice,2013,4744,495|Mlýnický Dvůr,2004,4746,488|Moravský Karlov,2028,4781,575|Šanov,2049,4760,595
+Červená Řečice|41|1511,3178,457|Milotičky,1482,3147,574|Popelištná,1500,3201,468|Těchoraz,1479,3200,523|Zmišovice,1495,3190,481
+Červené Janovice|27|1835,3253,454|Chvalov,1823,3280,414|Lány,1848,3287,399|Plhov,1825,3285,413|Vilémovice,1846,3266,420|Zadní,1831,3288,413|Zhoř,1817,3268,444
+Červené Pečky|25|1978,3209,291|Bohouňovice I,1974,3183,298|Bojiště,1971,3201,325|Bořetice,1967,3169,322|Dolany,1980,3229,244|Opatovice,1967,3195,335
+Červené Poříčí|24|1502,1294,379
+Červený Hrádek|19|1123,3539,524
+Červený Kostelec|36|2476,4093,419|Bohdašín,2500,4113,527|Horní Kostelec,2487,4108,459|Lhota za Červeným Kostelcem,2483,4081,416|Mstětín,2459,4065,397|Olešnice,2454,4087,397|Stolín,2468,4069,394
+Červený Újezd|47|2070,2166,405
+Červený Újezd|0|1555,2604,591|Horní Borek,1573,2633,560|Milhostice,1550,2612,594|Nové Dvory,1565,2606,581|Styrov,1564,2624,560|Třetužel,1586,2637,564
+Čerčany|0|1853,2703,282|Vysoká Lhota,1860,2698,283
+Čerňovice|44|1813,1104,407
+Česká|4|1280,4565,294
+Česká Bělá|13|1643,3691,521|Cibotín,1643,3736,549
+Česká Bříza|44|1828,1430,389
+Česká Kamenice|11|2798,2418,313|Dolní Kamenice,2798,2407,297|Filipov,2811,2398,313|Horní Kamenice,2801,2437,324|Huníkov,2786,2418,393|Kamenická Nová Víska,2793,2378,316|Kerhartice,2765,2403,300|Líska,2821,2453,479|Pekelský Důl,2814,2409,304|Víska pod Lesy,2792,2390,311
+Česká Kubice|10|1369,859,554|Dolní Folmava,1354,851,476|Horní Folmava,1349,855,480|Nová Kubice,1360,866,522|Nový Spálenec,1361,894,529|Spáleneček,1364,884,522|Starý Spálenec,1356,892,506
+Česká Lípa|71|2686,2538,261|Dobranov,2686,2595,258|Dolní Libchava,2691,2510,252|Dubice,2673,2510,247|Heřmaničky,2663,2611,257|Lada,2708,2540,313|Manušice,2717,2510,274|Okřešice,2661,2562,267|Písečná,2700,2579,266|Stará Lípa,2684,2554,256|Vlčí Důl,2665,2621,270|Vítkov,2671,2610,264|Častolovice,2716,2530,278|Žizníkov,2677,2581,262
+Česká Metuje|36|2546,4180,450|Skalka,2550,4160,504|Vlásenka,2545,4170,475
+Česká Rybná|70|2072,4392,449
+Česká Skalice|36|2395,4043,287|Malá Skalice,2397,4033,285|Ratibořice,2417,4051,305|Spyta,2384,4049,289|Zlíč,2412,4062,290|Zájezd,2396,4021,284
+Česká Třebová|70|1902,4447,379|Kozlov,1882,4413,542|Lhotka,1926,4438,360|Parník,1915,4439,360|Skuhrov,1935,4499,528|Svinná,1898,4386,480
+Česká Ves|17|2257,5228,404
+Česká Čermná|36|2401,4229,524
+České Budějovice|72|974,2474,392|České Budějovice 1,974,2474,392|České Budějovice 2,996,2452,391|České Budějovice 3,989,2468,385|České Budějovice 4,981,2497,401|České Budějovice 5,971,2506,404|České Budějovice 6,972,2480,389|České Budějovice 7,960,2472,394
+České Heřmanice|70|1931,4253,310|Borová,1929,4275,343|Chotěšiny,1945,4260,318|Netřeby,1918,4263,323
+České Lhotice|9|1847,3778,523|Hradiště,1854,3785,461
+České Libchavy|70|2030,4372,377
+České Meziříčí|54|2287,4044,257|Skršice,2275,4008,254|Tošov,2271,4015,253
+České Petrovice|70|2119,4605,649
+České Velenice|19|769,2964,491
+Český Brod|25|2074,2861,223|Liblice,2074,2884,217|Štolmíř,2087,2842,226
+Český Dub|28|2661,2996,326|Bohumileč,2638,2984,290|Hoření Starý Dub,2679,2987,353|Kněžičky,2662,2978,340|Libíč,2627,2987,277|Loukovičky,2646,2992,304|Malý Dub,2667,2983,362|Modlibohov,2684,2982,365|Smržov,2669,2952,418|Sobotice,2664,3011,353|Sobákov,2686,2972,386|Starý Dub,2674,2989,344|Český Dub I,2661,2996,326|Český Dub II,2662,2999,339|Český Dub III,2657,2997,324|Český Dub IV,2659,2993,320
+Český Jiřetín|32|2707,1547,636|Fláje,2688,1585,737
+Český Krumlov|73|813,2319,489|Domoradice,822,2337,535|Horní Brána,809,2324,529|Latrán,813,2319,489|Nové Dobrkovice,818,2297,520|Nové Spolí,796,2308,504|Nádražní Předměstí,819,2319,522|Plešivec,808,2314,502|Slupenec,794,2320,581|Vnitřní Město,811,2315,490|Vyšný,833,2303,578
+Český Rudolec|19|1068,3324,511|Horní Radíkov,1085,3287,596|Lipnice,1106,3308,544|Markvarec,1089,3317,531|Matějovec,1062,3265,652|Nová Ves,1044,3342,528|Nový Svět,1081,3263,683|Radíkov,1076,3286,578|Rožnov,1063,3230,686|Stoječín,1049,3294,605
+Český Těšín|22|1746,6626,274|Dolní Žukov,1720,6591,372|Horní Žukov,1718,6566,419|Koňákov,1738,6552,408|Mistřovice,1744,6574,330|Mosty,1748,6592,338|Stanislavice,1758,6545,293
+Český Šternberk|0|1811,2928,318
+Čestice|57|1168,1804,557|Doubravice u Volyně,1178,1828,500|Krušlov,1144,1811,730|Nahořany,1141,1829,692|Nuzín,1157,1825,590|Radešov,1173,1798,535|Střídka,1179,1809,509
+Čestice|54|2128,4146,261|Častolovické Horky,2117,4146,266
+Čestlice|46|2003,2584,313
+Čestín|27|1808,3104,490|Kamenná Lhota,1835,3121,522|Kasanice,1806,3072,436|Kněž,1790,3090,465|Milotice,1817,3105,500|Morány,1816,3118,510|Polipsy,1787,3060,456|Čenovice,1795,3114,462|Čentice,1812,3087,484
+Čečelice|33|2294,2619,193
+Čečelovice|57|1374,1795,560
+Čečkovice|13|1785,3664,409
+Čečovice|42|1585,1022,407
+Češov|20|2339,3360,301|Liběšice,2345,3361,266
+Čichalov|21|2124,1171,569|Kovářov,2114,1182,537|Mokrá,2124,1217,560|Štoutov,2121,1189,541
+Čikov|63|1270,4141,468
+Čilec|35|2219,2982,196
+Čilá|53|1962,1742,318
+Čimelice|49|1466,2069,424|Krsice,1485,2073,422
+Činěves|35|2230,3214,207
+Čisovice|47|1863,2315,340|Bojov,1870,2348,325
+Čistá|31|2473,2845,287
+Čistá|52|2028,1570,482|Křekovice,2051,1587,516|Kůzová,2038,1529,490|Lhota,2048,1488,530|Nová Ves,2041,1523,496|Smrk,2046,1522,490|Strachovice,2022,1514,475|Zdeslav,2045,1554,499
+Čistá|58|1827,4329,371
+Čistá u Horek|55|2532,3608,419
+Čistěves|15|2289,3732,281
+Čižice|42|1648,1398,350
+Čkyně|45|1115,1829,530|Dolany,1116,1800,577|Horosedly,1125,1791,685|Onšovice,1111,1776,610|Předenice,1120,1820,602|Spůle,1107,1794,585|Záhoříčko,1126,1816,684
+Člunek|19|1111,3127,550|Kunějov,1083,3126,628|Lomy,1112,3158,576
+Čmelíny|42|1489,1654,451|Víska,1489,1663,454
+Čtveřín|28|2592,3100,273|Doubí,2603,3101,308
+Čtyřkoly|0|1869,2720,282|Javorník,1874,2723,289
+Čučice|4|1137,4279,329
+Čáslav|27|1906,3395,259|Filipov,1897,3423,267|Čáslav-Nové Město,1906,3395,259|Čáslav-Staré Město,1911,3390,261
+Čáslavice|63|1152,3772,515
+Čáslavsko|41|1592,3003,577|Jelenov,1602,2990,582|Kopaniny,1587,2987,565|Skočidolovice,1571,3034,564|Štědrovice,1582,3017,552
+Částkov|64|1104,5620,224
+Částkov|59|1756,674,505|Maršovy Chody,1753,648,530|Pernolec,1774,677,490
+Číchov|63|1285,3762,429
+Číhalín|63|1268,3812,496
+Číhaň|24|1342,1426,594|Nový Dvůr,1343,1396,695|Plánička,1345,1458,568
+Číhošť|13|1742,3335,520|Hlohov,1761,3304,508|Hroznětín,1750,3348,533|Tunochody,1760,3332,535|Zdeslavice,1741,3319,523
+Čím|51|1779,2378,317
+Čímice|24|1254,1606,489
+Číměř|19|1061,3074,517|Bílá,1070,3049,547|Dobrá Voda,1062,3104,612|Lhota,1041,3061,515|Nová Ves,1073,3014,524|Potočná,1044,3094,570|Sedlo,1049,3037,501
+Číměř|63|1200,3998,447
+Číčenice|57|1153,2231,405|Strpí,1141,2235,411|Újezdec,1149,2247,414
+Číčovice|47|2157,2249,288
+Čížkov|42|1540,1683,581|Chynín,1559,1713,677|Liškov,1503,1669,498|Měrčín,1520,1683,555|Přešín,1559,1648,604|Zahrádka,1536,1661,499|Čečovice,1523,1659,489|Železný Újezd,1561,1673,636
+Čížkov|41|1440,3118,609
+Čížkovice|29|2484,2028,183|Želechovice,2477,2042,169
+Čížkrajice|72|806,2636,552|Boršíkov,818,2634,538|Chvalkov,797,2637,582|Mezilesí,811,2646,545
+Čížov|18|1352,3588,532
+Čížová|49|1357,2093,448|Borečnice,1361,2139,394|Bošovice,1350,2078,449|Krašovice,1338,2100,405|Nová Ves,1365,2092,435|Topělec,1341,2143,390|Zlivice,1358,2105,418
+Řehenice|0|1870,2650,317|Babice,1879,2624,361|Barochov,1862,2628,331|Gabrhele,1879,2648,312|Křiváček,1867,2644,327|Malešín,1860,2639,306|Vavřetice,1886,2628,403
+Řehlovice|69|2607,1954,169|Brozánky,2608,1938,166|Dubice,2594,2015,321|Habří,2621,1945,235|Hliňany,2615,1952,165|Moravany,2602,2024,315|Radejčín,2592,1997,285|Stadice,2618,1967,157
+Řeka|12|1641,6571,440
+Řemíčov|62|1515,2775,503|Buková,1525,2775,498
+Řendějov|27|1768,3080,463|Jiřice,1771,3102,468|Nový Samechov,1769,3090,458|Starý Samechov,1776,3093,474
+Řenče|42|1580,1414,449|Háje,1606,1409,472|Knihy,1590,1404,409|Libákovice,1566,1434,527|Osek,1596,1411,425|Plevňov,1569,1398,469|Vodokrty,1590,1391,394
+Řepeč|62|1403,2520,481|Kášovice,1405,2530,504
+Řepice|57|1280,1933,423
+Řepiště|12|1733,6317,313
+Řepníky|70|1901,4080,434|Popovec,1938,4079,367|Pěšice,1919,4070,395
+Řepov|31|2402,2957,214
+Řepín|33|2367,2635,298|Živonín,2379,2636,291
+Řestoky|9|1922,3917,258
+Řetová|70|1946,4381,407
+Řetůvka|70|1956,4356,380
+Řevnice|47|1914,2236,221
+Řevničov|52|2185,1808,463
+Řečany nad Labem|40|2036,3477,207|Labětín,2035,3497,206
+Řečice|41|1603,3372,495|Bystrá,1611,3367,497|Křepiny,1616,3355,521|Záběhlice,1608,3347,556
+Řečice|75|1513,4064,549
+Řeřichy|52|2079,1586,394|Nový Dvůr,2074,1613,401
+Řikonín|4|1364,4306,354
+Řimovice|0|1696,2943,451
+Řisuty|23|2216,2005,307
+Řitka|47|1895,2299,389
+Řitonice|31|2408,3108,255
+Řásná|18|1221,3391,628
+Řícmanice|4|1257,4694,272
+Řídelov|18|1234,3407,632
+Řídeč|37|1766,5257,286
+Řídký|58|1894,4243,313
+Říkov|36|2384,4017,276
+Říkovice|50|1382,5451,204
+Římov|72|856,2487,482|Branišovice,853,2506,498|Dolní Stropnice,878,2508,454|Dolní Vesce,853,2463,526|Horní Vesce,847,2468,520|Kladiny,848,2494,498
+Římov|63|1170,3758,508
+Řípec|62|1214,2737,440
+Říčany|46|1992,2654,337|Jažlovice,1963,2632,375|Kuří,1988,2621,320|Pacov,2013,2674,353|Radošovice,2001,2671,373|Strašín,2002,2703,411|Voděrádky,1978,2639,347
+Říčany|4|1215,4394,349
+Říčky|4|1233,4356,447
+Říčky v Orlických horách|54|2211,4459,646
+Šabina|56|2136,582,413
+Šafov|68|867,3735,443
+Šakvice|6|897,4714,191
+Šanov|68|801,4379,199
+Šanov|52|2088,1631,356
+Šanov|67|1045,5898,412
+Šaplava|15|2315,3542,253
+Šaratice|66|1117,4804,197
+Šardice|14|964,5028,184
+Šarovy|67|1149,5607,241
+Šatov|68|793,4010,250
+Šebestěnice|27|1829,3365,386
+Šebetov|2|1549,4712,404
+Šebkovice|63|1123,3814,457
+Šebrov-Kateřina|2|1330,4613,312|Svatá Kateřina,1330,4613,312|Šebrov,1330,4599,341
+Šebířov|62|1566,2826,418|Křekovice,1590,2803,474|Křekovická Lhota,1589,2789,494|Kříženec,1592,2774,469|Lhýšov,1599,2799,479|Popovice,1575,2797,442|Skrýšov,1579,2835,411|Vosná,1584,2805,469|Vrcholtovice,1599,2752,479|Vyšetice,1605,2772,502|Záříčí u Mladé Vožice,1572,2791,429
+Šedivec|70|2048,4536,478
+Šelešovice|26|1255,5360,210
+Šemnice|21|2237,976,426|Dubina,2239,990,393|Pulovice,2253,962,444|Sedlečko,2237,959,429
+Šenov|39|1793,6376,275
+Šenov u Nového Jičína|34|1605,6003,267
+Šerkovice|4|1386,4430,303
+Šestajovice|46|2108,2680,261
+Šestajovice|36|2341,4008,266|Roztoky,2337,4038,270
+Šetějovice|0|1645,3222,452|Dolní Rápotice,1638,3233,446|Žibřidovice,1657,3229,431
+Ševětín|72|1100,2572,488
+Šilheřovice|38|1926,6270,223
+Šimanov|18|1458,3450,636
+Šimonovice|28|2706,3053,512|Minkovice,2721,3055,426|Rašovka,2699,3045,611
+Šindelová|56|2319,603,615|Krásná Lípa,2326,610,717|Obora,2319,596,605
+Široká Niva|5|2067,5485,479|Pocheň,2077,5450,456|Skrbovice,2050,5485,443
+Široký Důl|58|1746,4221,515
+Šitbořice|6|1014,4780,258
+Šišma|50|1464,5588,256
+Škrdlovice|75|1635,3926,653
+Škvorec|46|2047,2730,310|Třebohostice,2037,2721,339
+Škvořetice|57|1402,1949,460|Pacelice,1407,1933,450
+Šlapanice|4|1169,4727,222|Bedřichovice,1180,4721,229
+Šlapanice|23|2315,2111,216|Budeničky,2318,2102,218
+Šlapanov|13|1542,3658,460|Kněžská,1557,3666,474|Šachotín,1545,3687,496
+Šluknov|11|3004,2453,352|Císařský,3005,2441,358|Harrachov,3015,2475,400|Královka,3026,2463,341|Království,2999,2489,369|Kunratice,2979,2442,454|Nové Hraběcí,3015,2439,351|Rožany,3026,2452,316
+Šléglov|74|2153,4982,672
+Šonov|36|2591,4402,442
+Šošůvka|2|1411,4752,565
+Špindlerův Mlýn|61|2726,3609,746|Bedřichov,2728,3600,772|Labská,2715,3579,743|Přední Labská,2686,3582,675
+Špičky|50|1548,5808,338
+Štarnov|37|1686,5273,226
+Šternberk|37|1730,5299,278|Chabičov,1766,5296,468|Dalov,1784,5338,585|Krakořice,1750,5263,261|Těšíkov,1739,5347,553
+Štichov|42|1585,1049,396
+Štichovice|44|1978,1303,460|Křečov,1974,1323,428
+Štipoklasy|27|1825,3213,472
+Štoky|13|1502,3589,522|Petrovice,1501,3538,592|Pozovice,1517,3619,481|Smilov,1535,3623,485|Studénka,1518,3564,541
+Štramberk|34|1592,6117,438
+Študlov|58|1603,4498,514
+Študlov|67|1162,6083,505
+Štáblovice|38|1880,5819,324|Lipina,1860,5797,466
+Štíhlice|46|2006,2780,385
+Štítary|68|935,3844,401
+Štítina|38|1915,6012,238
+Štítná nad Vláří-Popov|67|1082,5968,328|Popov,1082,5968,328|Štítná nad Vláří,1070,5975,319
+Štítov|53|1666,1678,527
+Štíty|74|1961,4766,445|Březná,1995,4760,475|Crhov,1934,4755,490|Heroltice,1987,4734,535
+Štěchov|2|1452,4506,486|Lačnov,1449,4506,461
+Štěchovice|47|1851,2405,220|Masečín,1851,2380,320|Třebenice,1829,2438,311
+Štěchovice|57|1255,1766,436
+Štědrá|21|2058,1114,584|Brložec,2060,1069,639|Domašín,2025,1165,539|Lažany,2062,1101,612|Mostec,2074,1110,627|Prohoř,2036,1104,556|Přestání,2076,1086,591|Zbraslav,2036,1140,567
+Štěkeň|57|1267,2006,392|Nové Kestřany,1270,2046,380|Vítkov,1288,2025,398
+Štěměchy|63|1193,3715,618
+Štěnovice|42|1671,1400,348
+Štěnovický Borek|43|1650,1427,408|Nebílovský Borek,1652,1438,410
+Štěpkov|63|1084,3650,569
+Štěpánkovice|38|1957,6037,265|Bílá Bříza,1970,6017,259|Svoboda,1971,6012,261
+Štěpánov|37|1684,5220,223|Březce,1668,5236,221|Moravská Huzová,1694,5243,228
+Štěpánov nad Svratkou|75|1505,4339,346|Vrtěžíř,1500,4309,464
+Štěpánovice|72|1002,2653,465
+Štěpánovice|4|1373,4388,260
+Štětkovice|51|1671,2506,445|Bořená Hora,1662,2507,453|Chrastava,1666,2489,421|Sedlečko,1667,2520,464
+Štětí|29|2453,2374,160|Brocno,2477,2443,311|Chcebuz,2484,2424,298|Hněvice,2447,2367,158|Počeplice,2430,2394,159|Radouň,2480,2396,205|Stračí,2450,2401,194|Veselí,2492,2445,321|Újezd,2501,2437,319|Čakovice,2488,2374,196
+Šubířov|48|1602,4813,596|Chobyně,1621,4814,501
+Šumavské Hoštice|45|1039,1872,816|Kosmo,1049,1884,799|Vojslavice,1039,1896,812|Škarez 2.díl,1033,1885,820
+Šumice|64|1029,5722,225
+Šumice|4|992,4437,203
+Šumná|68|922,3871,442
+Šumperk|74|1965,4971,331
+Šumvald|37|1831,5133,262|Břevenec,1857,5155,309
+Švihov|24|1481,1284,376|Bezděkov,1483,1331,422|Jíno,1509,1308,365|Kaliště,1496,1334,485|Kamýk,1467,1324,469|Kokšín,1464,1287,379|Lhovice,1503,1267,411|Stropčice,1507,1328,391|Těšnice,1460,1333,487|Třebýcinka,1485,1317,392|Vosí,1460,1317,463
+Švihov|52|2110,1564,375
+Švábenice|66|1278,5123,260
+Švábov|18|1308,3357,590
+Šárovcova Lhota|20|2408,3562,283|Bertoldka,2402,3584,319|Libín,2397,3553,344|Tikov,2402,3588,298
+Šípy|52|2014,1616,440|Bělbožice,2018,1601,462|Milíčov,2002,1616,408
+Šťáhlavy|43|1676,1504,357|Šťáhlavice,1660,1525,356
+Žabeň|12|1709,6304,265
+Žabonosy|25|2035,3027,231
+Žabovřesky|72|1003,2335,398|Dehtáře,1010,2312,408
+Žabovřesky nad Ohří|29|2413,2091,165
+Žabčice|4|1012,4603,181
+Žacléř|61|2663,3911,616|Bobr,2671,3897,602|Prkenný Důl,2645,3906,528
+Žalany|60|2590,1906,243|Lelov,2581,1913,297|Černčice,2562,1917,487
+Žalhostice|29|2523,2091,161
+Žalkovice|26|1372,5436,198
+Žamberk|70|2086,4467,425
+Žampach|70|2038,4427,447|Hlavná,2034,4411,503
+Žandov|71|2714,2396,258|Dolní Police,2712,2387,240|Heřmanice,2666,2391,379|Novosedlo,2689,2382,340|Radeč,2720,2436,337|Valteřice,2677,2407,339|Velká Javorská,2671,2359,520
+Žarošice|14|1041,4967,207|Silničná,1055,4953,257|Zdravá Voda,1068,4952,272
+Žatec|30|2327,1546,244|Bezděkov,2326,1585,235|Milčeves,2273,1509,289|Radíčeves,2292,1515,278|Trnovany,2316,1601,196|Velichov,2351,1549,245|Záhoří,2348,1517,271
+Žatec|18|1206,3509,536
+Žatčany|4|1088,4734,193
+Ždánice|14|1067,5028,222
+Ždánice|75|1547,4262,622
+Ždánice|25|1969,2959,331
+Ždánov|10|1461,854,433
+Ždírec|71|2515,2624,361|Bořejov,2509,2619,373|Ždírecký Důl,2515,2612,377
+Ždírec|42|1552,1572,420|Myť,1547,1578,424|Smederov,1561,1580,447|Žďár,1554,1584,420
+Ždírec|18|1455,3678,521
+Ždírec|13|1629,3642,481
+Ždírec nad Doubravou|13|1696,3814,550|Benátky,1709,3846,605|Horní Studenec,1717,3799,514|Kohoutov,1703,3828,581|Nové Ransko,1692,3796,540|Nový Studenec,1719,3787,492|Stružinec,1725,3836,590|Údavy,1735,3822,568
+Žebrák|1|1876,1897,343|Sedlec,1867,1908,354
+Žehuň|25|2135,3291,206
+Žehušice|27|1969,3407,219|Bojmany,1959,3437,214
+Želatovice|50|1444,5506,225
+Želechovice|37|1754,5144,236
+Želechovice nad Dřevnicí|67|1218,5747,240
+Želenice|32|2528,1726,216|Liběšice,2519,1746,210
+Želenice|23|2210,2165,307
+Želetava|63|1142,3673,577|Bítovánky,1146,3692,593|Horky,1125,3699,593|Šašovice,1121,3673,567
+Želetice|14|1014,5008,194
+Želetice|68|936,4183,225
+Železnice|20|2473,3385,324|Březka,2488,3343,343|Cidlina,2494,3347,359|Doubravice,2491,3362,366|Pekloves,2499,3343,381|Těšín,2467,3386,331|Zámezí,2478,3356,312
+Železná|1|2010,2091,392
+Železná Ruda|24|1137,1235,780|Alžbětín,1125,1212,716|Debrník,1125,1231,792|Hojsova Stráž,1211,1197,887|Pancíř,1168,1245,1080|Špičák,1158,1227,834
+Železné|4|1360,4450,309
+Železný Brod|16|2643,3254,286|Bzí,2659,3225,434|Chlístov,2651,3243,455|Horská Kamenice,2643,3302,432|Hrubá Horka,2645,3266,391|Jirkov,2659,3275,545|Malá Horka,2642,3279,403|Pelechov,2635,3278,400|Splzov,2654,3220,285|Střevelná,2656,3280,525|Těpeře,2659,3242,457|Veselí,2653,3231,440
+Želeč|48|1346,5098,241
+Želeč|62|1318,2647,475|Bezděčín,1333,2617,466
+Želešice|4|1117,4581,209
+Želiv|41|1530,3222,405|Bolechov,1538,3207,440|Brtná,1509,3214,444|Lhotice,1558,3251,434|Lískovice,1544,3255,492|Miletín,1569,3249,411|Vitice,1543,3242,466|Vřesník,1532,3254,504
+Želivsko|58|1641,4570,547|Horákova Lhota,1630,4568,543
+Želkovice|30|2464,1877,333
+Želnava|45|812,1965,780|Slunečná,821,1966,794|Záhvozdí,833,1953,747
+Želízy|33|2424,2465,187|Nové Tupadly,2441,2500,269|Sitné,2443,2526,316
+Ženklava|34|1564,6107,339
+Žeranovice|26|1291,5604,237
+Žeravice|14|1023,5237,274
+Žeraviny|14|908,5392,185
+Žeretice|20|2354,3412,256|Hradíšťko,2354,3427,263|Vlhošť,2347,3422,249
+Žermanice|12|1738,6443,271
+Žernov|36|2430,4057,377|Rýzmburk,2431,4046,357
+Žernov|55|2557,3270,346|Křečovice 1.díl,2553,3284,372|Podtýn,2544,3258,310|Proseč,2560,3286,392|Sýkořice,2549,3266,319
+Žernovice|45|1029,2040,649|Dubovice,1036,2037,618
+Žernovník|2|1407,4545,405
+Žerotice|68|927,4169,210
+Žerotín|37|1725,5187,230
+Žerotín|30|2286,1912,336
+Žerčice|31|2374,3036,246
+Žerůtky|68|906,3963,355
+Žerůtky|2|1440,4537,372
+Žichlínek|70|1884,4636,353
+Žichovice|24|1267,1628,446
+Židlochovice|4|1040,4619,191
+Židněves|31|2412,2995,218
+Židovice|29|2446,2233,158
+Židovice|20|2295,3320,238
+Žihle|44|2045,1375,443|Hluboká,2029,1326,536|Kalec,2022,1328,523|Nový Dvůr,2051,1327,591|Odlezly,2020,1370,430|Přehořov,2029,1380,432
+Žihobce|24|1215,1632,553|Bešetín,1240,1627,503|Bílenice,1238,1642,519|Kadešice,1210,1598,553|Rozsedly,1205,1610,524|Šimanov,1188,1595,640
+Žilina|23|2100,2006,396
+Žilov|44|1840,1313,426|Stýskaly,1839,1297,437
+Žim|60|2585,1965,337|Záhoří,2577,1970,426
+Žimutice|72|1204,2510,444|Hrušov,1208,2530,476|Krakovčice,1223,2524,456|Pořežany,1172,2494,453|Smilovice,1231,2483,454|Sobětice,1195,2543,471|Tuchonice,1166,2523,497|Třitim,1204,2463,435
+Žinkovy|42|1483,1489,464|Březí,1502,1465,554|Kokořov,1498,1504,453|Čepinec,1469,1485,467
+Žirov|41|1464,3324,571
+Žirovnice|41|1253,3188,565|Cholunná,1266,3204,597|Litkovice,1260,3146,566|Stranná,1274,3153,591|Vlčetín,1232,3160,538|Štítné,1256,3119,567
+Žitenice|29|2555,2157,232|Pohořany,2562,2170,302|Skalice,2565,2137,331
+Žitovlice|35|2294,3137,207|Pojedy,2289,3133,202
+Živanice|40|2062,3649,218|Dědek,2070,3658,220|Nerad,2062,3634,218
+Životice|42|1466,1685,506
+Životice u Nového Jičína|34|1557,6047,322
+Žiželice|30|2367,1540,230|Hořetice,2378,1507,257|Přívlaky,2363,1473,230|Stroupeč,2356,1499,218
+Žiželice|25|2132,3393,213|Hradišťko II,2118,3423,214|Končice,2133,3386,215|Kundratice,2106,3423,230|Loukonosy,2127,3421,211|Pod Vinicí,2138,3408,216|Zbraň,2140,3365,213
+Žižice|23|2246,2154,232|Drnov,2237,2149,295|Luníkov,2254,2160,222|Osluchov,2249,2182,253|Vítov,2247,2142,235
+Žižkovo Pole|13|1611,3735,523|Macourov,1621,3723,480
+Žlebské Chvalovice|9|1893,3567,385|Žlebská Lhotka,1899,3556,335
+Žleby|27|1890,3489,254|Kamenné Mosty,1863,3495,260|Markovice,1894,3452,266|Zehuby,1870,3482,273
+Žlunice|20|2302,3382,266
+Žlutava|67|1200,5490,284
+Žlutice|21|2092,1163,523|Knínice,2126,1131,614|Protivec,2100,1211,513|Ratiboř,2114,1116,636|Skoky,2096,1097,605|Verušice,2096,1134,582|Veselov,2119,1137,616|Vladořice,2073,1212,556|Záhořice,2082,1206,578
+Žulová|17|2309,5099,363|Tomíkovice,2331,5108,336
+Žumberk|9|1873,3858,358|Prostějov,1856,3860,394|Částkov,1859,3856,375
+Županovice|19|957,3506,515
+Županovice|51|1708,2299,304
+Žádovice|14|1013,5197,211
+Žákava|42|1630,1531,371
+Žákovice|50|1454,5660,259
+Žáky|27|1885,3368,275|Štrampouch,1862,3362,336
+Žár|72|807,2708,516|Božejov,792,2700,535|Žumberk,796,2682,542
+Žáravice|40|2106,3557,237
+Žárovná|45|1046,1899,724
+Žítková|64|980,5880,594
+Žíšov|62|1200,2693,425
+Žďár|19|1254,3077,508|Malá Rosička,1238,3107,540
+Žďár|31|2544,3080,241|Břehy,2564,3068,242|Doubrava,2553,3068,244|Příhrazy,2532,3072,262|Skokovy,2531,3110,251|Žehrov,2530,3100,253
+Žďár|2|1422,4698,561
+Žďár|52|2058,1460,550|Otěvěky,2059,1475,574
+Žďár|49|1233,2228,381|Nová Ves u Protivína,1224,2256,442|Žďárské Chalupy,1225,2243,417
+Žďár nad Metují|36|2539,4213,444
+Žďár nad Orlicí|54|2120,4069,258|Chotiv,2121,4115,266|Světlá,2130,4081,255
+Žďár nad Sázavou|75|1563,3939,579|Mělkovice,1556,3983,642|Radonín,1545,3933,578|Stržanov,1600,3937,614|Veselíčko,1557,4006,639|Žďár nad Sázavou 1,1563,3939,579|Žďár nad Sázavou 2,1579,3938,575|Žďár nad Sázavou 3,1566,3928,582|Žďár nad Sázavou 4,1564,3947,584|Žďár nad Sázavou 5,1571,3946,579|Žďár nad Sázavou 6,1556,3943,584|Žďár nad Sázavou 7,1564,3953,596|Žďár nad Sázavou 8,1574,3934,575
+Žďárec|4|1380,4266,463|Ostrov,1373,4279,428|Víckov,1397,4260,476
+Žďárek|28|2640,3111,416
+Žďárky|36|2468,4227,404
+Žďárná|2|1469,4759,644`;

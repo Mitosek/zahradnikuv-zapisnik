@@ -12,12 +12,13 @@ Na web se nahrávají soubory `index.html`, `css`, `js`, `fonts` a `vendor`.
 - `js/katalog.js`: dalších 257 druhů v úsporných řádcích, dohromady 100 bylin, 100 keřů a 100 stromů
 - `js/planner.js`: rozmístění a kontrola plánu
 - `js/calendar.js`: termíny, postupy, úkoly
+- `js/obce.js`, `js/obce-data.js`: hledání obcí a nadmořská výška bez internetu (RÚIAN © ČÚZK, CC BY 4.0; výšky Terrain Tiles z AWS Open Data: EU-DEM, SRTM)
 - `js/roky.js`: plány po letech, dědění stromů a trvalek, střídání
 - `js/view3d.js`: 3D pohled
 - `js/cloud.js`, `js/config.js`: přihlášení, návod je v `docs/ucty.md`
 - `docs/ke-kontrole.md`: údaje, které má projít zahradník
 
-Počasí a hledání obce: [Open-Meteo](https://open-meteo.com/) (bezplatné jen pro nekomerční použití). 3D: three.js (MIT). Písma Alegreya, Alegreya Sans a Caveat (OFL).
+Počasí: [Open-Meteo](https://open-meteo.com/) (bezplatné jen pro nekomerční použití). 3D: three.js (MIT). Písma Alegreya, Alegreya Sans a Caveat (OFL).
 
 ## Tvar místa a katastr
 

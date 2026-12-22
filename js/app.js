@@ -4,7 +4,8 @@ import { CILE, TYPY, plochy, navrhy, kontrola, pocty, chodniky, rozestupy, metry
 import { iso, zIso, datum, rozmezi, MESICE, posun, mraz, sezona, terminy, postup, ukoly, tyden, vOhrozeni, zacatek, DRUHY, vsechnyPlany } from './calendar.js';
 import { nacti, uloz, platny, obsah, noveId } from './store.js';
 import { obrazek, kresba, MISTA } from './art.js';
-import { najdiObec, predpoved, rada, stupenMrazu } from './weather.js';
+import { predpoved, rada, stupenMrazu } from './weather.js';
+import { najdiObec, jedinaObec } from './obce.js';
 import { normuj, zaobli, krizi, delkaStrany, zMapy, obsahObrysu, orez } from './tvar.js';
 import { najdiUzemi, najdiParcelu, cisloParcely } from './katastr.js';
 import { kroky } from './navod.js';
@@ -153,6 +154,7 @@ function vykresli(naZacatek) {
   if (r?.krok === 1) obnovEditor();
   if (!r && s === 'planek' && m?.plan) kresliPlanek();
   if (!r && s === 'tyden' && m) nactiPocasi(m);
+  if (domu) nactiVystrahy();
   if (naZacatek) { scrollTo(0, 0); list.focus({ preventScroll: true }); }
 }
 // plán, který platí teď: běžící sezóna, jinak ten otevřený
@@ -168,6 +170,7 @@ function strDomu() {
   return `<div class="radek mezi"><div><h2>Moje zahrada</h2><p>${jenUkazka ? 'Zadej rozměry záhonu, skleníku nebo sadu, vyber rostliny a zápisník poradí, kam a kdy je zasadit.' : 'Vyber, které místo chceš otevřít.'}</p></div>${st.mista.length ? `<button class="hlavni" data-a="nove">Přidat ${jenUkazka ? 'první ' : ''}místo</button>` : ''}</div>
 ${r ? `<div class="pozn radek mezi"><p>Máš rozdělaný návrh: <b>${e(r.misto.nazev || TYPY[r.misto.typ])}</b></p><div class="radek"><button data-a="pokracovat">Pokračovat</button><button class="tise" data-a="zahodit">Zahodit</button></div></div>` : ''}
 ${st.mista.length ? `<div class="mista-k">${st.mista.map(karta).join('')}</div>` : prazdno()}
+<div id="vystrahy"></div>
 ${vse.length ? `<div><h3>Co udělat tento týden</h3><ul>${vse.slice(0, 8).map(({ u, m, po }) => ukolRadek(u, m, po, m.nazev)).join('')}</ul>${vse.length > 8 ? `<p class="male">A ještě ${vse.length - 8}, najdeš je u jednotlivých míst.</p>` : ''}</div>` : ''}`;
 }
 const ukolRadek = (u, m, po, kde) => { const h = m.hotovo?.[u.klic], id = e(`u-${m.id}-${u.klic}`); return `<li class="ukol ${h ? 'hot' : ''}"><input type="checkbox" id="${id}" data-ukol="${e(u.klic)}" data-misto="${e(m.id)}" ${h ? 'checked' : ''}>${obrazek(u.id)}<div><label for="${id}"><span class="typ">${DRUHY[u.typ]}.</span> ${e(u.text)}</label><span class="male">${kde ? e(kde) + ', ' : ''}${po ? 'mělo být do ' + datum(u.do) : rozmezi(u.od, u.do)}</span> <button class="tise" data-a="detail" data-id="${u.id}" data-rok="${u.klic.split(':')[0]}">postup</button></div></li>`; };
@@ -294,20 +297,48 @@ ${t.pece.length ? `<div><h3>Průběžná péče</h3><ul>${t.pece.map(u => `<li c
 </div><aside><div id="pocasi"></div>
 ${t.jednou.length ? potom : ''}</aside></div>`;
 }
+// Předpověď pro místo: tři hodiny platí uložená, bez spojení poslouží i starší.
+const ceka = new Map();
+async function pocasiPro(m) {
+  const klic = [m.lat.toFixed(2), m.lon.toFixed(2), Math.round(m.vyska)].join(), dnes = iso(new Date()), u = st.pocasi?.[klic], dny = u?.dny.filter(d => d.den >= dnes) || [];
+  if (dny.length && Date.now() - u.cas < 3 * 36e5) return { dny };
+  if (!ceka.has(klic)) ceka.set(klic, predpoved(m).finally(() => ceka.delete(klic)));
+  try {
+    const nove = await ceka.get(klic); st.pocasi = { ...Object.fromEntries(Object.entries(st.pocasi || {}).filter(([, p]) => Date.now() - p.cas < 3 * 864e5)), [klic]: { cas: Date.now(), dny: nove } }; uloz(st); return { dny: nove };
+  } catch (x) { if (dny.length) return { dny, stare: true }; throw x; }
+}
+function radaPro(m, dny) {
+  const venku = [...new Set(dny.flatMap(d => vOhrozeni(m, d.den)))], jm = ids => [...new Set(ids)].map(id => male(R[id].n)), skl = m.typ === 'sklenik';
+  const sazet = skl || !m.plan ? [] : tyden(m).jednou.filter(u => ['sazba', 'ven'].includes(u.typ) && R[u.id].choulostive && !m.hotovo?.[u.klic]).map(u => u.id);
+  // ve skleníku bývá v noci o pár stupňů víc a vítr tam nevadí
+  return rada(skl ? dny.map(d => ({ ...d, min: d.min + 3, vitr: 0 })) : dny, jm(venku.filter(id => !sazet.includes(id))), { sazet: jm(sazet), vysoke: skl ? [] : jm(venku.filter(id => R[id].v >= 100)), sklenik: skl });
+}
+const DNY = ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'];
+const vystraha = (v, kde) => `<p class="pozn ${v.druh === 'mraz' ? 'zle' : ['voda', 'dest'].includes(v.druh) ? 'voda' : ''}">${kde ? `<b>${e(kde)}.</b> ` : ''}${v.dny ? `<b>${v.dny.slice(0, 3).map(d => `${DNY[zIso(d).getDay()]} ${datum(d)}`).join(', ')}${v.dny.length > 3 ? ' a dál' : ''}:</b> ` : ''}${e(v.text)}</p>`;
+const zdrojPocasi = '<a href="https://open-meteo.com/">Open-Meteo</a>', bezPocasi = 'Předpověď se teď nepodařilo načíst. Potřebuje internet a v ukázce na claude.ai je zablokovaná.';
 async function nactiPocasi(m) {
   const el = $('#pocasi'); if (!el) return;
-  if (m.lat == null) { el.innerHTML = `<h3>Počasí</h3><p>Doplň obec a zápisník tě upozorní na mráz.</p><button data-a="planovat" data-krok="1" style="margin-top:8px">Doplnit obec</button>`; return; }
-  const ukaz = (dny, kdy) => {
-    const ohr = [...new Set(st.mista.filter(x => x.lat === m.lat && x.lon === m.lon && x.typ !== 'sklenik').flatMap(x => dny.slice(0, 7).flatMap(d => vOhrozeni(x, d.den))))].map(id => male(R[id].n));
-    el.innerHTML = `<h3>Počasí, ${e(m.obec)}</h3><div class="pocasi" style="margin-top:10px">${dny.map(d => `<div class="${stupenMrazu(d.min) === 2 ? 'm' : ''}"><b>${['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'][zIso(d.den).getDay()]}</b>${Math.round(d.max)}°<br>${Math.round(d.min)}°<br><span class="male">${d.srazky >= .5 ? c(d.srazky) + ' mm' : 'sucho'}</span></div>`).join('')}</div>
-${rada(dny, ohr).map(v => `<p class="pozn ${v.druh === 'mraz' ? 'zle' : v.druh === 'voda' ? 'voda' : ''}" style="margin-top:8px">${v.dny ? `<b>${v.dny.map(datum).join(', ')}:</b> ` : ''}${e(v.text)}</p>`).join('')}<p class="male" style="margin-top:6px">${kdy}Data: <a href="https://open-meteo.com/">Open-Meteo</a></p>`;
-  };
-  const ulozene = st.pocasi?.[m.id];
-  const dnes = iso(new Date()), stare = ulozene?.dny.filter(d => d.den >= dnes);
-  if (ulozene && Date.now() - ulozene.cas < 3 * 36e5 && stare.length) return ukaz(stare, '');
-  el.innerHTML = '<h3>Počasí</h3><p>Zjišťuju předpověď…</p>';
-  try { const dny = await predpoved(m); st.pocasi = { ...st.pocasi, [m.id]: { cas: Date.now(), dny } }; uloz(st); if (el.isConnected) ukaz(dny, ''); }
-  catch { if (!el.isConnected) return; if (stare?.length) ukaz(stare, 'Starší předpověď, nejde se připojit. '); else el.innerHTML = '<h3>Počasí</h3><p>Předpověď se tady nepodařilo načíst. V soukromé ukázce je to v pořádku, na hotovém webu se zobrazí po připojení k internetu.</p>'; }
+  if (m.lat == null) { el.innerHTML = `<h3>Počasí</h3><p>Zadej obec a zápisník tě upozorní na mráz, vítr i liják.</p><button data-a="kde" data-id="${e(m.id)}" style="margin-top:8px">Zadat obec</button>`; return; }
+  const hlava = `<h3>Počasí</h3><p class="male">${e(m.obec)}, ${c(m.vyska)} m n. m. <button class="tise" data-a="kde" data-id="${e(m.id)}">změnit</button></p>`;
+  el.innerHTML = `${hlava}<p>Zjišťuju předpověď…</p>`;
+  try {
+    const { dny, stare } = await pocasiPro(m); if (!el.isConnected) return;
+    el.innerHTML = `${hlava}<div class="pocasi">${dny.map(d => `<div class="${stupenMrazu(d.min) === 2 ? 'm' : ''}"><b>${DNY[zIso(d.den).getDay()]}</b>${Math.round(d.max)}°<br>${Math.round(d.min)}°<br><span class="male">${d.srazky >= .5 ? c(d.srazky) + ' mm' : 'sucho'}</span></div>`).join('')}</div>
+<div class="vystrahy">${radaPro(m, dny).map(v => vystraha(v)).join('')}</div><p class="male" style="margin-top:6px">${stare ? 'Starší předpověď, nejde se připojit. ' : ''}Data: ${zdrojPocasi}</p>`;
+  } catch { if (el.isConnected) el.innerHTML = `${hlava}<p>${bezPocasi}</p>`; }
+}
+// Přehled: upozornění pro celou zahradu, stejná rada pro víc míst jen jednou
+async function nactiVystrahy() {
+  const el = $('#vystrahy'), moje = st.mista.filter(m => !m.ukazka && m.plan), kde = moje.filter(m => m.lat != null), bez = moje.filter(m => m.lat == null); if (!el || !moje.length) return;
+  const dopln = bez.length ? `<div class="pozn radek mezi"><p>Zadej obec a zápisník ohlídá mráz a zjistí nadmořskou výšku: ${e(bez.map(m => m.nazev).join(', '))}.</p><button data-a="kde" data-id="${e(bez[0].id)}">Zadat obec</button></div>` : '';
+  if (!kde.length) { el.innerHTML = dopln; return; }
+  el.innerHTML = '<h3>Počasí a upozornění</h3><p class="male">Zjišťuju předpověď…</p>';
+  const vys = await Promise.all(kde.map(m => pocasiPro(m).then(p => ({ m, ...p }), () => null))); if (!el.isConnected) return;
+  const ok = vys.filter(Boolean), skup = new Map();
+  for (const { m, dny } of ok) for (const v of radaPro(m, dny)) { const k = JSON.stringify(v); (skup.get(k) || skup.set(k, { v, kde: [] }).get(k)).kde.push(m.nazev); }
+  const vazne = [...skup.values()].filter(x => x.v.druh !== 'voda').sort((a, b) => (b.v.druh === 'mraz') - (a.v.druh === 'mraz')), voda = [...skup.values()].find(x => x.v.druh === 'voda');
+  const dnes = [...new Map(ok.map(x => [x.m.obec, x])).values()].slice(0, 3).map(({ m, dny: [d] }) => `${e(m.obec)}: ${d.den === iso(new Date()) ? 'dnes' : datum(d.den)} ${Math.round(d.min)} až ${Math.round(d.max)} °C`).join(', ');
+  el.innerHTML = `<h3>Počasí a upozornění</h3>${ok.length ? `<p class="male">${dnes}. ${ok.some(x => x.stare) ? 'Starší předpověď, nejde se připojit. ' : ''}Data: ${zdrojPocasi}</p><div class="vystrahy">${vazne.map(x => vystraha(x.v, x.kde.join(', '))).join('') || '<p class="pozn dobre">Na příští týden není v předpovědi nic, před čím by bylo potřeba rostliny chránit.</p>'}${voda ? vystraha(voda.v) : ''}</div>` : `<p>${bezPocasi}</p>`}${dopln}`;
 }
 
 function strKalendar(m) {
@@ -392,7 +423,7 @@ function krokMisto(r) {
 ${m.typ === 'nadoby' ? '' : `<fieldset class="skupina"><legend>Kudy povedou ${m.typ === 'sad' ? 'řady stromů' : 'pěšinky a řádky'}?</legend>${smery(m, 'nastav')}</fieldset><div class="skupina" id="chodniky">${chodnikyHtml(m)}</div>`}
 <fieldset class="skupina"><legend>Kolik tam svítí slunce?</legend><div class="volby uzke">${volba('slunce', 3, '<span><b>Plné slunce</b>6 a víc hodin denně</span>')}${volba('slunce', 2, '<span><b>Polostín</b>3 až 6 hodin</span>')}${volba('slunce', 1, '<span><b>Stín</b>míň než 3 hodiny</span>')}</div></fieldset>
 <fieldset class="skupina"><legend>Kde je na plánku sever?</legend><div class="stitky">${[['nahore', 'nahoře'], ['vpravo', 'vpravo'], ['dole', 'dole'], ['vlevo', 'vlevo']].map(([k, n]) => `<button data-a="nastav" data-pole="sever" data-v="${k}" aria-pressed="${m.sever === k}">${n}</button>`).join('')}</div><p class="male">Kompas máš v mobilu. V poledne svítí slunce z jihu, tedy z opačné strany.</p></fieldset>
-<div class="skupina"><div class="dvoj" style="align-items:start"><div class="pole"><label for="p-obec">Obec</label><div class="radek" style="flex-wrap:nowrap"><input id="p-obec" value="${e(m.obec)}" autocomplete="off"><button data-a="hledej-obec">Najít</button></div></div>${cisloPole('p-vyska', 'Nadmořská výška (m)', 'vyska', m.vyska, 100, 1200)}</div><div id="obce"></div><p class="male">Podle výšky se posunou termíny, podle obce se hlídá mráz.</p></div>
+<div class="skupina"><div class="dvoj" style="align-items:start"><div class="pole"><label for="p-obec">Obec</label><div class="radek" style="flex-wrap:nowrap">${poleObec(m.obec)}</div></div>${cisloPole('p-vyska', 'Nadmořská výška (m)', 'vyska', m.vyska, 100, 1200)}</div><div id="obce" role="status"></div><p class="male">Výška se doplní sama podle obce. Posunou se podle ní termíny a předpověď ohlídá mráz.</p></div>
 ${m.typ === 'sad' || !roky.length ? '' : `<details ${m.rucne && Object.values(m.rucne).some(x => x.length) ? 'open' : ''}><summary>Co tu rostlo minulé roky</summary><p class="male">Stejná čeleď by se na místo měla vrátit až za pár let. Tady stačí zhruba označit, co si pamatuješ.</p>${roky.map(i => `<fieldset class="skupina" style="margin-top:14px"><legend>${ted - i}</legend><div class="stitky">${[['lilkovite', 'rajčata, papriky, brambory'], ['tykvovite', 'okurky, cukety, dýně'], ['brukvovite', 'zelí, brokolice, kedlubny, ředkvičky'], ['mirikovite', 'mrkev, petržel, celer'], ['bobovite', 'hrách, fazole'], ['cibuloviny', 'cibule, česnek, pórek'], ['merlikovite', 'řepa, špenát']].map(([k, n]) => `<button data-a="rostlo" data-rok="${ted - i}" data-id="${k}" aria-pressed="${!!m.rucne?.[ted - i]?.includes(k)}">${n}</button>`).join('')}</div></fieldset>`).join('')}</details>`}
 </div><div class="nahled" id="nahled" ${vlastni(m) && !m.chodniky?.length ? 'hidden' : ''}>${nahled(m)}</div></div>`;
 }
@@ -566,10 +597,8 @@ const AKCE = {
   nadoba() { st.rozpracovano.misto.nadoby.push({ tvar: 'kulaty', prumer: 30, hloubka: 28, pocet: 1 }); uloz(st); vykresli(); },
   'nadoba-pryc'(d) { st.rozpracovano.misto.nadoby.splice(+d.i, 1); uloz(st); vykresli(); },
   rostlo(d, b) { const m = st.rozpracovano.misto, x = ((m.rucne ||= {})[d.rok] ||= []), i = x.indexOf(d.id); i < 0 ? x.push(d.id) : x.splice(i, 1); b.setAttribute('aria-pressed', i < 0); uloz(st); },
-  async 'hledej-obec'() { const q = $('#p-obec').value.trim(), el = $('#obce'); if (q.length < 2) { el.textContent = 'Napiš aspoň dvě písmena.'; return; } el.textContent = 'Hledám…';
-    try { ui.obce = await najdiObec(q); el.innerHTML = ui.obce.length ? `<div class="vysledky">${ui.obce.map((o, i) => `<button data-a="obec" data-i="${i}"><b>${e(o.obec)}</b>, ${e(o.kraj)}, ${o.vyska} m</button>`).join('')}</div>` : 'Takovou obec jsem nenašel. Zkus větší v okolí.'; }
-    catch { el.textContent = 'Hledání se tady nepodařilo spustit. Zadej prosím aspoň nadmořskou výšku ručně.'; } },
-  obec(d) { const o = ui.obce[+d.i]; Object.assign(st.rozpracovano.misto, { obec: o.obec, lat: o.lat, lon: o.lon, vyska: Math.min(1200, Math.max(100, o.vyska)) }); uloz(st); $('#p-obec').value = o.obec; $('#p-vyska').value = st.rozpracovano.misto.vyska; $('#obce').textContent = `${o.obec}, ${o.kraj}`; },
+  obec(d) { vyberObec(ui.obce[+d.i]); },
+  kde(d) { const m = st.mista.find(x => x.id === d.id); ui.kde = m.id; otevri(`${hlavicka('Kde to je?')}<p>Napiš obec nebo její část. Zápisník si sám zjistí nadmořskou výšku a bude hlídat počasí.</p><div class="pole" style="margin-top:12px"><label for="p-obec">Obec</label>${poleObec('')}</div><div id="obce" role="status"></div>`); $('#p-obec').focus(); },
   vyber(d) { const v = st.rozpracovano.vyber; if (d.id in v) delete v[d.id]; else v[d.id] = null; obnovKarty(`[data-a=vyber][data-id=${d.id}]`); },
   kolik(d, b) { nastavKolik(d.id, (st.rozpracovano.vyber[d.id] || 0) + d.k * R[d.id].per, b.parentNode); uloz(st); },
   filtr(d) { ui.filtr = d.id; document.querySelectorAll('[data-a=filtr]').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === d.id)); $('#karty').innerHTML = karty(); },
@@ -676,6 +705,20 @@ function preskladej(zmen, skladano, bez) {
   zmena(); vykresli();
   zprava(chybi.length ? `Přeskládáno, ale nevešlo se všechno: ${chybi.join(', ')}.` : nove.length ? skladano : bez, ['Vrátit', AKCE.zpet]);
 }
+const poleObec = h => `<input id="p-obec" value="${e(h)}" autocomplete="off" placeholder="Začni psát název">`;
+async function naseptejObec(q) {
+  const el = $('#obce'); if (!el) return; if (q.trim().length < 2) { el.textContent = ''; return; }
+  const n = await najdiObec(q); if ($('#p-obec')?.value !== q) return; ui.obce = n;
+  el.innerHTML = n.length ? `<div class="vysledky">${n.map((o, i) => `<button data-a="obec" data-i="${i}"><b>${e(o.obec)}</b>${o.cast ? `, část obce ${e(o.cast)}` : ''}, ${e(o.okres)}, ${o.vyska} m</button>`).join('')}</div>` : 'Takovou obec jsem nenašel. Zkus jen začátek názvu nebo větší obec v okolí.';
+}
+function vyberObec(o) {
+  const udaje = { obec: o.obec, lat: o.lat, lon: o.lon, vyska: Math.min(1200, Math.max(100, o.vyska)) }, popis = `${o.obec}${o.cast ? ` (${o.cast})` : ''}, ${o.okres}, ${o.vyska} m n. m.`;
+  if (okno.open && ui.kde) { // místo, které už existuje: plán zůstane, změní se jen termíny a počasí
+    const m = st.mista.find(x => x.id === ui.kde), dalsi = st.mista.filter(x => x !== m && !x.ukazka && x.lat == null); for (const x of [m, ...dalsi]) Object.assign(x, udaje);
+    ui.kde = null; zavri(); zmena(); vykresli(); zprava(`${popis}${dalsi.length ? ` Nastaveno i pro: ${dalsi.map(x => x.nazev).join(', ')}.` : ''}`); return;
+  }
+  if (!st.rozpracovano) return; Object.assign(st.rozpracovano.misto, udaje); uloz(st); $('#p-obec').value = o.obec; $('#p-vyska').value = udaje.vyska; $('#obce').textContent = popis;
+}
 function posunVybranou(dx, dy) { const i = ui.vybrana; if (i == null) return; const { W, H } = plochy(misto()); uprav(p => { const r = p.rostliny[i]; r.x = Math.min(W, Math.max(0, r.x + dx)); r.y = Math.min(H, Math.max(0, r.y + dy)); }); }
 
 document.addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); if (b?.dataset.a === 'kolik' && drzi?.n && ev.detail) return; if (b && !b.disabled && AKCE[b.dataset.a]) { ev.preventDefault(); AKCE[b.dataset.a](b.dataset, b); } });
@@ -690,7 +733,7 @@ document.addEventListener('input', ev => {
   else if (t.id === 'hledat') { ui.hledat = t.value; $('#karty').innerHTML = karty(); }
   else if (t.id === 'k-uz' || t.id === 'k-cis') { ui[t.id === 'k-uz' ? 'kUz' : 'kCis'] = t.value; if (t.id === 'k-uz') { clearTimeout(casU); if (t.value.trim().length > 2) casU = setTimeout(() => naseptejUzemi(t.value), 350); } }
   else if (t.id === 'mesic') { ui.mesic = +t.value; $('#mesic-n').textContent = MESICE[ui.mesic]; scena?.rust(ui.mesic); }
-  else if (t.id === 'p-obec') { const m = st.rozpracovano.misto; if (t.value !== m.obec) { m.obec = ''; m.lat = m.lon = null; uloz(st); } }
+  else if (t.id === 'p-obec') { const m = !okno.open && pr()?.misto; if (m && t.value !== m.obec) { m.obec = ''; m.lat = m.lon = null; uloz(st); } naseptejObec(t.value); }
   else if (t.id.startsWith('d-')) { st.konceptDeniku = { den: $('#d-den').value, rostlina: $('#d-rost').value, kg: $('#d-kg').value, text: $('#d-text').value }; uloz(st); }
   else if (t.dataset.pole && st.rozpracovano) {
     const m = st.rozpracovano.misto, k = t.dataset.pole;
@@ -706,6 +749,7 @@ document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.dataset.kolikId) { const p = R[t.dataset.kolikId], chtel = Math.round(+t.value) || 0, ks = nastavKolik(p.id, Math.ceil(chtel / p.per) * p.per, t.parentNode); uloz(st); if (ks && ks !== chtel) zprava(ks < chtel ? `${p.n}: nejvíc jde zadat ${ks} ks.` : `${p.n} se počítá po ${p.per} ks, zaokrouhleno na ${ks}.`); }
   else if (t.id === 't-delka') { const m = st.rozpracovano.misto, v = +t.value * (m.typ === 'sad' ? 100 : 1); if (v >= 10) ulozTvar(delkaStrany(m.rohy, ui.strana, v)); }
+  else if (t.id === 'p-obec') { const q = t.value, m = !okno.open && pr()?.misto; if (m) setTimeout(() => jedinaObec(q).then(o => { if (o && m.lat == null && pr()?.misto === m && $('#p-obec')?.value === q) vyberObec(o); }), 250); } // jméno, které je v republice jen jednou, stačí dopsat
   else if (t.dataset.chod) {
     const co = t.dataset.co, i = +t.dataset.chod, sad = (pr()?.misto || misto()).typ === 'sad', v = parseFloat(t.value);
     zmenChodniky((ch, m) => {
@@ -740,7 +784,7 @@ document.addEventListener('submit', async ev => {
   } else if (f.id === 'heslo-f') { try { await ucet.noveHeslo($('#h-nove').value); f.reset(); zpravaVOkne('Heslo je změněné.'); } catch (x) { zpravaVOkne(x.message); } }
 });
 document.addEventListener('keydown', ev => {
-  if (ev.target.id === 'p-obec' && ev.key === 'Enter') { ev.preventDefault(); AKCE['hledej-obec'](); }
+  if (ev.target.id === 'p-obec' && ev.key === 'Enter') { ev.preventDefault(); const q = ev.target.value; najdiObec(q).then(n => { if (n[0] && $('#p-obec')?.value === q) vyberObec(n[0]); }); }
   if (ev.target.id !== 'platno') return;
   const K = misto()?.typ === 'sad' ? 25 : 5, k = { ArrowLeft: [-K, 0], ArrowRight: [K, 0], ArrowUp: [0, -K], ArrowDown: [0, K] }[ev.key];
   if (k && ui.vybrana != null) { ev.preventDefault(); posunVybranou(...k); }
