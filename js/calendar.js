@@ -1,6 +1,6 @@
 // Termíny a úkoly. Vše v místním čase, dny jako 'RRRR-MM-DD'.
 import { R, CELEDI } from './plants.js';
-import { pocty } from './planner.js';
+import { pocty, mira } from './planner.js';
 
 export const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const zIso = s => { const [r, m, d] = s.split('-').map(Number); return new Date(r, m - 1, d); };
@@ -30,6 +30,13 @@ function okno(par, rok, s, sklenik, druh, p) {
   return [a, b];
 }
 
+// Trvalky na místě zůstávají roky: r.rok je rok výsadby, bez něj platí rok plánu.
+export function stari(m, id, rok) {
+  const rs = (m.plan?.rostliny || []).filter(r => r.id === id), vek = r => rok - (r.rok ?? m.plan.rok);
+  return { nove: rs.filter(r => vek(r) <= 0).length, stoji: rs.length > 0 && rs.every(r => vek(r) > 0), vek: Math.max(0, ...rs.map(vek)) };
+}
+export const zacatek = (t, rok) => (t.doma || t.ven || t.sazba)?.[0] ?? `${rok}-01-01`;
+
 export function terminy(id, m, rok, zalozeno) {
   const p = R[id], s = posun(m.vyska), sk = m.typ === 'sklenik' && p.sklenik > 0, o = (par, d) => par && okno(par, rok, s, sk, d, p);
   const t = { doma: o(p.doma, 'vysev'), ven: p.sazba && p.doma ? null : o(p.ven, 'vysev'), sazba: o(p.sazba, 'sazba'), sklizen: o(p.sklizen, 'sklizen') };
@@ -37,30 +44,36 @@ export function terminy(id, m, rok, zalozeno) {
     const pp = okno(p.podzim, rok - 1, s, false, 'sazba', p);
     if (zalozeno && zalozeno <= pp[1]) { t.sazba = pp; t.podzim = true; } else t.jaro = true;
   }
+  if (p.rez) t.rez = okno(p.rez, rok, Math.round(s / 2), false, 'rez', p);
+  const st = stari(m, id, rok);
+  if (p.trvalka && st.stoji) { t.doma = t.ven = t.sazba = null; t.podzim = t.jaro = false; t.stoji = true; }
+  if (p.plodi && st.vek < p.plodi) t.prvni = rok - st.vek + p.plodi;
   return t;
 }
 
 const trat = ['', 'Stačí půda po loňském hnojení, čerstvý hnůj nedávej.', 'Na jaře zapracuj trochu vyzrálého kompostu.', 'Zapracuj hodně kompostu, 3 až 5 litrů na m².'];
-const cm = x => String(x).replace('.', ',') + ' cm';
+const cm = x => x >= 200 ? String(x / 100).replace('.', ',') + ' m' : String(x).replace('.', ',') + ' cm';
 
 // Postup krok za krokem pro jednu rostlinu na daném místě
 export function postup(id, m, rok, zalozeno) {
   const p = R[id], t = terminy(id, m, rok, zalozeno), k = [];
-  const nad = m.typ === 'nadoby';
-  k.push(['Příprava', nad ? `Vezmi nádobu aspoň ${String(p.l).replace('.', ',')} l${p.per > 1 ? ` na ${p.per} rostliny` : ' na rostlinu'}, hlubokou ${p.hl} cm, s dírou na dně. Naplň ji ${p.kysela ? 'rašelinovým substrátem pro borůvky' : 'čerstvým substrátem pro zeleninu'}.` : `Půdu odplevel a zkypři. ${trat[p.zivin]}`]);
+  const nad = m.typ === 'nadoby', strom = p.druh === 'strom', x = mira(p, m);
+  if (strom) k.push(['Příprava', 'Vykopej jámu dvakrát širší než kořeny, dno zkypři a zeminu promíchej s kompostem. Od sousedova plotu drž 3 m, u stromů do 3 m výšky stačí 1,5 m.']);
+  else k.push(['Příprava', nad ? `Vezmi nádobu aspoň ${String(p.l).replace('.', ',')} l${p.per > 1 ? ` na ${p.per} rostliny` : ' na rostlinu'}, hlubokou ${p.hl} cm, s dírou na dně. Naplň ji ${p.kysela ? 'rašelinovým substrátem pro borůvky' : 'čerstvým substrátem pro zeleninu'}.` : `Půdu odplevel a zkypři. ${trat[p.zivin]}`]);
   if (t.doma) k.push(['Výsev doma', `${velke(rozmezi(...t.doma))}. ${p.hloubka ? `Semínka zasej ${cm(p.hloubka)} hluboko` : 'Semínka jen přitlač na povrch a nezasypávej, klíčí na světle'}, drž je vlhká${p.teplo ? ` a v teple kolem ${p.teplo} °C` : ''}. Po vyklíčení jim dej co nejvíc světla.`]);
   if (t.doma) k.push(['Otužování', 'Týden až dva před výsadbou dávej sazenice přes den ven do polostínu a na noc zpátky domů.']);
-  const roz = nad ? '' : ` Rozestup ${cm(p.r)} v řádku, ${cm(p.b)} mezi řádky.`;
+  const roz = nad ? '' : ` Rozestup ${cm(x.r)} v řádku, ${cm(x.b)} mezi řádky.`;
   if (t.ven) k.push(['Výsev na místo', `${velke(rozmezi(...t.ven))}, ${cm(p.hloubka)} hluboko.${roz} ${p.vysad}`]);
-  if (t.sazba) k.push(['Výsadba', `${velke(rozmezi(...t.sazba))}${p.hlizy ? `, ${cm(p.hloubka)} hluboko` : ''}.${roz} ${p.vysad}${t.jaro ? ' Lepší termín je na podzim, ten už je ale pryč. Jarní výsadba dá první rok menší úrodu.' : ''}`]);
+  if (t.sazba) k.push(['Výsadba', `${velke(rozmezi(...t.sazba))}${p.hlizy ? `, ${cm(p.hloubka)} hluboko` : ''}.${roz} ${p.vysad}${t.jaro ? ` Lepší termín je na podzim, ten už je ale pryč. ${strom ? 'Po jarní výsadbě víc zalévej.' : 'Jarní výsadba dá první rok menší úrodu.'}` : ''}`]);
   k.push(['Péče', p.pece]);
-  k.push(['Sklizeň', `${velke(rozmezi(...t.sklizen))}. ${p.sber}`]);
+  if (t.rez) k.push(['Řez', `${velke(rozmezi(...t.rez))}. ${p.rezText}`]);
+  k.push(['Sklizeň', `${p.plodi ? `První větší úrodu čekej asi ${p.plodi} roky po výsadbě, velké tvary i později.`.replace(/([5-9]) roky/, '$1 let') + ' ' : ''}${velke(rozmezi(...t.sklizen))}. ${p.sber}`]);
   if (!p.trvalka) k.push(['Příští rok', `${velke(CELEDI[p.celed])} rostliny dej jinam. Sem se můžou vrátit po ${p.odstup} letech.`]);
   return k;
 }
 const velke = s => s[0].toUpperCase() + s.slice(1);
 
-export const DRUHY = { doma: 'Výsev doma', ven: 'Výsev ven', otuzit: 'Otužování', sazba: 'Výsadba', pece: 'Péče', sklizen: 'Sklizeň', pred: 'Předplodina', po: 'Druhá plodina' };
+export const DRUHY = { doma: 'Výsev doma', ven: 'Výsev ven', otuzit: 'Otužování', sazba: 'Výsadba', pece: 'Péče', sklizen: 'Sklizeň', rez: 'Řez', pred: 'Předplodina', po: 'Druhá plodina' };
 
 export function ukoly(m) {
   const plan = m.plan; if (!plan) return [];
@@ -73,10 +86,11 @@ export function ukoly(m) {
       pridej('otuzit', id, [plusDny(t.sazba[0], -12), plusDny(t.sazba[0], -1)], `${n}: zvykej sazenice na venek`);
     }
     if (t.ven) pridej('ven', id, t.ven, `${n}: zasej na místo, ${k}`);
-    if (t.sazba) pridej('sazba', id, t.sazba, `${n}: zasaď, ${k}`);
-    const zac = plusDny((t.sazba || t.ven)[0], 14);
+    if (t.sazba) pridej('sazba', id, t.sazba, `${n}: zasaď, ${p.trvalka ? stari(m, id, plan.rok).nove * p.per : ks[id]} ks`);
+    if (t.rez && t.stoji) pridej('rez', id, t.rez, `${n}: ${p.rezText}`);
+    const zac = t.stoji ? `${plan.rok}-04-01` : plusDny((t.sazba || t.ven)[0], 14);
     if (zac < t.sklizen[1]) pridej('pece', id, [zac, t.sklizen[1]], `${n}: ${p.pece}`);
-    pridej('sklizen', id, t.sklizen, `${n}: sklízej. ${p.sber}`);
+    if (!(t.prvni > plan.rok)) pridej('sklizen', id, t.sklizen, `${n}: sklízej. ${p.sber}`);
   }
   for (const x of plan.naslednost || []) {
     if (!ks[x.hlavni]) continue;
@@ -91,7 +105,7 @@ export function ukoly(m) {
 export function tyden(m, dnes = iso(new Date())) {
   const konec = plusDny(dnes, 6), vse = ukoly(m), hot = m.hotovo || {};
   const ted = vse.filter(u => u.od <= konec && u.do >= dnes);
-  const zmeskane = vse.filter(u => !hot[u.klic] && u.do < dnes && u.do >= plusDny(dnes, -21) && ['doma', 'ven', 'sazba'].includes(u.typ));
+  const zmeskane = vse.filter(u => !hot[u.klic] && u.do < dnes && u.do >= plusDny(dnes, -21) && ['doma', 'ven', 'sazba', 'rez'].includes(u.typ));
   const dalsi = vse.filter((u, i) => u.od > konec && u.typ !== 'pece' && vse.findIndex(x => x.typ === u.typ && x.id === u.id && x.od > konec) === i).slice(0, 6);
   const jednou = ted.filter(u => u.typ !== 'pece').sort((a, b) => a.do.localeCompare(b.do));
   return { jednou, pece: ted.filter(u => u.typ === 'pece'), zmeskane, dalsi, konec };
@@ -102,6 +116,6 @@ export function vOhrozeni(m, den) {
   if (!m.plan) return [];
   return Object.keys(pocty(m.plan.rostliny)).filter(id => {
     const p = R[id]; if (!p.choulostive) return false;
-    const t = terminy(id, m, m.plan.rok, m.plan.zalozeno); return (t.sazba || t.ven)[0] <= den && t.sklizen[1] >= den;
+    const t = terminy(id, m, m.plan.rok, m.plan.zalozeno); return zacatek({ ven: t.ven, sazba: t.sazba }, m.plan.rok) <= den && t.sklizen[1] >= den;
   });
 }

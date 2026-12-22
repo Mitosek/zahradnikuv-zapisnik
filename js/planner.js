@@ -1,7 +1,7 @@
 // Výpočet plánku. Bez DOM, dá se testovat v Node.
 // Souřadnice plánku: cm, x doprava, y dolů. Při skládání se plocha otočí tak,
 // aby sever byl nahoře: u = napříč, v = od severu k jihu.
-import { R, vztah, CELEDI, PREDPLODINY, NASLEDNE } from './plants.js';
+import { R, vztah, CELEDI, PREDPLODINY, NASLEDNE, doSadu } from './plants.js';
 
 export const CILE = {
   uroda: { n: 'Největší úroda', p: 'Využije každé volné místo a po sklizni přidá další plodinu.' },
@@ -9,7 +9,10 @@ export const CILE = {
   pestrost: { n: 'Co nejpestřejší', p: 'Od všeho trochu a sklizeň rozložená přes celou sezónu.' },
   sousede: { n: 'Nejlepší sousedé', p: 'Vedle sebe dá hlavně to, co se tradičně snáší.' },
 };
-export const TYPY = { zahon: 'Záhon', vyvyseny: 'Vyvýšený záhon', sklenik: 'Skleník', nadoby: 'Květináče a truhlíky' };
+export const TYPY = { zahon: 'Záhon', vyvyseny: 'Vyvýšený záhon', sklenik: 'Skleník', nadoby: 'Květináče a truhlíky', sad: 'Sad' };
+
+// Rozestupy a výška na daném místě: stromy v sadu jsou zákrsky, nebo větší tvary.
+export const mira = (p, m) => p.velky && m.vzrust === 'velky' ? p.velky : p;
 
 const VARIANTY = {
   uroda: [
@@ -61,7 +64,10 @@ export function plochy(m) {
     });
     return { W, H: y + rada, zony: z };
   }
-  const W = m.w, H = m.h, kratsi = Math.min(W, H), svisle = W <= H; // pěšiny vedou podél delší strany
+  const W = m.w, H = m.h;
+  if (m.typ === 'sad') return { W, H, zony: [{ x: 0, y: 0, w: W, h: H }] };
+  // cesty vedou podél delší strany, pokud si člověk nevybere jinak
+  const svisle = m.smer ? m.smer === 'svisle' : W <= H, kratsi = svisle ? W : H;
   let n = 1, p = PESINA;
   if (m.typ === 'sklenik') { if (kratsi >= 150) n = 2; p = kratsi >= 220 ? 60 : 50; if (kratsi > 2 * DOSAH + 60) n = Math.ceil((kratsi + p) / (DOSAH + p)); }
   else if (m.pesinky !== false && kratsi > 150) n = Math.ceil((kratsi + p) / (DOSAH + p));
@@ -91,7 +97,9 @@ function zeSeveru(o, W, H, sever) {
 
 // ---------- jak se rostlina hodí na místo ----------
 export function vhodnost(p, m) {
-  const proti = [], pozor = [];
+  const proti = [], pozor = [], { r, b } = mira(p, m);
+  if (m.typ === 'sad' && !doSadu(p)) proti.push('patří na záhon, ne do sadu');
+  if (m.typ !== 'sad' && p.druh === 'strom') proti.push('patří do sadu, založ si ho jako nové místo');
   if (m.typ === 'sklenik') {
     if (p.sklenik === 0) proti.push('do skleníku se nehodí, líp jí bude venku');
   } else if (p.id === 'okurka') pozor.push('nejlíp se jí daří ve skleníku');
@@ -103,7 +111,7 @@ export function vhodnost(p, m) {
     if (p.samotna) proti.push('v záhonu se nekontrolovaně rozroste, dej ji do květináče');
     if (p.kysela) proti.push('potřebuje kyselou půdu, jistější je velká nádoba');
     if (m.typ === 'vyvyseny' && m.hloubka < p.hl) pozor.push(`chce aspoň ${p.hl} cm zeminy`);
-    if (!plochy(m).zony.some(z => (z.w >= p.r * 0.8 && z.h >= p.b * 0.55) || (z.h >= p.r * 0.8 && z.w >= p.b * 0.55))) proti.push('na tohle místo je moc velká');
+    if (!plochy(m).zony.some(z => (z.w >= r * 0.8 && z.h >= b * 0.55) || (z.h >= r * 0.8 && z.w >= b * 0.55))) proti.push('na tohle místo je moc velká');
   }
   return { stupen: proti.length ? 0 : pozor.length ? 1 : 2, duvody: [...proti, ...pozor] };
 }
@@ -111,7 +119,7 @@ const cislo = x => String(Math.round(x * 10) / 10).replace('.', ',');
 
 // ---------- skládání do řad ----------
 // Prvek pořadí: { id, n (počet políček), du, dv }
-function slozit(poradi, zony) {
+function slozit(poradi, zony, volno = 30) {
   const police = [], bloky = []; const pouzito = zony.map(() => 0); const zbylo = {};
   for (const e of poradi) {
     let n = e.n;
@@ -139,7 +147,7 @@ function slozit(poradi, zony) {
   // zbylé místo rozdělit mezi řady a rostliny, ať to není nalepené v rohu
   zony.forEach((z, i) => {
     const mp = police.filter(p => p.z === i);
-    const mezera = mp.length ? Math.min((z.dv - pouzito[i]) / mp.length, 30) : 0;
+    const mezera = mp.length ? Math.min((z.dv - pouzito[i]) / mp.length, volno) : 0;
     mp.forEach((p, k) => {
       p.v += mezera * (k + 0.5);
       const b = bloky.filter(x => x.pol === p), sl = b.reduce((s, x) => s + x.sl, 0);
@@ -202,32 +210,52 @@ const VAHA = {
   sezona: p => 0.6 + delkaSklizne(p) / 90,
 };
 
-function polozky(vyber, zony, V) {
+function polozky(vyber, zony, V, m) {
   const A = zony.reduce((s, z) => s + z.du * z.dv, 0);
   const e = vyber.map(({ id, ks }) => {
-    const p = R[id], h = V.hustota;
-    let du = p.r * p.per * h, dv = p.b * h;
+    const p = R[id], h = V.hustota, x = mira(p, m), ker = m.typ === 'sad' && p.druh !== 'strom';
+    let du = x.r * p.per * h, dv = x.b * h;
     // velká rostlina na úzkém záhonu smí přesahovat přes kraj
     const nejsirsi = Math.max(...zony.map(z => z.du)), nejdelsi = Math.max(...zony.map(z => z.dv));
     if (du > nejsirsi) du = nejsirsi; if (dv > nejdelsi) dv = nejdelsi;
-    return { id, p, ks, du, dv, vaha: VAHA[V.podil](p) * (p.druh === 'bylinka' || p.id === 'redkvicka' ? 0.35 : 1), n: 1, cil: ks ? policek(p, ks) : 1, strop: ks ? policek(p, ks) : (p.max || 9999) };
+    return { id, p, ks, du, dv, vaha: VAHA[V.podil](p) * (p.druh === 'bylinka' || p.id === 'redkvicka' || ker ? 0.35 : 1), n: 1, cil: ks ? policek(p, ks) : 1, strop: ks ? policek(p, ks) : (p.max || (ker ? 10 : 9999)) };
   });
   const pevne = e.filter(x => x.ks).reduce((s, x) => s + x.cil * x.du * x.dv, 0);
   const volne = e.filter(x => !x.ks), sv = volne.reduce((s, x) => s + x.vaha, 0);
   const zbyva = Math.max(0, A * 0.95 - pevne);
-  for (const x of volne) x.cil = Math.min(x.strop, Math.max(1, Math.floor(zbyva * x.vaha / sv / (x.du * x.dv))));
+  for (const x of volne) x.cil = Math.min(x.strop, Math.max(x.p.opyl ? 2 : 1, Math.floor(zbyva * x.vaha / sv / (x.du * x.dv))));
   return e;
 }
 
+// Co zbude, když na místě už rostou trvalky, které se nepřesazují.
+export function volnePlochy(zony, pevne) {
+  let out = zony.map(z => ({ x: z.x, y: z.y, w: z.w, h: z.h }));
+  for (const p of pevne) {
+    const a = p.x - p.w / 2, b = p.y - p.h / 2, c = a + p.w, d = b + p.h;
+    out = out.flatMap(z => {
+      const X = z.x + z.w, Y = z.y + z.h; if (a >= X - 1 || c <= z.x + 1 || b >= Y - 1 || d <= z.y + 1) return [z];
+      const h0 = Math.max(z.y, b), h1 = Math.min(Y, d);
+      return [{ x: z.x, y: z.y, w: z.w, h: b - z.y }, { x: z.x, y: d, w: z.w, h: Y - d }, { x: z.x, y: h0, w: a - z.x, h: h1 - h0 }, { x: c, y: h0, w: X - c, h: h1 - h0 }].filter(q => q.w >= 10 && q.h >= 10);
+    });
+  }
+  return out;
+}
+
+const otoc = z => ({ ...z, u: z.v, v: z.u, du: z.dv, dv: z.du, U: z.V, V: z.U });
 function navrhPlochy(m, vyber, V, hist, rnd) {
-  const { W, H, zony: Z } = plochy(m);
-  const zony = Z.map(z => doSeveru(z, W, H, m.sever));
+  const { W, H, zony: Z0 } = plochy(m), pevne = m.pevne || [], Z = pevne.length ? volnePlochy(Z0, pevne) : Z0, vse = vyber;
+  // řádky vedou tam, kam si člověk řekl; skládá se v otočené ploše a světlo se počítá ve skutečné
+  const svisle = m.smer === 'svisle', bokem = m.sever === 'vlevo' || m.sever === 'vpravo', tr = !!m.smer && svisle !== bokem;
+  if (pevne.length) vyber = vyber.filter(({ id }) => { const x = mira(R[id], m); return Z.some(z => Math.max(z.w, z.h) >= Math.max(x.r * R[id].per, x.b) * V.hustota && Math.min(z.w, z.h) >= Math.min(x.r * R[id].per, x.b) * V.hustota); });
+  if (!vyber.length) return { rostliny: [], chybi: chybejici(vse, []) };
+  const zony = Z.map(z => doSeveru(z, W, H, m.sever)).map(z => tr ? { u: z.v, v: z.u, du: z.dv, dv: z.du } : z);
+  const ohodnot = t => body(tr ? { bloky: t.bloky.map(b => ({ ...otoc(b), du: b.du, dv: b.dv })) } : t, V.styl, h);
   const h = hist.map(x => { const o = doSeveru(x, W, H, m.sever); return { u: o.u, v: o.v, U: o.du, V: o.dv, celed: x.celed, pred: x.pred, cely: x.cely }; });
-  const A = zony.reduce((t, z) => t + z.du * z.dv, 0), zaklad = polozky(vyber, zony, V);
+  const A = zony.reduce((t, z) => t + z.du * z.dv, 0), zaklad = polozky(vyber, zony, V, m);
   const nove = f => {
-    let t = slozit(f, zony);
-    if (h.length) { const z = zrcadlo(t, zony); if (body(z, V.styl, h) > body(t, V.styl, h)) t = z; }
-    t.chybi = Object.keys(t.zbylo).length; t.b = body(t, V.styl, h) - 8 * t.chybi;
+    let t = slozit(f, zony, m.typ === 'sad' ? 150 : 30);
+    if (h.length || tr) { const z = zrcadlo(t, zony); if (ohodnot(z) > ohodnot(t)) t = z; }
+    t.chybi = Object.keys(t.zbylo).length; t.b = ohodnot(t) - 8 * t.chybi;
     return t;
   };
   const vyplneno = f => f.reduce((t, x) => t + x.n * x.du * x.dv, 0) / A;
@@ -238,7 +266,7 @@ function navrhPlochy(m, vyber, V, hist, rnd) {
     if (start % 3 === 0) e.sort((a, b) => b.p.v - a.p.v || b.dv - a.dv);
     else if (start % 3 === 1) e.sort((a, b) => b.dv - a.dv);
     else for (let i = e.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [e[i], e[j]] = [e[j], e[i]]; }
-    if (start > 3) for (const x of e) if (x.p.per === 1 && rnd() < 0.5) [x.du, x.dv] = [x.dv, x.du];
+    if (start > 3 && (!m.smer || pevne.length)) for (const x of e) if (x.p.per === 1 && rnd() < 0.5) [x.du, x.dv] = [x.dv, x.du];
     let s = nove(e);
     const prehazet = kolik => {
       for (let i = 0; i < kolik && e.length > 1; i++) {
@@ -271,10 +299,11 @@ function navrhPlochy(m, vyber, V, hist, rnd) {
   for (const b of s.bloky) for (let k = 0; k < b.n; k++) {
     const sl = Math.floor(k / b.rad), rd = k % b.rad;
     const du = b.du, dv = b.dv, svisla = (b.V - b.rad * dv) / b.rad;
-    const o = zeSeveru({ u: b.u + sl * (du + b.gu) + b.gu / 2, v: b.v + rd * (dv + svisla) + svisla / 2, du, dv }, W, H, m.sever);
+    let q = { u: b.u + sl * (du + b.gu) + b.gu / 2, v: b.v + rd * (dv + svisla) + svisla / 2, du, dv }; if (tr) q = { u: q.v, v: q.u, du: dv, dv: du };
+    const o = zeSeveru(q, W, H, m.sever);
     rostliny.push({ id: b.id, x: o.x + o.w / 2, y: o.y + o.h / 2, w: o.w, h: o.h, popis: k === 0 || undefined });
   }
-  return { rostliny, chybi: chybejici(vyber, rostliny) };
+  return { rostliny, chybi: chybejici(vse, rostliny) };
 }
 
 function chybejici(vyber, rostliny) {
@@ -284,7 +313,8 @@ function chybejici(vyber, rostliny) {
 
 function navrhNadob(m, vyber, V, hist, michat) {
   const { zony } = plochy(m), rostliny = [];
-  const stav = zony.map(z => ({ z, volno: z.l, pol: [] }));
+  const obsazeno = z => (m.pevne || []).some(r => r.x >= z.x && r.x <= z.x + z.w && r.y >= z.y && r.y <= z.y + z.h);
+  const stav = zony.filter(z => !obsazeno(z)).map(z => ({ z, volno: z.l, pol: [] }));
   const chci = vyber.map(({ id, ks }) => ({ id, p: R[id], ks, zbyva: ks ? policek(R[id], ks) : (R[id].max || 9999), dano: 0, vaha: VAHA[V.podil](R[id]) }));
   const vejde = (s, p) => {
     if (s.z.hl < p.hl || s.volno < p.l * V.hustota * 0.95) return 0;
@@ -378,7 +408,8 @@ export function navrhy(m, vyber, cil, rok) {
       const hh = hist.map(h => { const z = plochy(m).zony.find(z => h.x + h.w / 2 >= z.x && h.x + h.w / 2 <= z.x + z.w && h.y + h.h / 2 >= z.y && h.y + h.h / 2 <= z.y + z.h); return z && !h.cely ? { ...h, x: z.x, y: z.y } : { ...h, x: -1 }; });
       x = navrhNadob(m, v, V, hh, i === 1);
     } else x = navrhPlochy(m, v, V, hist, rnd);
-    const nazev = m.typ === 'nadoby' ? (i ? 'Víc druhů pohromadě' : 'Každý druh zvlášť') : V.n;
+    x.rostliny = [...(m.pevne || []), ...x.rostliny];
+    const nazev = m.typ === 'sad' ? V.n.replace('záhon', 'sad') : m.typ === 'nadoby' ? (i ? 'Víc druhů pohromadě' : 'Každý druh zvlášť') : V.n;
     const plan = { nazev, cil, rok, rostliny: x.rostliny, naslednost: V.naslednost && m.typ !== 'nadoby' ? naslednost(x.rostliny, v, m) : [] };
     return { ...plan, chybi: x.chybi, vynechano, proc: proc(m, plan, V, x, vynechano) };
   });
@@ -426,7 +457,7 @@ export function kontrola(m, plan, iDobre = false) {
   }
   for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) {
     const a = rs[i], b = rs[j], dx = Math.abs(a.x - b.x), dy = Math.abs(a.y - b.y);
-    if (dx > 260 || dy > 260) continue;
+    if (dx > 260 + (a.w + b.w) / 2 || dy > 260 + (a.h + b.h) / 2) continue;
     const pa = R[a.id], pb = R[b.id];
     if (!nadoby && dx < (a.w + b.w) / 2 * 0.85 && dy < (a.h + b.h) / 2 * 0.85) pridej('blizko', 2, a.id === b.id ? `${pa.n}: rostliny jsou moc blízko u sebe.` : `${pa.n} a ${mala(pb.n)} jsou moc blízko u sebe.`, [i, j]);
     if (a.id === b.id) continue;
@@ -440,8 +471,15 @@ export function kontrola(m, plan, iDobre = false) {
       const [ji, se] = s[i].v > s[j].v ? [i, j] : [j, i], pj = R[rs[ji].id], ps = R[rs[se].id];
       const du = Math.min(s[i].u + s[i].du, s[j].u + s[j].du) - Math.max(s[i].u, s[j].u);
       const dv = s[ji].v - (s[se].v + s[se].dv);
-      if (pj.v - ps.v > 60 && ps.slunce === 3 && du > 5 && dv > -5 && dv < pj.v * 0.5) pridej('stin', 1, `${pj.n} bude stínit nižšímu druhu: ${mala(ps.n)}. Prohoď je, vyšší rostliny patří na sever.`, [ji, se]);
+      const vj = mira(pj, m).v, vs = mira(ps, m).v;
+      if (vj - vs > (m.typ === 'sad' ? 150 : 60) && ps.slunce === 3 && du > 5 && dv > -5 && dv < vj * 0.5) pridej('stin', 1, `${pj.n} bude stínit nižšímu druhu: ${mala(ps.n)}. Prohoď je, vyšší rostliny patří na sever.`, [ji, se]);
     }
+  }
+  for (const id of new Set(rs.map(r => r.id))) {
+    const p = R[id], idx = rs.flatMap((r, i) => r.id === id ? [i] : []);
+    if (p.opyl && idx.length === 1) pridej('opyleni', 1, `${p.n}: k opylení potřebuje v okolí druhou odrůdu. Zasaď dvě různé, nebo se podívej, jestli nějaká neroste u sousedů.`, idx);
+    const stare = p.trvalka && p.druh !== 'strom' ? idx.filter(i => plan.rok - (rs[i].rok ?? plan.rok) >= p.trvalka) : [];
+    if (stare.length) pridej('stari', 1, `${p.n}: rostou tu už dlouho a úroda slábne. Založ nové na jiném místě.`, stare);
   }
   if (nadoby) zony.forEach((z, k) => {
     const idx = rs.flatMap((_, i) => kde[i] === k ? [i] : []), l = idx.reduce((a, i) => a + R[rs[i].id].l, 0);
@@ -459,15 +497,16 @@ export function kontrola(m, plan, iDobre = false) {
 // první volné místo pro ručně přidanou rostlinu
 export function volneMisto(m, plan, id) {
   const p = R[id], { zony } = plochy(m);
-  let w = p.r * p.per, h = p.b;
-  if (m.sever === 'vlevo' || m.sever === 'vpravo') [w, h] = [h, w];
+  const x = mira(p, m); let w = x.r * p.per, h = x.b;
+  if (m.smer ? m.smer === 'svisle' : m.sever === 'vlevo' || m.sever === 'vpravo') [w, h] = [h, w];
   if (m.typ === 'nadoby') {
     const z = zony.map(z => ({ z, l: z.l - plan.rostliny.filter(r => r.x >= z.x && r.x <= z.x + z.w && r.y >= z.y && r.y <= z.y + z.h).reduce((s, r) => s + R[r.id].l, 0) })).sort((a, b) => b.l - a.l)[0].z;
     const v = Math.min(z.w, z.h) * 0.4; return { id, x: z.x + z.w / 2, y: z.y + z.h / 2, w: v, h: v, popis: true };
   }
+  const krok = m.typ === 'sad' ? 25 : 5;
   for (const z of zony) {
     const ww = Math.min(w, z.w), hh = Math.min(h, z.h);
-    for (let y = z.y + hh / 2; y <= z.y + z.h - hh / 2 + 0.1; y += 5) for (let x = z.x + ww / 2; x <= z.x + z.w - ww / 2 + 0.1; x += 5)
+    for (let y = z.y + hh / 2; y <= z.y + z.h - hh / 2 + 0.1; y += krok) for (let x = z.x + ww / 2; x <= z.x + z.w - ww / 2 + 0.1; x += krok)
       if (!plan.rostliny.some(r => Math.abs(r.x - x) < (r.w + ww) / 2 * 0.95 && Math.abs(r.y - y) < (r.h + hh) / 2 * 0.95)) return { id, x, y, w: ww, h: hh, popis: true };
   }
   const z = zony[0]; return { id, x: z.x + z.w / 2, y: z.y + z.h / 2, w: Math.min(w, z.w), h: Math.min(h, z.h), popis: true, plno: true };

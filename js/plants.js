@@ -61,6 +61,21 @@ export const ZDROJE = {
   maliny_cz: ['Novinky: maliník a ostružiník', 'https://www.novinky.cz/clanek/bydleni-zahrada-malinik-a-ostruzinik-172602'],
   boruvky_cz: ['Pěstík: kanadské borůvky', 'https://pestik.cz/cs/content/1433-pestovani-kanadske-boruvky-na-zahrade'],
   srpen_cz: ['Kutilové: co sázet v srpnu', 'https://kutilove.cz/clanek-101760-co-sazet-v-srpnu-12-druhu-zeleniny-na-podzimni-sklizen.html'],
+  // stromy
+  spony: ['Prodej stromků: vzdálenosti při výsadbě', 'https://prodejstromku.cz/prakticke-informace/poradna/vzdalenosti-jednotlivych-kmennych-tvaru-ovocnych-drevin-pri-vysadbe'],
+  hnojik_stromy: ['Hnojík: ovocné stromy', 'https://hnojik.cz/ovocne-stromy-pestovani/'],
+  navod_jablon: ['Zahradní centrum Strakovo: jabloně', 'https://www.zcstrakovo.cz/wp-content/uploads/2018/03/Navod-na-pestovani-jabloni.pdf'],
+  navod_hrusen: ['Návod na pěstování hrušní', 'https://d2fvkj3bgucdmd.cloudfront.net/wp-content/uploads/2018/03/05214113/Navod-na-pestovani-hrusni.pdf'],
+  navod_merunky: ['Zahradní centrum Strakovo: meruňky', 'https://www.zcstrakovo.cz/wp-content/uploads/2018/03/Navod-na-pestovani-merunek.pdf'],
+  rez_denik: ['Deník: řez ovocných stromů', 'https://www.denik.cz/zahrada/rez-ovocnych-stromu/'],
+  rez_letni: ['ČeskéStavby: letní řez peckovin', 'https://www.ceskestavby.cz/clanky/letni-rez-peckovin-proc-vzit-nuzky-do-ruky-hned-po-sklizni-anebo-i-pri-ni-36244.html'],
+  sady_novinky: ['Novinky: výsadba ovocných stromků', 'https://www.novinky.cz/clanek/bydleni-zahrada-je-cas-na-vysadbu-mladych-ovocnych-stromku-40493261'],
+  opyl_cz: ['Novinky: vybíráme ovocné stromy', 'https://www.novinky.cz/clanek/bydleni-zahrada-vybirame-ovocne-stromy-40209287'],
+  kdoule_cz: ['ČeskéStavby: kdouloň', 'https://www.ceskestavby.cz/rostliny/kdoulon.html'],
+  kdoule_plakat: ['RVP: méně známé ovocné druhy', 'https://clanky.rvp.cz/wp-content/upload/prilohy/22415/plakat___mene_zname_ovocne_druhy_4.pdf'],
+  liska_cz: ['Novinky: líska obecná', 'https://www.novinky.cz/clanek/bydleni-zahrada-ker-na-zahrade-liska-obecna-40210591'],
+  orech_cz: ['ČeskéStavby: ořešák královský', 'https://www.ceskestavby.cz/rostliny/juglans-oresak.html'],
+  orech_rez: ['ČeskéStavby: řez ořešáků', 'https://www.ceskestavby.cz/clanky/oresaky-se-drive-vubec-nerezaly-dnes-se-vsak-jiz-tvaruji-mohou-za-to-rouby-29974.html'],
   // společné podklady
   mraz: ['INFOMET: průměrné datum posledního mrazu', 'http://www.infomet.cz/index.php?id=read&idd=1366537702'],
   mraz2: ['Meteocentrum: mrazový den', 'https://www.meteocentrum.cz/zpravy/23112200-co-je-to-mrazovy-nebo-ledovy-den'],
@@ -76,6 +91,7 @@ export const CELEDI = {
   brukvovite: 'brukvovité', merlikovite: 'merlíkovité', hvezdnicovite: 'hvězdnicovité',
   cibuloviny: 'cibulovité', ruzovite: 'růžovité', meruzalkovite: 'meruzalkovité',
   vresovcovite: 'vřesovcovité', hluchavkovite: 'hluchavkovité',
+  brizovite: 'břízovité', oresakovite: 'ořešákovité',
 };
 
 const D = { slunce: 3, voda: 2, zivin: 2, prace: 2, uroda: 2, sklenik: 0, per: 1, odstup: 4, kontrola: [] };
@@ -324,6 +340,88 @@ export const ROSTLINY = [
     pece: 'Zalévej málo, mokro mu vadí víc než sucho. Po odkvětu ho zastřihni.',
     sber: 'Stříhej větvičky, ale ne až do starého dřeva.',
     zdroje: ['rhs_tymian'], kontrola: ['Hloubka výsevu a termín výsadby jsou odhady.'] }),
+  // ---------- stromy ----------
+  // r, b, v platí pro zákrsek, velky pro čtvrtkmen a polokmen; opyl = potřebuje druhou odrůdu; plodi = za kolik let první úroda
+  P('jablon', 'Jabloň', 'Malus domestica', 'ruzovite', 'strom', {
+    r: 300, b: 350, v: 300, velky: { r: 500, b: 600, v: 500 }, hloubka: 0, l: 60, hl: 60, odstup: 0, trvalka: 25, plodi: 3, max: 12, uroda: 3, prace: 2, opyl: true,
+    sazba: ['03-10', '04-15'], podzim: ['10-15', '11-30'], sklizen: ['08-10', '10-20'], rez: ['02-15', '03-31'],
+    rezText: 'Prosvětli korunu, vyřež větve rostoucí dovnitř a ty, které se kříží. Řež v den, kdy nemrzne.',
+    vysad: 'Místo roubu nech aspoň 10 cm nad zemí. Přidej kůl, jámu prolij a kolem kmene nech misku na zálivku.',
+    pece: 'První dva roky v suchu vydatně zalévej. Kmen chraň před okusem a okolí drž bez trávy. V červnu prober přebytečné plůdky, zbylé budou větší.',
+    sber: 'Plod se má při pootočení sám pustit. Podzimní a zimní odrůdy skliď před mrazy.',
+    zdroje: ['navod_jablon', 'spony', 'rez_denik', 'opyl_cz'], kontrola: ['Doba do první úrody, výška a životnost jsou obecné odhady, záleží na podnoži a odrůdě.'] }),
+  P('hrusen', 'Hrušeň', 'Pyrus communis', 'ruzovite', 'strom', {
+    r: 300, b: 350, v: 320, velky: { r: 500, b: 600, v: 600 }, hloubka: 0, l: 60, hl: 60, odstup: 0, trvalka: 30, plodi: 4, max: 6, opyl: true,
+    sazba: ['03-10', '04-15'], podzim: ['10-01', '11-20'], sklizen: ['08-10', '10-10'], rez: ['02-15', '03-31'],
+    rezText: 'Prosvětli korunu a zkrať silně rostoucí výhony nahoře. Řež v den, kdy nemrzne.',
+    vysad: 'Místo roubu nech aspoň 10 cm nad zemí. Přidej kůl, jámu prolij a kolem kmene nech misku na zálivku.',
+    pece: 'První dva roky v suchu vydatně zalévej. Kmen chraň před okusem a okolí drž bez trávy.',
+    sber: 'Trhej ještě tvrdé, jakmile jdou lehce od stopky. Dozrají doma.',
+    zdroje: ['navod_hrusen', 'spony', 'rez_denik', 'opyl_cz'], kontrola: ['Doba do první úrody, výška a životnost jsou obecné odhady, záleží na podnoži a odrůdě.'] }),
+  P('tresen', 'Třešeň', 'Prunus avium', 'ruzovite', 'strom', {
+    r: 300, b: 350, v: 350, velky: { r: 800, b: 800, v: 700 }, hloubka: 0, l: 60, hl: 60, odstup: 0, trvalka: 25, plodi: 4, max: 4, opyl: true,
+    sazba: ['03-10', '04-15'], podzim: ['10-15', '11-30'], sklizen: ['06-05', '07-15'], rez: ['07-01', '08-15'],
+    rezText: 'Řež hned po sklizni, v zimě ne. Rány se v teple lépe hojí.',
+    vysad: 'Místo roubu nech aspoň 10 cm nad zemí. Přidej kůl, jámu prolij a kolem kmene nech misku na zálivku.',
+    pece: 'První dva roky v suchu vydatně zalévej. Kmen chraň před okusem a okolí drž bez trávy. Před zráním natáhni síť proti ptákům.',
+    sber: 'Trhej zralé i se stopkou, po utržení už nedozrají.',
+    zdroje: ['hnojik_stromy', 'spony', 'rez_letni', 'opyl_cz'], kontrola: ['Doba do první úrody, výška a životnost jsou obecné odhady, záleží na podnoži a odrůdě.', 'Některé nové odrůdy jsou samosprašné, ověř při nákupu.'] }),
+  P('visen', 'Višeň', 'Prunus cerasus', 'ruzovite', 'strom', {
+    r: 300, b: 350, v: 300, velky: { r: 450, b: 500, v: 450 }, hloubka: 0, l: 60, hl: 60, odstup: 0, trvalka: 20, plodi: 3, max: 4,
+    sazba: ['03-10', '04-15'], podzim: ['10-15', '11-30'], sklizen: ['06-25', '07-31'], rez: ['07-15', '08-31'],
+    rezText: 'Po sklizni zkrať převislé holé větve k mladému výhonu. Višeň potřebuje víc řezu než třešeň.',
+    vysad: 'Místo roubu nech aspoň 10 cm nad zemí. Přidej kůl, jámu prolij a kolem kmene nech misku na zálivku.',
+    pece: 'První dva roky v suchu vydatně zalévej. Kmen chraň před okusem a okolí drž bez trávy.',
+    sber: 'Trhej plně vybarvené, nejlíp i se stopkou.',
+    zdroje: ['spony', 'rez_letni', 'rez_denik', 'opyl_cz'], kontrola: ['Doba do první úrody, výška a životnost jsou obecné odhady, záleží na podnoži a odrůdě.', 'Rozestup velkých tvarů je odhad.'] }),
+  P('svestka', 'Švestka', 'Prunus domestica', 'ruzovite', 'strom', {
+    r: 300, b: 400, v: 350, velky: { r: 500, b: 600, v: 500 }, hloubka: 0, l: 60, hl: 60, odstup: 0, trvalka: 25, plodi: 4, max: 8,
+    sazba: ['03-10', '04-15'], podzim: ['10-15', '11-30'], sklizen: ['08-10', '09-25'], rez: ['08-15', '09-15'],
+    rezText: 'Po sklizni prosvětli korunu a vyřež suché a křížící se větve.',
+    vysad: 'Místo roubu nech aspoň 10 cm nad zemí. Přidej kůl, jámu prolij a kolem kmene nech misku na zálivku.',
+    pece: 'První dva roky v suchu vydatně zalévej. Kmen chraň před okusem a okolí drž bez trávy.',
+    sber: 'Trhej měkké a sladké, zralé jdou lehce setřást.',
+    zdroje: ['hnojik_stromy', 'spony', 'rez_letni', 'opyl_cz'], kontrola: ['Doba do první úrody, výška a životnost jsou obecné odhady, záleží na podnoži a odrůdě.', 'Samosprašnost záleží na odrůdě: Stanley je samosprašná, Čačanská najbolja ne.'] }),
+  P('merunka', 'Meruňka', 'Prunus armeniaca', 'ruzovite', 'strom', {
+    r: 400, b: 400, v: 350, velky: { r: 400, b: 600, v: 450 }, hloubka: 0, l: 60, hl: 60, odstup: 0, trvalka: 15, plodi: 4, max: 4,
+    sazba: ['03-20', '04-25'], sklizen: ['07-05', '08-10'], rez: ['07-20', '08-31'],
+    rezText: 'Řež za květu nebo po sklizni, nikdy v zimě. Velké rány zatři štěpařským voskem.',
+    vysad: 'Vyber nejteplejší místo chráněné před větrem. Místo roubu nech aspoň 10 cm nad zemí. Přidej kůl, jámu prolij a kolem kmene nech misku na zálivku.',
+    pece: 'První dva roky v suchu vydatně zalévej. Kmen chraň před okusem a okolí drž bez trávy. Když má v době květu mrznout, menší strom přikryj netkanou textilií.',
+    sber: 'Trhej vybarvené, které na dotek trochu povolí.',
+    zdroje: ['navod_merunky', 'spony', 'rez_denik', 'sady_novinky', 'opyl_cz'], kontrola: ['Doba do první úrody, výška a životnost jsou obecné odhady, záleží na podnoži a odrůdě.', 'Rozestup je doložený jen pro čtvrtkmen: 6 × 4 m.'] }),
+  P('broskvon', 'Broskvoň', 'Prunus persica', 'ruzovite', 'strom', {
+    r: 350, b: 400, v: 300, velky: { r: 400, b: 500, v: 400 }, hloubka: 0, l: 60, hl: 60, odstup: 0, trvalka: 12, plodi: 3, max: 4, prace: 3,
+    sazba: ['03-20', '04-25'], sklizen: ['07-20', '09-10'], rez: ['04-10', '05-10'],
+    rezText: 'Řež za květu nebo hned po odkvětu, a hodně. Plodí jen na loňských výhonech.',
+    vysad: 'Vyber nejteplejší místo chráněné před větrem. Místo roubu nech aspoň 10 cm nad zemí. Přidej kůl, jámu prolij a kolem kmene nech misku na zálivku.',
+    pece: 'První dva roky v suchu vydatně zalévej. Kmen chraň před okusem a okolí drž bez trávy. Proti kadeřavosti stříkej brzy zjara, dokud jsou pupeny zavřené.',
+    sber: 'Trhej, až slupka změní barvu a plod trochu povolí.',
+    zdroje: ['rez_denik', 'sady_novinky', 'opyl_cz'], kontrola: ['Doba do první úrody, výška a životnost jsou obecné odhady, záleží na podnoži a odrůdě.', 'Rozestup je odhad, v nalezených zdrojích chyběl.'] }),
+  P('kdoule', 'Kdouloň', 'Cydonia oblonga', 'ruzovite', 'strom', {
+    r: 300, b: 300, v: 300, velky: { r: 500, b: 550, v: 500 }, hloubka: 0, l: 60, hl: 60, odstup: 0, trvalka: 30, plodi: 4, max: 2, prace: 1,
+    sazba: ['03-20', '04-25'], podzim: ['10-01', '11-15'], sklizen: ['09-20', '10-31'], rez: ['02-15', '03-31'],
+    rezText: 'Stačí prosvětlit a vyřezat suché větve.',
+    vysad: 'Místo roubu nech aspoň 10 cm nad zemí. Přidej kůl, jámu prolij a kolem kmene nech misku na zálivku.',
+    pece: 'První dva roky v suchu vydatně zalévej. Kmen chraň před okusem a okolí drž bez trávy.',
+    sber: 'Skliď žluté a voňavé, ještě před prvními silnými mrazy.',
+    zdroje: ['kdoule_cz', 'kdoule_plakat'], kontrola: ['Doba do první úrody, výška a životnost jsou obecné odhady, záleží na podnoži a odrůdě.', 'Termín řezu není v nalezených zdrojích.'] }),
+  P('liska', 'Líska', 'Corylus avellana', 'brizovite', 'strom', {
+    r: 350, b: 400, v: 300, velky: { r: 400, b: 500, v: 400 }, hloubka: 0, l: 60, hl: 60, odstup: 0, trvalka: 30, plodi: 4, max: 6, slunce: 2, prace: 1, opyl: true,
+    sazba: ['03-10', '04-15'], podzim: ['10-01', '11-30'], sklizen: ['08-25', '09-30'], rez: ['02-01', '03-15'],
+    rezText: 'Vyřež nejstarší kmeny u země, nech jich 6 až 8.',
+    vysad: 'Zasaď aspoň dva keře různých odrůd. Jámu prolij a kolem přidej mulč.',
+    pece: 'V suchu zalévej, hlavně první roky. Odstraňuj výmladky od kořenů.',
+    sber: 'Sbírej, až ořechy samy vypadávají z obalu.',
+    zdroje: ['liska_cz'], kontrola: ['Doba do první úrody, výška a životnost jsou obecné odhady, záleží na podnoži a odrůdě.', 'Termíny sklizně a řezu jsou obecné.'] }),
+  P('orech', 'Ořešák královský', 'Juglans regia', 'oresakovite', 'strom', {
+    r: 900, b: 900, v: 800, velky: { r: 1000, b: 1000, v: 1200 }, hloubka: 0, l: 60, hl: 60, odstup: 0, trvalka: 60, plodi: 8, max: 1, uroda: 1, prace: 1,
+    sazba: ['03-20', '04-25'], podzim: ['10-15', '11-20'], sklizen: ['09-10', '10-15'], rez: ['06-10', '08-31'],
+    rezText: 'Řež jen když musíš, a to v létě. Vyřež suché a křížící se větve.',
+    vysad: 'Počítej s velkým stromem, do malé zahrady nepatří. Místo roubu nech aspoň 10 cm nad zemí. Přidej kůl, jámu prolij a kolem kmene nech misku na zálivku.',
+    pece: 'První roky v suchu zalévej, později si vodu najde sám.',
+    sber: 'Sbírej spadané ořechy každý den, hned je zbav slupky a usuš.',
+    zdroje: ['orech_cz', 'orech_rez'], kontrola: ['Doba do první úrody, výška a životnost jsou obecné odhady, záleží na podnoži a odrůdě.', 'Rozestup je odhad. Semenáč plodí až po 10 až 15 letech, roubovaný dřív.'] }),
 ];
 
 export const R = Object.fromEntries(ROSTLINY.map(p => [p.id, p]));
@@ -352,6 +450,7 @@ const dvojice = [
   ['rajce rajce_ker', 'hrach dyne petrzel', -1, 'podle tradice si nesvědčí'],
   ['cibule cesnek', 'hrach fazol fazol_tyc', -1, 'podle tradice cibule brzdí luskoviny'],
   ['okurka okurka_nak', 'brambory redkvicka jahody kedluben zeli cibule cesnek', -1, 'podle tradice si nesvědčí'],
+  ['orech', 'jablon hrusen tresen visen svestka merunka broskvon kdoule liska maliny rybiz', -1, 'ořešák okolní rostliny stíní a brzdí'],
   ['petrzel', 'salat', -1, 'podle tradice si nesvědčí'],
 ];
 const mapa = new Map();
@@ -360,3 +459,6 @@ for (const [a, b, body, duvod] of dvojice)
     mapa.set(x + '|' + y, { body, duvod }); mapa.set(y + '|' + x, { body, duvod });
   }
 export const vztah = (a, b) => mapa.get(a + '|' + b) || null;
+
+// Co patří do sadu: stromy a ovocné keře. Všude jinde se stromy nenabízejí.
+export const doSadu = p => p.druh === 'strom' || ['maliny', 'rybiz', 'boruvka'].includes(p.id);

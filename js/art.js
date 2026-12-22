@@ -50,10 +50,29 @@ const KRESBY = {
   mata: vetev(5, '#3f9360', 17, 7) + '<path d="M29 8h6M29.500 5h5" stroke="#b79ad0" stroke-width="3" stroke-linecap="round"/>',
   tymian: [-28, -10, 9, 27].map(u => `<g transform="rotate(${u} 32 60)">${stonek('M32 60V14', 1.4, '#8a6a45')}${[50, 42, 34, 26, 18].map(y => list(32, y, 8, 3, -60, '#6f9468') + list(32, y, 8, 3, 60, '#86a878')).join('')}</g>`).join('') + '<path d="M14 18h.1M27 12h.1M39 12h.1M52 19h.1" stroke="#c78fc0" stroke-width="5" stroke-linecap="round"/>',
 };
+// stromy: kmen, koruna ze tří tónů a pár velkých plodů, ať se poznají i zmenšené
+const strom = (plody, a = Z, b = ZS, c = ZL) => `<path d="M28 62C30 52 29 46 25 38L32 42L39 37C35 46 34 52 37 62Z" fill="#7d5f3c"/><path d="M33 42L39 37C35 46 34 52 37 62H33C34 54 33 48 33 42Z" fill="#5f4529"/><path d="M14 40C5 39 3 28 10 23C9 12 20 7 27 9C34 1 50 5 51 15C61 18 62 32 53 36C49 43 38 43 33 40C28 44 19 44 14 40Z" fill="${b}"/><path d="M13 36C6 35 5 27 12 23C11 14 21 9 28 12C34 4 47 8 47 16C54 19 54 29 47 32C42 37 36 36 31 34C26 39 18 39 13 36Z" fill="${a}"/><path d="M16 24C16 17 23 13 28 16C32 11 39 11 41 15C34 14 31 18 29 21C24 18 19 20 16 24Z" fill="${c}"/>` + plody;
+const plody = (mista, r, f, s) => mista.map(([x, y]) => kruh(x, y, r, f, s)).join('');
+const hruska = (x, y, f, s) => `<path d="M${x} ${y - 8}C${x + 3} ${y - 8} ${x + 2} ${y - 3} ${x + 4} ${y}C${x + 7} ${y + 5} ${x + 3} ${y + 8} ${x} ${y + 8}C${x - 3} ${y + 8} ${x - 7} ${y + 5} ${x - 4} ${y}C${x - 2} ${y - 3} ${x - 3} ${y - 8} ${x} ${y - 8}Z" fill="${f}"/><path d="M${x + 1} ${y + 8}C${x + 4} ${y + 7} ${x + 7} ${y + 4} ${x + 4} ${y}C${x + 5} ${y + 4} ${x + 4} ${y + 6} ${x + 1} ${y + 8}Z" fill="${s}"/><path d="M${x} ${y - 7}V${y - 12}" stroke="${ST}" stroke-width="1.6"/>`;
+const dvojce = (x, y, f, s) => stonek(`M${x} ${y - 9}L${x - 4} ${y}M${x} ${y - 9}L${x + 5} ${y + 1}`, 1.4) + kruh(x - 4, y + 2, 4.2, f, s) + kruh(x + 5, y + 3, 4.2, f, s);
+const slivka = (x, y, f, s) => `<ellipse cx="${x}" cy="${y}" rx="4.6" ry="6.4" fill="${f}" transform="rotate(12 ${x} ${y})"/><path d="M${x + 1} ${y - 5}C${x + 5} ${y - 1} ${x + 4} ${y + 4} ${x} ${y + 6}" stroke="${s}" stroke-width="1.6" fill="none"/>`;
+Object.assign(KRESBY, {
+  jablon: strom(plody([[17, 30], [32, 25], [45, 27]], 6, '#d6392b', '#a01f22')),
+  hrusen: strom(hruska(18, 28, '#d9c24a', '#ae9427') + hruska(32, 25, '#d9c24a', '#ae9427') + hruska(46, 26, '#d9c24a', '#ae9427')),
+  tresen: strom(dvojce(17, 28, '#b3152f', '#7a0d22') + dvojce(32, 24, '#b3152f', '#7a0d22') + dvojce(46, 28, '#b3152f', '#7a0d22')),
+  visen: strom(plody([[14, 28], [24, 33], [31, 23], [40, 31], [47, 22]], 4, '#e0322c', '#a81b1b'), '#5a9444'),
+  svestka: strom([[16, 29], [27, 25], [37, 30], [47, 24]].map(([x, y]) => slivka(x, y, '#5a4a94', '#392d68')).join('')),
+  merunka: strom(plody([[16, 29], [28, 24], [38, 31], [47, 23]], 5.4, '#ee9a38', '#c96f1c'), '#629c3f'),
+  broskvon: strom(plody([[17, 29], [32, 25], [46, 28]], 6.4, '#f0a06a', '#d2553f'), '#6da443'),
+  kdoule: strom(plody([[17, 29], [32, 25], [46, 28]], 6.4, '#e8cc3c', '#bd9c1c'), '#6f9468', '#4f7550', '#97b58c'),
+  liska: vejir(32, 60, 5, 34, 3, -38, 38, '#7d5f3c', '#7d5f3c') + vejir(32, 40, 7, 26, 11, -105, 105) + vejir(32, 42, 4, 18, 9, -60, 60, ZL) + plody([[21, 40], [33, 33], [43, 41]], 5.4, '#b98046', '#875326'),
+  orech: strom(plody([[17, 29], [32, 24], [46, 28]], 5.8, '#a8c25a', '#7a9436') + '<path d="M17 24V34M32 19V29M46 23V33" stroke="#6a8230" stroke-width="1.2"/>', '#5c8f3a', '#3b6a2a'),
+});
 export const kresba = id => KRESBY[id] || '';
 export const obrazek = (id, trida = '') => `<svg class="kr ${trida}" viewBox="0 0 64 64" aria-hidden="true">${kresba(id)}</svg>`;
 
 export const MISTA = {
+  sad: '<path d="M2 50L18 38H62L48 50Z" fill="#9dbb74"/><path d="M2 50H48V54H2Z" fill="#6f8f4c"/><path d="M48 50L62 38V42L48 54Z" fill="#5a783b"/>' + [[17, 46, 1], [38, 47, 1.1], [29, 40, .8], [50, 41, .85]].sort((a, b) => a[1] - b[1]).map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-1.500 0V-12H1.500V0Z" fill="#7d5f3c"/><circle cy="-19" r="9.500" fill="${ZS}"/><circle cx="-1.500" cy="-20.500" r="7.500" fill="${Z}"/><circle cx="-4" cy="-17" r="2" fill="#d6392b"/><circle cx="4" cy="-20" r="2" fill="#d6392b"/></g>`).join(''),
   zahon: '<path d="M4 40L20 22H60L44 40Z" fill="#7a5236"/><path d="M4 40H44V46H4Z" fill="#5c3b26"/><path d="M44 40L60 22V28L44 46Z" fill="#4a2f1e"/>' + [[18, 34], [28, 34], [38, 34], [26, 27], [36, 27], [46, 27]].map(([x, y]) => list(x, y, 9, 3.5, -30) + list(x, y, 9, 3.5, 30)).join(''),
   vyvyseny: '<path d="M4 32L18 18H60L46 32Z" fill="#7a5236"/><path d="M4 32H46V52H4Z" fill="#c08d54"/><path d="M46 32L60 18V38L46 52Z" fill="#96683a"/><path d="M4 38.500H46M4 45H46M46 38.500L60 24.500M46 45L60 31" stroke="#7d5530"/>' + [[18, 28], [30, 28], [42, 28], [28, 22], [44, 22]].map(([x, y]) => list(x, y, 11, 4, -28) + list(x, y, 11, 4, 28)).join(''),
   sklenik: '<path d="M6 54V28L22 12L38 28V54Z" fill="#cfe6e6"/><path d="M22 12H46L60 28H38Z" fill="#a9d0d3"/><path d="M38 28H60V54H38Z" fill="#bfdfe0"/><path d="M6 54V28L22 12L38 28V54ZM22 12H46L60 28V54H38M38 28H60M22 12V54M6 40H38M49 28V54M34 12L49 28" fill="none" stroke="#3d6b58" stroke-width="1.8" stroke-linejoin="round"/>' + list(14, 54, 15, 5, -14) + list(14, 54, 15, 5, 16) + list(30, 54, 18, 5, -10) + list(30, 54, 18, 5, 14),

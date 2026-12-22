@@ -1,6 +1,6 @@
 # Zahradníkův zápisník
 
-Web, který poradí kam, kdy a jak zasadit zeleninu, ovoce a bylinky. Zadáš místo a rostliny, vybereš cíl a dostaneš dva návrhy s plánkem, kalendářem a postupy.
+Web, který poradí kam, kdy a jak zasadit zeleninu, ovoce, stromy a bylinky. Zadáš místo a rostliny, vybereš cíl a dostaneš dva návrhy s plánkem, kalendářem a postupy.
 
 ## Spuštění
 `npm start` a otevřít http://localhost:8080. Nic se neinstaluje ani nesestavuje. Testy: `npm test`.

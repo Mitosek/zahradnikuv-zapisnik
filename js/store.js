@@ -14,7 +14,7 @@ export function uloz(s) {
   drzak = s;
   try { localStorage.setItem(KLIC, JSON.stringify(s)); return true; } catch { return false; }
 }
-const TYPY = ['zahon', 'vyvyseny', 'sklenik', 'nadoby'];
+const TYPY = ['zahon', 'vyvyseny', 'sklenik', 'nadoby', 'sad'];
 const cislo = x => typeof x === 'number' && isFinite(x);
 // Hlídá i zálohu vloženou ručně: špatná data nesmí rozbít celý zápisník.
 export function platny(s) {
