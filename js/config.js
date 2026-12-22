@@ -1,3 +1,3 @@
-// Účty: po založení projektu na supabase.com sem doplň adresu a veřejný klíč (návod v docs/ucty.md).
-// Veřejný klíč ("publishable" nebo "anon") sem patří. Tajný klíč ("secret" nebo "service_role") sem NIKDY nedávej.
-export const UCTY = { url: '', klic: '' };
+// Účty: údaje z Firebase (Project settings), návod je v docs/ucty.md.
+// Tenhle klíč je veřejný, jen říká, o který projekt jde. Data chrání pravidla v docs/firestore.rules.
+export const UCTY = { projekt: '', klic: '' };

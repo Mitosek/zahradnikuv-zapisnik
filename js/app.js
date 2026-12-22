@@ -835,11 +835,11 @@ document.addEventListener('submit', async ev => {
     if (!text && !rostlina) { zprava('Napiš poznámku nebo vyber rostlinu.'); $('#d-text').focus(); return; }
     st.denik.push({ id: noveId(), den: $('#d-den').value || iso(new Date()), rostlina, kg: kg > 0 ? Math.min(kg, 9999) : 0, text }); st.konceptDeniku = null; zmena(); vykresli(); zprava('Zapsáno.');
   } else if (f.id === 'ucet-f') {
-    const mail = $('#u-mail').value.trim(), h = $('#u-heslo').value, co = ev.submitter?.value || 'prihlas', ch = $('#ucet-chyba'), zpet = location.origin + location.pathname;
+    const mail = $('#u-mail').value.trim(), h = $('#u-heslo').value, co = ev.submitter?.value || 'prihlas', ch = $('#ucet-chyba');
     ch.textContent = 'Moment…';
     try {
-      if (co === 'zapomenute') { if (!mail) throw new Error('Nejdřív napiš svůj e-mail.'); await ucet.zapomenute(mail, zpet); ch.textContent = 'Jestli tenhle účet existuje, přijde ti odkaz na nové heslo.'; return; }
-      if (co === 'registruj' && await ucet.registruj(mail, h, zpet) === 'potvrdit') { ch.textContent = 'Poslali jsme ti e-mail. Potvrď odkaz a pak se přihlas.'; return; }
+      if (co === 'zapomenute') { if (!mail) throw new Error('Nejdřív napiš svůj e-mail.'); await ucet.zapomenute(mail); ch.textContent = 'Jestli tenhle účet existuje, přijde ti odkaz na nové heslo. Podívej se i do spamu.'; return; }
+      if (co === 'registruj') { if (h.length < 8) throw new Error('Heslo musí mít aspoň 8 znaků.'); await ucet.registruj(mail, h); }
       if (co === 'prihlas') await ucet.prihlas(mail, h);
       st.sync = null; oknoUctu(); await synchronizuj(false);
     } catch (x) { ch.textContent = x.message; }
@@ -886,9 +886,6 @@ st.navstiveno = true; uloz(st); byl = ted();
 spustOffline(() => { const a = $('#plocha'), b = $('#plocha-okno'); if (a) a.innerHTML = st.mista.every(m => m.ukazka) ? '' : listaPlochy(); if (b) b.innerHTML = oknoPlochy(); });
 if (pr()?.krok === 4) spocitej(); else vykresli();
 if (ucet.zapojeno) {
-  if (location.hash.includes('access_token=')) {
-    const h = location.hash; history.replaceState(null, '', location.pathname); vykresli();
-    ucet.zOdkazu(h).then(t => { oknoUctu(); if (t === 'recovery') { zpravaVOkne('Teď si nastav nové heslo.'); $('#h-nove').focus(); } synchronizuj(true); }).catch(() => zprava('Odkaz už neplatí. Zkus to prosím znovu.'));
-  } else if (ucet.kdo) synchronizuj(true);
+  if (ucet.kdo) synchronizuj(true);
   addEventListener('online', () => synchronizuj(true)); document.addEventListener('visibilitychange', () => { if (!document.hidden) synchronizuj(true); });
 }

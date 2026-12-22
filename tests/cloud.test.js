@@ -4,35 +4,40 @@ import { ucty } from '../js/cloud.js';
 import { rada, stupenMrazu } from '../js/weather.js';
 import { platny, prazdny, obsah } from '../js/store.js';
 
-function server() { // malá napodobenina Supabase
-  let radek = null, v = 0, cas = 1e6; const uloz = {}; const log = [];
+function server() { // malá napodobenina Firebase: účty, obnova přihlášení a jeden dokument
+  let dok = null, v = 0, cas = 1e6; const uloz = {}, log = [];
   const f = async (url, o = {}) => {
-    const u = new URL(url), b = o.body && JSON.parse(o.body); log.push([o.method || 'GET', u.pathname + u.search]);
-    const re = (d, s = 200) => ({ ok: s < 400, status: s, text: async () => d === undefined ? '' : JSON.stringify(d) });
-    if (u.pathname.endsWith('/token')) {
-      if (u.searchParams.get('grant_type') === 'password' && b.password !== 'spravneheslo') return re({ msg: 'Invalid login credentials' }, 400);
-      return re({ access_token: 'T' + ++v, refresh_token: 'R', expires_in: 3600, user: { id: 'u1', email: 'a@b.cz' } });
-    }
-    if (u.pathname.endsWith('/signup')) return re({ id: 'u1' });
-    if (!o.headers.Authorization) return re({ message: 'no' }, 401);
-    if (!o.method) return re(radek ? [radek] : []);
-    if (o.method === 'POST') { radek = { data: b.data, upraveno: 'v' + ++v }; return re([radek]); }
-    if (u.searchParams.get('upraveno') !== 'eq.' + radek.upraveno) return re([]);
-    radek = { data: b.data, upraveno: 'v' + ++v }; return re([radek]);
+    const u = new URL(url), b = o.body && JSON.parse(o.body); log.push([o.method || 'GET', u.host + u.pathname + u.search]);
+    const re = (d, s = 200) => ({ ok: s < 400, status: s, text: async () => JSON.stringify(d) }), chyba = (s, message, status) => re({ error: { code: s, message, status } }, s);
+    if (u.host.startsWith('securetoken')) return re({ id_token: 'T' + ++v, refresh_token: 'R', expires_in: '3600', user_id: 'u1' });
+    if (u.pathname.endsWith(':signInWithPassword') && b.password !== 'spravneheslo') return chyba(400, 'INVALID_LOGIN_CREDENTIALS');
+    if (u.pathname.endsWith(':signUp') && b.email === 'mam@b.cz') return chyba(400, 'EMAIL_EXISTS');
+    if (u.host.startsWith('identitytoolkit')) return re({ idToken: 'T' + ++v, refreshToken: 'R', expiresIn: '3600', localId: 'u1', email: b.email });
+    if (!o.headers.Authorization) return chyba(403, 'Missing permissions.', 'PERMISSION_DENIED');
+    if (!o.method) return dok ? re(dok) : chyba(404, 'Document not found.', 'NOT_FOUND');
+    const cas_ = u.searchParams.get('currentDocument.updateTime');
+    if (u.searchParams.get('currentDocument.exists') === 'false' && dok) return chyba(409, 'Document already exists', 'ALREADY_EXISTS');
+    if (cas_ && cas_ !== dok?.updateTime) return chyba(400, 'stale', 'FAILED_PRECONDITION');
+    dok = { fields: b.fields, updateTime: 'v' + ++v }; return re(dok);
   };
-  return { f, log, posun: ms => { cas += ms; }, ted: () => cas, ulozna: { getItem: k => uloz[k] ?? null, setItem: (k, x) => { uloz[k] = x; }, removeItem: k => { delete uloz[k]; } } };
+  return { f, log, mezitim: () => { dok = { ...dok, updateTime: 'v' + ++v }; }, posun: ms => { cas += ms; }, ted: () => cas, ulozna: { getItem: k => uloz[k] ?? null, setItem: (k, x) => { uloz[k] = x; }, removeItem: k => { delete uloz[k]; } } };
 }
+const P = { projekt: 'zapisnik', klic: 'k' };
 test('přihlášení, špatné heslo, obnova přihlášení', async () => {
-  const s = server(), u = ucty({ url: 'https://x.supabase.co/', klic: 'k' }, s);
-  assert.equal(u.zapojeno, true); assert.equal(await u.registruj('a@b.cz', 'spravneheslo'), 'potvrdit');
-  await assert.rejects(u.prihlas('a@b.cz', 'x'), /nesedí/); assert.equal(u.kdo, null);
-  await u.prihlas('a@b.cz', 'spravneheslo'); assert.equal(u.kdo.email, 'a@b.cz');
-  s.posun(3600e3); await u.synchronizuj({ a: 1 }, true, null);
-  assert.ok(s.log.some(([, x]) => x.includes('refresh_token')));
-  assert.equal(ucty({ url: 'https://x', klic: 'k' }, s).kdo.uid, 'u1'); assert.equal(ucty({}, s).zapojeno, false);
+  const s = server(), u = ucty(P, s); assert.equal(u.zapojeno, true);
+  await assert.rejects(u.prihlas('a@b.cz', 'x'), /nesedí/); assert.equal(u.kdo, null); await assert.rejects(u.registruj('mam@b.cz', 'spravneheslo'), /už účet má/);
+  await u.registruj('a@b.cz', 'spravneheslo'); assert.equal(u.kdo.email, 'a@b.cz'); await u.odhlas(); assert.equal(u.kdo, null);
+  await u.prihlas('a@b.cz', 'spravneheslo'); s.posun(3600e3); await u.synchronizuj({ a: 1 }, true, null);
+  assert.ok(s.log.some(([, x]) => x.startsWith('securetoken'))); assert.deepEqual(u.kdo, { email: 'a@b.cz', uid: 'u1' });
+  assert.equal(ucty(P, s).kdo.uid, 'u1'); assert.equal(ucty({}, s).zapojeno, false);
+});
+test('zápis, který mezitím předběhlo jiné zařízení, nic nepřepíše', async () => {
+  const s = server(), u = ucty(P, s); await u.prihlas('a@b.cz', 'spravneheslo'); const a = await u.synchronizuj({ n: 1 }, true, null);
+  let jednou = true; const w = ucty(P, { ...s, f: async (url, o = {}) => { if (o.method === 'PATCH' && jednou) { jednou = false; s.mezitim(); } return s.f(url, o); } });
+  assert.equal((await w.synchronizuj({ n: 2 }, true, a.videno)).stav, 'stret');
 });
 test('dvě zařízení: stažení, odeslání a střet se nepřepíše potichu', async () => {
-  const s = server(), u = ucty({ url: 'https://x', klic: 'k' }, s); await u.prihlas('a@b.cz', 'spravneheslo');
+  const s = server(), u = ucty(P, s); await u.prihlas('a@b.cz', 'spravneheslo');
   const a = await u.synchronizuj({ n: 1 }, true, null); assert.equal(a.stav, 'odeslano');
   const b = await u.synchronizuj({}, false, null); assert.equal(b.stav, 'stazeno'); assert.deepEqual(b.data, { n: 1 });
   const b2 = await u.synchronizuj({ n: 2 }, true, b.videno); assert.equal(b2.stav, 'odeslano');
