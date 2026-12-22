@@ -81,6 +81,18 @@ main>*+*{margin-top:22px}
 .misto-k>span>*{display:block}.misto-k b{font:700 24px/1.2 var(--nadpis);overflow-wrap:anywhere}
 label.radek input{width:24px;height:24px;flex:none;accent-color:var(--zel)}
 
+/* návod k sázení */
+.prehravac{margin-top:12px}.karticka .fakta{margin:12px 0}
+.bok .poradi{margin:18px 0 0;padding:0;list-style:none}.poradi li{border-bottom:1px solid var(--linka)}
+.poradi button{width:100%;display:flex;justify-content:space-between;gap:10px;border:0;border-radius:4px;background:none;text-align:left;font-weight:400;padding:6px 8px}.poradi button[aria-current]{background:var(--list);font-weight:700}.poradi .male{white-space:nowrap;font-weight:400}
+@media(prefers-reduced-motion:no-preference){.roste{animation:roste .45s cubic-bezier(.2,1.3,.5,1) both}.kota{animation:kota .3s ease-out both}@keyframes roste{from{transform:scale(0)}}@keyframes kota{from{opacity:0}}}
+/* kreslení tvaru */
+.formular.vlastni{grid-template-columns:minmax(0,760px)}
+#editor{margin-bottom:18px}.tvar{display:block;margin:0 auto 10px;max-width:100%;background:#c5d69f;border-radius:6px;user-select:none;-webkit-user-select:none}
+.tvar text{font-family:var(--text,inherit);font-weight:700;paint-order:stroke;stroke:#c5d69f;stroke-width:.25em;stroke-linejoin:round}
+.tvar [data-roh],.tvar [data-pul]{cursor:grab;outline:none}.tvar [data-strana]{cursor:pointer}.uch{fill:#fffdf3;stroke:#1f3b2c}.tvar .on .uch,.tvar [data-roh]:focus-visible .uch{fill:#a3195b;stroke:#fffdf3}
+.katastr .dvoj{margin-top:10px}#k-stav:not(:empty){margin-top:10px}
+
 /* průvodce */
 .kroky{display:flex;gap:6px 22px;flex-wrap:wrap;color:var(--ink2)}.kroky li[aria-current]{color:var(--repa2);font-weight:700;border-bottom:3px solid var(--repa)}
 .volby{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}

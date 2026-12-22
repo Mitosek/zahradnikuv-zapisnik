@@ -1,6 +1,7 @@
 // Prostorový pohled na plán. Knihovna three.js se načte až při otevření.
 import { R } from './plants.js';
 import { plochy, mira } from './planner.js';
+import { orez } from './tvar.js';
 import { terminy, iso } from './calendar.js';
 
 // Jak rostlinu poskládat: [tvar, barva, poloměr, výška středu 0–1, počet, rozptyl]
@@ -24,17 +25,18 @@ const STAVBA = {
 };
 const STEBLA = [['stebla', L, 7]];
 
-export async function pohled3d(el, m, plan, mesic) {
+export async function pohled3d(el, m, plan, mesic, navod) {
   const T3 = await import('../vendor/three.module.min.js');
   let ren;
   try { ren = new T3.WebGLRenderer({ antialias: true }); } catch { throw new Error('webgl'); }
-  const { W, H, zony } = plochy(m), cm = .01, S = new T3.Scene(), velikost = Math.max(W, H, 150) * cm;
+  const { W, H, zony, obrys } = plochy(m), cm = .01, S = new T3.Scene(), velikost = Math.max(W, H, 150) * cm;
   S.background = new T3.Color('#cfe3e6');
   ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.shadowMap.enabled = true;
   el.replaceChildren(ren.domElement); ren.domElement.setAttribute('role', 'img'); ren.domElement.setAttribute('aria-label', 'Prostorový pohled na záhon, otáčí se tažením');
   const kam = new T3.PerspectiveCamera(42, 1, Math.max(.05, velikost * .01), velikost * 20 + 50);
   S.add(new T3.HemisphereLight('#f4fbff', '#6c7a4a', 1.9));
   const sl = new T3.DirectionalLight('#fff0d0', 2.6), sever = { nahore: [0, -1], dole: [0, 1], vlevo: [-1, 0], vpravo: [1, 0] }[m.sever] || [0, -1];
+  if (m.severUhel) { const u = m.severUhel * Math.PI / 180, [a, b] = sever; sever[0] = a * Math.cos(u) - b * Math.sin(u); sever[1] = a * Math.sin(u) + b * Math.cos(u); }
   sl.position.set((-sever[0] * .8 - sever[1] * .35) * velikost * 2, velikost * 2.4, (-sever[1] * .8 + sever[0] * .35) * velikost * 2); // z jihu, trochu z boku
   sl.castShadow = true; sl.shadow.mapSize.set(2048, 2048);
   Object.assign(sl.shadow.camera, { left: -velikost, right: velikost, top: velikost, bottom: -velikost, near: .1, far: velikost * 8 }); sl.shadow.bias = -.0008; sl.shadow.normalBias = .02;
@@ -44,10 +46,16 @@ export async function pohled3d(el, m, plan, mesic) {
   const X = x => (x - W / 2) * cm, Zz = y => (y - H / 2) * cm;
   const trava = new T3.Mesh(new T3.CircleGeometry(velikost * 6, 48), mat('#8fb468')); trava.rotation.x = -Math.PI / 2; trava.position.y = -.01; trava.receiveShadow = true; S.add(trava);
   const vyskaZony = z => m.typ === 'sad' ? .02 : m.typ === 'nadoby' ? z.hl * cm : m.typ === 'vyvyseny' ? (m.hloubka || 40) * cm : .06;
-  if (m.typ !== 'nadoby' && zony.length > 1) kvadr(0, .0, 0, W * cm, .03, H * cm, '#c9b68e');
+  const deska = (o, h, b) => { // plocha libovolného tvaru
+    const t = new T3.Shape(o.map(([x, y]) => new T3.Vector2(X(x), -Zz(y)))), q = new T3.Mesh(new T3.ExtrudeGeometry(t, { depth: h, bevelEnabled: false }), mat(b)); q.rotation.x = -Math.PI / 2; q.receiveShadow = true; S.add(q);
+  };
+  for (const d of obrys && m.diry || []) deska(d, .06, '#b9b4a6');
+  if (obrys && zony.length > 1) deska(obrys, .03, '#c9b68e');
+  else if (m.typ !== 'nadoby' && zony.length > 1) kvadr(0, .0, 0, W * cm, .03, H * cm, '#c9b68e');
   for (const z of zony) {
     const h = vyskaZony(z), cx = X(z.x + z.w / 2), cz = Zz(z.y + z.h / 2);
-    if (z.tvar === 'kulaty') {
+    if (obrys) { const o = orez(obrys, z); if (o.length > 2) deska(o, h, m.typ === 'sad' ? '#86ab5e' : '#5c3b26'); }
+    else if (z.tvar === 'kulaty') {
       const k = new T3.Mesh(new T3.CylinderGeometry(z.w / 2 * cm, z.w / 2 * .75 * cm, h, 28), mat('#c8683c')); k.position.set(cx, h / 2, cz); k.castShadow = k.receiveShadow = true; S.add(k);
       const p = new T3.Mesh(new T3.CircleGeometry(z.w / 2 * .9 * cm, 28), mat('#5c3b26')); p.rotation.x = -Math.PI / 2; p.position.set(cx, h + .002, cz); p.receiveShadow = true; S.add(p);
     } else {
@@ -66,20 +74,23 @@ export async function pohled3d(el, m, plan, mesic) {
   }
   const koule = new T3.IcosahedronGeometry(1, 2), listek = new T3.IcosahedronGeometry(1, 1), steblo = new T3.ConeGeometry(.055, 1, 5); steblo.translate(0, .5, 0);
   const tyc = new T3.CylinderGeometry(.012, .012, 1, 6); tyc.translate(0, .5, 0);
-  const druhy = {}; for (const r of plan.rostliny) (druhy[r.id] ||= []).push(r);
   const kmen = new T3.CylinderGeometry(.6, 1, 1, 8); kmen.translate(0, .5, 0);
   let skupina = new T3.Group(); S.add(skupina);
-  function rust(mes) { // velikost rostlin v daném měsíci
+  let ziva = [], cisloBehu = 0;
+  function rust(mes, nav) { // velikost rostlin v daném měsíci
     skupina.traverse(o => { if (o.isInstancedMesh) { o.material.dispose(); o.dispose(); } }); S.remove(skupina); skupina = new T3.Group(); S.add(skupina);
+    const druhy = {}; ziva = []; const beh = ++cisloBehu;
+    plan.rostliny.forEach((r, i) => { if (nav && !nav.videt.has(i)) return; const po = nav?.animace ? nav.nove.get(i) : null, k = r.id + (po != null ? '|n' : ''); (druhy[k] ||= []).push({ r, po }); });
     const den = iso(new Date(plan.rok, mes, 20)), M = new T3.Object3D();
-    for (const [id, rs] of Object.entries(druhy)) {
+    for (const [klic, rs] of Object.entries(druhy)) {
+      const id = klic.split('|')[0], zivy = klic !== id;
       const p = R[id], t = terminy(id, m, plan.rok, plan.zalozeno), od = t.stoji ? `${plan.rok}-01-01` : (t.sazba || t.ven)[0], strom = p.druh === 'strom', vyska = mira(p, m).v;
-      if (!p.trvalka && (den < od || den > t.sklizen[1])) continue;
-      const podil = strom ? 1 : p.trvalka ? (mes < 2 || mes > 10 ? .45 : mes < 4 ? .7 : 1) : Math.min(1, .18 + .82 * (new Date(den) - new Date(od)) / Math.max(1, new Date(t.sklizen[0]) - new Date(od)));
-      const zraje = den >= t.sklizen[0] && (!strom || den <= t.sklizen[1]), holy = strom && (mes < 3 || mes > 9);
+      if (!nav && !p.trvalka && (den < od || den > t.sklizen[1])) continue;
+      const podil = nav || strom ? 1 : p.trvalka ? (mes < 2 || mes > 10 ? .45 : mes < 4 ? .7 : 1) : Math.min(1, .18 + .82 * (new Date(den) - new Date(od)) / Math.max(1, new Date(t.sklizen[0]) - new Date(od)));
+      const zraje = nav || den >= t.sklizen[0] && (!strom || den <= t.sklizen[1]), holy = strom && (mes < 3 || mes > 9);
       const kusu = p.per > 1 ? Math.min(p.per, 5) : 1, mista = [];
-      rs.forEach((r, i) => { const z = zony.find(z => r.x >= z.x - 1 && r.x <= z.x + z.w + 1 && r.y >= z.y - 1 && r.y <= z.y + z.h + 1), nap = r.w >= r.h;
-        for (let k = 0; k < kusu; k++) { const o = kusu > 1 ? (k + .5) / kusu - .5 : 0; mista.push([X(r.x + (nap ? o * r.w : 0)), z ? vyskaZony(z) : 0, Zz(r.y + (nap ? 0 : o * r.h)), Math.min(nap ? r.w / kusu : r.w, nap ? r.h : r.h / kusu) * cm / 2, i * 7 + k]); } });
+      rs.forEach(({ r, po }, i) => { const z = zony.find(z => r.x >= z.x - 1 && r.x <= z.x + z.w + 1 && r.y >= z.y - 1 && r.y <= z.y + z.h + 1), nap = r.w >= r.h;
+        for (let k = 0; k < kusu; k++) { const o = kusu > 1 ? (k + .5) / kusu - .5 : 0; mista.push([X(r.x + (nap ? o * r.w : 0)), z ? vyskaZony(z) : 0, Zz(r.y + (nap ? 0 : o * r.h)), Math.min(nap ? r.w / kusu : r.w, nap ? r.h : r.h / kusu) * cm / 2, i * 7 + k, po]); } });
       for (const c of STAVBA[id] || STEBLA) {
         const [tvar, barva] = c, n = tvar === 'tyc' || tvar === 'kmen' ? 1 : tvar === 'stebla' ? c[2] : c[4];
         if (tvar === 'koule' && barva !== '#93c25b' && !zraje && !['zeli', 'kedluben', 'celer', 'repa'].includes(id)) continue;
@@ -102,13 +113,36 @@ export async function pohled3d(el, m, plan, mesic) {
             M.updateMatrix(); I.setMatrixAt(q++, M.matrix);
           }
         }
+        if (zivy) { I.frustumCulled = false; ziva.push({ I, puv: I.instanceMatrix.array.slice(), mista, n }); }
         skupina.add(I);
       }
     }
+    for (const s of cary) { S.remove(s); s.material.map?.dispose(); s.material.dispose(); s.geometry?.dispose?.(); } cary = [];
+    if (nav) for (const [i, k] of nav.koty.filter(k => !k.okraj).entries()) kota3(k, i);
+    if (ziva.length) { const t0 = performance.now(), konecAnim = Math.max(...nav.nove.values()) + 450; const krok = () => { if (konec || beh !== cisloBehu) return; const t = performance.now() - t0; roste(t); kresli(); if (t < konecAnim) requestAnimationFrame(krok); }; roste(0); requestAnimationFrame(krok); }
     kresli();
   }
+  function roste(t) { // každá rostlina vyroste ze svého místa
+    for (const { I, puv, mista, n } of ziva) {
+      const A = I.instanceMatrix.array;
+      mista.forEach(([x, y, z, , , po], j) => {
+        const f = Math.min(1, Math.max(0, (t - po) / 450)), s = Math.max(.0001, 1 - (1 - f) ** 3), stred = [x, y, z];
+        for (let q = j * n; q < (j + 1) * n; q++) for (let e = 0; e < 16; e++) { const v = puv[q * 16 + e]; A[q * 16 + e] = e === 15 ? 1 : e > 11 ? stred[e - 12] + s * (v - stred[e - 12]) : v * s; }
+      });
+      I.instanceMatrix.needsUpdate = true;
+    }
+  }
+  let cary = [];
+  function kota3(k, i) {
+    const y = .12, a = new T3.Vector3(X(k.x1), y, Zz(k.y1)), b = new T3.Vector3(X(k.x2), y, Zz(k.y2)), nad = { depthTest: false, depthWrite: false, transparent: true };
+    const c = new T3.Mesh(new T3.CylinderGeometry(velikost * .004, velikost * .004, Math.max(.001, a.distanceTo(b)), 6), new T3.MeshBasicMaterial({ color: '#a3195b', ...nad }));
+    c.position.copy(a).lerp(b, .5); c.quaternion.setFromUnitVectors(new T3.Vector3(0, 1, 0), b.clone().sub(a).normalize()); c.renderOrder = 5;
+    const p = document.createElement('canvas'), g = p.getContext('2d'); p.width = 256; p.height = 80; g.fillStyle = '#a3195b'; g.beginPath(); g.roundRect?.(0, 0, 256, 80, 14); if (!g.roundRect) g.rect(0, 0, 256, 80); g.fill(); g.fillStyle = '#fff'; g.font = '700 50px "Alegreya Sans",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(k.text, 128, 43);
+    const t = new T3.CanvasTexture(p); t.colorSpace = T3.SRGBColorSpace; const s = new T3.Sprite(new T3.SpriteMaterial({ map: t, sizeAttenuation: false, ...nad })); s.scale.set(.13, .0406, 1); s.center.set(.5, i ? 1.5 + i * .6 : -.6); s.position.copy(c.position); s.renderOrder = 6;
+    S.add(c, s); cary.push(c, s);
+  }
   // ovládání: tažení otáčí, kolečko a dva prsty přibližují
-  let uh = sever[0] ? (sever[0] < 0 ? Math.PI / 2 : -Math.PI / 2) : (sever[1] < 0 ? 0 : Math.PI), nak = m.typ === 'sad' ? .42 : .75, dal = Math.max(velikost * (m.typ === 'sad' ? 1.35 : 1.25), m.typ === 'sklenik' ? Math.max(4.2, velikost * 1.6) : Math.max(0, ...plan.rostliny.map(r => mira(R[r.id], m).v)) * .016) + .7, konec = false, cekam = false;
+  let uh = Math.atan2(-sever[0], -sever[1]), nak = m.typ === 'sad' ? .42 : .75, dal = Math.max(velikost * (m.typ === 'sad' ? 1.35 : 1.25), m.typ === 'sklenik' ? Math.max(4.2, velikost * 1.6) : Math.max(0, ...plan.rostliny.map(r => mira(R[r.id], m).v)) * .016) + .7, konec = false, cekam = false;
   uh += .5;
   function kresli() { if (cekam || konec) return; cekam = true; requestAnimationFrame(() => { cekam = false; if (konec) return;
     const uzky = Math.max(1, 1.25 / kam.aspect), D = dal * uzky;
@@ -126,6 +160,6 @@ export async function pohled3d(el, m, plan, mesic) {
   c.addEventListener('wheel', e => { e.preventDefault(); priblizit(e.deltaY > 0 ? 1.1 : .9); }, { passive: false });
   c.addEventListener('keydown', e => { const k = { ArrowLeft: () => uh += .15, ArrowRight: () => uh -= .15, ArrowUp: () => nak = Math.min(1.5, nak + .1), ArrowDown: () => nak = Math.max(.12, nak - .1), '+': () => priblizit(.9), '-': () => priblizit(1.1) }[e.key]; if (k) { e.preventDefault(); k(); kresli(); } });
   const vel = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; ren.setSize(w, h); kam.aspect = w / h; kam.updateProjectionMatrix(); kresli(); }); vel.observe(el);
-  rust(mesic);
-  return { rust, priblizit, zrus() { konec = true; vel.disconnect(); ren.dispose(); ren.forceContextLoss?.(); el.replaceChildren(); } };
+  if (navod) rust(6, { ...navod, animace: false }); else rust(mesic);
+  return { rust, sazej: nav => rust(6, nav), priblizit, zrus() { konec = true; vel.disconnect(); ren.dispose(); ren.forceContextLoss?.(); el.replaceChildren(); } };
 }

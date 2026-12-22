@@ -16,3 +16,11 @@ Na web se nahrávají soubory `index.html`, `css`, `js`, `fonts` a `vendor`.
 - `docs/ke-kontrole.md`: údaje, které má projít zahradník
 
 Počasí a hledání obce: [Open-Meteo](https://open-meteo.com/) (bezplatné jen pro nekomerční použití). 3D: three.js (MIT). Písma Alegreya, Alegreya Sans a Caveat (OFL).
+
+## Tvar místa a katastr
+
+Sad a záhon můžou mít libovolný tvar (`js/tvar.js`). Tvar se nakreslí ručně, nebo se u sadu načte podle katastrálního území a čísla parcely z veřejné služby ČÚZK nad daty RÚIAN (`js/katastr.js`, bez klíče). Posílá se jen název území a číslo parcely.
+
+## Návod k sázení
+
+`js/navod.js` z hotového plánu spočítá pořadí, polohu první rostliny a rozestupy. Stejné kroky přehrává pohled shora i 3D.

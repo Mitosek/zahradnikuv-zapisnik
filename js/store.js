@@ -21,6 +21,8 @@ export function platny(s) {
   return !!s && s.verze === 1 && Array.isArray(s.mista) && Array.isArray(s.denik) && s.mista.every(m =>
     m && typeof m.id === 'string' && typeof m.nazev === 'string' && TYPY.includes(m.typ)
     && (m.typ === 'nadoby' ? Array.isArray(m.nadoby) && m.nadoby.length && m.nadoby.every(n => cislo(n.hloubka) && cislo(n.pocet) && (n.tvar === 'truhlik' ? cislo(n.delka) && cislo(n.sirka) : cislo(n.prumer))) : cislo(m.w) && cislo(m.h))
+    && (!m.obrys || (Array.isArray(m.obrys) && m.obrys.length > 2 && [...m.obrys, ...(m.rohy || []), ...(m.diry || []).flat()].every(p => Array.isArray(p) && cislo(p[0]) && cislo(p[1]))))
+    && (!m.severUhel || cislo(m.severUhel))
     && (!m.plan || (Array.isArray(m.plan.rostliny) && cislo(m.plan.rok) && m.plan.rostliny.every(r => typeof r.id === 'string' && [r.x, r.y, r.w, r.h].every(cislo)))));
 }
 // Co se posílá do účtu a do zálohy: bez ukázky a bez údajů o zařízení
