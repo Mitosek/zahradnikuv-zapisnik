@@ -20,7 +20,7 @@ export function mraz(vyska) {
 // Rok, na který se právě plánuje: od října už příští.
 export const sezona = (dnes = new Date()) => dnes.getMonth() >= 9 ? dnes.getFullYear() + 1 : dnes.getFullYear();
 
-function okno(par, rok, s, sklenik, druh, p) {
+export function okno(par, rok, s, sklenik, druh, p) {
   let [a, b] = par.map(x => `${rok}-${x}`);
   const jaro = x => x.slice(5) < '07-15';
   if (druh === 'sklizen') { a = plusDny(a, Math.round(s * 0.7)); if (p.choulostive) b = plusDny(b, -Math.round(s * 0.7)); }

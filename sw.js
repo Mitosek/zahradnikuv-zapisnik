@@ -23,6 +23,7 @@ const SOUBORY = [
   'js/config.js',
   'js/katalog.js',
   'js/katastr.js',
+  'js/nakup.js',
   'js/navod.js',
   'js/obce-data.js',
   'js/obce.js',

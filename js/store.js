@@ -18,9 +18,10 @@ const TYPY = ['zahon', 'vyvyseny', 'sklenik', 'nadoby', 'sad'];
 const cislo = x => typeof x === 'number' && isFinite(x);
 const dobreChodniky = x => !x || (Array.isArray(x) && x.every(c => c && ['svisle', 'vodorovne'].includes(c.smer) && cislo(c.sirka) && (c.od == null || cislo(c.od))));
 const dobryPlan = p => dobreChodniky(p.chodniky) && Array.isArray(p.rostliny) && cislo(p.rok) && p.rostliny.every(r => r && typeof r.id === 'string' && [r.x, r.y, r.w, r.h].every(cislo));
+const dobryNakup = n => !n || [n.mam, n.sazenice].every(x => !x || (typeof x === 'object' && Object.values(x).every(cislo)));
 // Hlídá i zálohu vloženou ručně: špatná data nesmí rozbít celý zápisník.
 export function platny(s) {
-  return !!s && s.verze === 1 && Array.isArray(s.mista) && Array.isArray(s.denik) && s.mista.every(m =>
+  return !!s && s.verze === 1 && dobryNakup(s.nakup) && Array.isArray(s.mista) && Array.isArray(s.denik) && s.mista.every(m =>
     m && typeof m.id === 'string' && typeof m.nazev === 'string' && TYPY.includes(m.typ)
     && (m.typ === 'nadoby' ? Array.isArray(m.nadoby) && m.nadoby.length && m.nadoby.every(n => cislo(n.hloubka) && cislo(n.pocet) && (n.tvar === 'truhlik' ? cislo(n.delka) && cislo(n.sirka) : cislo(n.prumer))) : cislo(m.w) && cislo(m.h))
     && (!m.obrys || (Array.isArray(m.obrys) && m.obrys.length > 2 && [...m.obrys, ...(m.rohy || []), ...(m.diry || []).flat()].every(p => Array.isArray(p) && cislo(p[0]) && cislo(p[1]))))
@@ -28,5 +29,5 @@ export function platny(s) {
     && dobreChodniky(m.chodniky) && (!m.plan || dobryPlan(m.plan)) && (!m.plany || (typeof m.plany === 'object' && Object.entries(m.plany).every(([rok, p]) => p && dobryPlan(p) && p.rok === +rok))));
 }
 // Co se posílá do účtu a do zálohy: bez ukázky a bez údajů o zařízení
-export const obsah = s => ({ verze: 1, mista: s.mista.filter(m => !m.ukazka), aktivni: s.aktivni, denik: s.denik });
+export const obsah = s => ({ verze: 1, mista: s.mista.filter(m => !m.ukazka), aktivni: s.aktivni, denik: s.denik, ...(s.nakup ? { nakup: s.nakup } : {}) });
 export const noveId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);

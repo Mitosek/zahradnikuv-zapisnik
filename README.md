@@ -13,6 +13,7 @@ Na web se nahrávají soubory `index.html`, `css`, `js`, `fonts`, `icons`, `vend
 - `js/planner.js`: rozmístění a kontrola plánu
 - `js/calendar.js`: termíny, postupy, úkoly
 - `js/obce.js`, `js/obce-data.js`: hledání obcí a nadmořská výška bez internetu (RÚIAN © ČÚZK, CC BY 4.0; výšky Terrain Tiles z AWS Open Data: EU-DEM, SRTM)
+- `js/nakup.js`: nákupní seznam semínek a sazenic
 - `js/roky.js`: plány po letech, dědění stromů a trvalek, střídání
 - `js/view3d.js`: 3D pohled
 - `sw.js`, `js/offline.js`: fungování bez internetu a ikona na ploše; nový soubor je potřeba dopsat do seznamu v `sw.js`

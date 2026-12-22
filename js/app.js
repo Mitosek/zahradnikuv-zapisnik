@@ -6,6 +6,7 @@ import { nacti, uloz, platny, obsah, noveId } from './store.js';
 import { obrazek, kresba, MISTA } from './art.js';
 import { predpoved, rada, stupenMrazu } from './weather.js';
 import { najdiObec, jedinaObec } from './obce.js';
+import { nakup, rokyNakupu, klicNakupu, SKUPINY } from './nakup.js';
 import { spustOffline, plocha } from './offline.js';
 import { normuj, zaobli, krizi, delkaStrany, zMapy, obsahObrysu, orez } from './tvar.js';
 import { najdiUzemi, najdiParcelu, cisloParcely } from './katastr.js';
@@ -129,7 +130,7 @@ function sirkaPlanku(m, sirka) {
 }
 
 // ---------- stránky ----------
-const STRANKY = { domu: 'Přehled', planek: 'Plánek', tyden: 'Tento týden', kalendar: 'Kalendář', denik: 'Deník', rostliny: 'Rostliny' };
+const STRANKY = { domu: 'Přehled', nakup: 'Nákup', planek: 'Plánek', tyden: 'Tento týden', kalendar: 'Kalendář', denik: 'Deník', rostliny: 'Rostliny' };
 const stranka = () => { const h = location.hash.slice(1); return h === 'navrh' ? st.rozpracovano ? h : 'domu' : STRANKY[h] ? h : 'domu'; };
 // rozdělaný průvodce, jen když je zrovna otevřený
 const pr = () => stranka() === 'navrh' ? st.rozpracovano : null;
@@ -148,9 +149,10 @@ function vykresli(naZacatek) {
   scena?.zrus(); scena = null; if (naZacatek && $('#zprava button')) $('#zprava').textContent = '';
   const s = stranka(), m = misto(), r = pr(), domu = s === 'domu';
   document.body.classList.toggle('s-pruvodcem', !!r);
-  $('#mista').innerHTML = `<button data-a="domu" aria-current="${domu}">Přehled</button>` + st.mista.map(x => `<button data-a="misto" data-id="${e(x.id)}" aria-current="${!r && !domu && x.id === m?.id}">${e(x.nazev)}</button>`).join('') + `<button class="nove" data-a="nove">+ Přidat místo</button>`;
-  $('#menu').innerHTML = r ? '' : Object.entries(STRANKY).filter(([k]) => domu ? ['domu', 'denik', 'rostliny'].includes(k) : k !== 'domu').map(([k, n]) => `<a href="#${k}" ${k === s ? 'aria-current="page"' : ''}>${innerWidth < 700 && k === 'tyden' ? 'Týden' : n}</a>`).join('');
-  list.innerHTML = r ? pruvodce(r) : (domu ? '' : '<button class="zpet-str" data-a="zpet-stranka"><span aria-hidden="true">‹</span> Zpět</button>') + ( !m && !['rostliny', 'denik', 'domu'].includes(s) ? prazdno() : { domu: strDomu, planek: strPlanek, tyden: strTyden, kalendar: strKalendar, denik: strDenik, rostliny: strRostliny }[s](m));
+  const cela = domu || s === 'nakup'; // stránky pro celou zahradu, ne pro jedno místo
+  $('#mista').innerHTML = `<button data-a="domu" aria-current="${cela}">Přehled</button>` + st.mista.map(x => `<button data-a="misto" data-id="${e(x.id)}" aria-current="${!r && !cela && x.id === m?.id}">${e(x.nazev)}</button>`).join('') + `<button class="nove" data-a="nove">+ Přidat místo</button>`;
+  $('#menu').innerHTML = r ? '' : Object.entries(STRANKY).filter(([k]) => cela ? ['domu', 'nakup', 'denik', 'rostliny'].includes(k) : !['domu', 'nakup'].includes(k)).map(([k, n]) => `<a href="#${k}" ${k === s ? 'aria-current="page"' : ''}>${innerWidth < 700 && k === 'tyden' ? 'Týden' : n}</a>`).join('');
+  list.innerHTML = r ? pruvodce(r) : (domu ? '' : '<button class="zpet-str" data-a="zpet-stranka"><span aria-hidden="true">‹</span> Zpět</button>') + ( !m && !['rostliny', 'denik', 'domu', 'nakup'].includes(s) ? prazdno() : { domu: strDomu, nakup: strNakup, planek: strPlanek, tyden: strTyden, kalendar: strKalendar, denik: strDenik, rostliny: strRostliny }[s](m));
   const rada_ = $('.roky'), zvoleny = rada_?.querySelector('[data-a=rok][aria-pressed=true]'); if (zvoleny) rada_.scrollLeft = zvoleny.offsetLeft - rada_.offsetLeft - (rada_.clientWidth - zvoleny.offsetWidth) / 2;
   if (r?.krok === 1) obnovEditor();
   if (!r && s === 'planek' && m?.plan) kresliPlanek();
@@ -290,13 +292,35 @@ const nahraj = (m, s) => { m.plan = s.plan; m.smer = s.smer; m.chodniky = s.chod
 const kopie = x => JSON.parse(JSON.stringify(x));
 function uprav(f) { const m = misto(); ui.zpet.push(snimek(m)); if (ui.zpet.length > 60) ui.zpet.shift(); ui.vpred = []; const stary = kopie(m.plan); f(m.plan, m); oznac(stary, m.plan); zmena(); kresliPlanek(); }
 
+// Nákup pro celou zahradu. U každé položky se pamatuje, na kolik kusů už je koupeno.
+function nakupTed() {
+  const dnes = iso(new Date()), volby = st.nakup?.sazenice, mam = st.nakup?.mam || {}, roky = rokyNakupu(st.mista, dnes), vse = new Map(roky.map(r => [r, nakup(st.mista, r, volby, dnes)]));
+  const rok = vse.has(ui.nakupRok) ? ui.nakupRok : roky.find(r => vse.get(r).polozky.length) ?? roky.at(-1), n = vse.get(rok) || { polozky: [], prosle: [] };
+  return { roky, rok, prosle: n.prosle, polozky: n.polozky.map(x => { const k = klicNakupu(rok, x), ma = mam[k]; return { ...x, k, ma, hotovo: ma != null && ma >= x.kup }; }) };
+}
+const stavNakupu = n => { const z = n.polozky.filter(x => !x.hotovo); return !z.length ? 'Všechno máš nakoupené.' : `Zbývá koupit ${mn(z.length, 'položku', 'položky', 'položek')}. Nejdřív: ${male(R[z[0].id].n)}, ${kdyKoupit(z[0])}.`; };
+const velke = s => s[0].toUpperCase() + s.slice(1);
+const kdyKoupit = x => x.od <= iso(new Date()) ? 'potřebuješ už teď' : `do ${datum(x.od)}${x.od.slice(0, 4) === iso(new Date()).slice(0, 4) ? '' : ' ' + x.od.slice(0, 4)}`;
+const kolikKoupit = x => x.typ !== 'semena' ? `${c(x.kup)} ks` : x.kup ? `asi ${mn(x.kup, 'semínko', 'semínka', 'semínek')}` : 'malý sáček';
+function textNakupu() {
+  const n = nakupTed(), z = n.polozky.filter(x => !x.hotovo); if (!z.length) return '';
+  return `Nákupní seznam na zahradu ${n.rok}\n` + Object.entries(SKUPINY).map(([t, nazev]) => { const p = z.filter(x => x.typ === t); return p.length ? `\n${nazev}\n${p.map(x => `- ${R[x.id].n}: ${kolikKoupit(x)}, ${kdyKoupit(x)}`).join('\n')}\n` : ''; }).join('');
+}
+function strNakup() {
+  const n = nakupTed(), vic = st.mista.filter(m => !m.ukazka).length > 1;
+  const radek = x => { const id = e('n-' + x.k); return `<li class="ukol ${x.hotovo ? 'hot' : ''}"><input type="checkbox" id="${id}" data-nakup="${e(x.k)}" data-kup="${x.kup}" ${x.hotovo ? 'checked' : ''}>${obrazek(x.id)}<div><label for="${id}"><b>${e(R[x.id].n)}</b>, ${kolikKoupit(x)}</label><span class="male">${velke(kdyKoupit(x))}${x.typ === 'semena' && x.ks ? `, na ${mn(x.ks, 'rostlinu', 'rostliny', 'rostlin')}` : ''}${x.navic && !x.ks ? ', na místo, které se uvolní' : ''}${vic ? `. ${e(x.kde.join(', '))}` : ''}</span>${x.ma != null && !x.hotovo ? `<span class="male mam"> Koupeno je na ${c(x.ma)}, plán se mezitím zvětšil.</span>` : ''}${x.volba ? ` <button class="tise" data-a="nakup-volba" data-k="${n.rok}:${x.id}">${x.typ === 'semena' ? 'koupím sazenice' : 'vypěstuju ze semínek'}</button>` : ''}</div></li>`; };
+  const hlava = `<div class="radek mezi"><div><h2>Nákupní seznam</h2>${n.polozky.length ? `<p id="nakup-stav" role="status">${stavNakupu(n)}</p>` : ''}</div>${n.polozky.length ? '<button data-a="nakup-poslat">Poslat nebo zkopírovat</button>' : ''}</div>${n.roky.length > 1 ? `<div class="stitky" role="group" aria-label="Rok">${n.roky.map(r => `<button data-a="nakup-rok" data-v="${r}" aria-pressed="${r === n.rok}">${r}</button>`).join('')}</div>` : ''}`;
+  const utekl = n.prosle.length ? `<p class="pozn">Na tohle už je v roce ${n.rok} pozdě: ${n.prosle.map(id => e(male(R[id].n))).join(', ')}.</p>` : '';
+  if (!n.polozky.length) return `${hlava}<p>${n.roky.length ? `Pro rok ${n.rok} není co kupovat.` : 'Seznam se složí sám, až budeš mít první plán záhonu, skleníku nebo sadu.'}</p>${utekl}${n.roky.length ? '' : '<div><button class="hlavni" data-a="nove">Přidat místo</button></div>'}`;
+  return `${hlava}${Object.entries(SKUPINY).map(([t, nazev]) => { const p = n.polozky.filter(x => x.typ === t); return p.length ? `<div><h3>${nazev}</h3><ul>${p.map(radek).join('')}</ul></div>` : ''; }).join('')}${utekl}<p class="male">U semínek je započítaná rezerva, protože všechna nevyklíčí. Je to odhad, počet v sáčku najdeš na obalu.</p>`;
+}
 function strTyden(m) {
   const t = tyden(m), dnes = iso(new Date()), radek = (u, po) => ukolRadek(u, m, po);
   const potom = t.dalsi.length ? `<div><h3>Co přijde potom</h3><ul>${t.dalsi.map(u => `<li class="ukol bez">${obrazek(u.id)}<div><b>${DRUHY[u.typ]}</b><br>${e(R[u.id].n)}, od ${datum(u.od)}</div></li>`).join('')}</ul></div>` : '';
   return `${pruhUkazky(m)}<div><h2>${rokyMista(m)[0] > zIso(dnes).getFullYear() && !t.jednou.length ? 'Zahrada odpočívá' : 'Co udělat tento týden'}</h2><p class="male">${e(m.nazev)}, ${rozmezi(dnes, t.konec)}</p></div>
 <div class="dva"><div>
 ${t.zmeskane.length ? `<div><h3>Tohle už mělo být hotové</h3><ul>${t.zmeskane.map(u => radek(u, 1)).join('')}</ul></div>` : ''}
-${t.jednou.length ? `<ul>${t.jednou.map(u => radek(u)).join('')}</ul>` : `<p>Tento týden není potřeba nic sít, sázet ani sklízet.${rokyMista(m)[0] > zIso(dnes).getFullYear() ? ' Je čas objednat semínka a promyslet plán.' : ''}</p>${potom}`}
+${t.jednou.length ? `<ul>${t.jednou.map(u => radek(u)).join('')}</ul>` : `<p>Tento týden není potřeba nic sít, sázet ani sklízet.${rokyMista(m)[0] > zIso(dnes).getFullYear() ? ' Je čas promyslet plán a <a href="#nakup">nakoupit semínka</a>.' : ''}</p>${potom}`}
 ${t.pece.length ? `<div><h3>Průběžná péče</h3><ul>${t.pece.map(u => `<li class="ukol bez">${obrazek(u.id)}<p>${e(u.text)}</p></li>`).join('')}</ul></div>` : ''}
 </div><aside><div id="pocasi"></div>
 ${t.jednou.length ? potom : ''}</aside></div>`;
@@ -531,7 +555,7 @@ function oknoUctu() {
 function potvrd(nadpis, text, tlac, f) { otevri(`${hlavicka(nadpis)}<p>${text}</p><div class="radek"><button class="hlavni" data-a="ano">${tlac}</button><button data-a="zavri">Nechat být</button></div>`); ui.ano = f; }
 
 // ---------- účet ----------
-const prevezmi = d => { st = { ...st, mista: d.mista, denik: d.denik, aktivni: d.aktivni, verze: 1, neulozeno: false }; if (!st.mista.length) { st.mista = [ukazka()]; } st.mista.forEach(priprav); zapomen(); ui.roky = false; };
+const prevezmi = d => { st = { ...st, mista: d.mista, denik: d.denik, nakup: d.nakup, aktivni: d.aktivni, verze: 1, neulozeno: false }; if (!st.mista.length) { st.mista = [ukazka()]; } st.mista.forEach(priprav); zapomen(); ui.roky = false; };
 const priprav = m => { for (const p of vsechnyPlany(m)) p.rostliny = p.rostliny.filter(r => R[r.id]); novyDen(preved(m)); };
 let syncBezi = false;
 async function synchronizuj(potichu, silou) {
@@ -623,6 +647,13 @@ const AKCE = {
   posun(d) { posunVybranou(+(d.x || 0), +(d.y || 0)); $(`[data-a=posun]${d.x ? `[data-x="${d.x}"]` : `[data-y="${d.y}"]`}`)?.focus(); },
   otocit() { uprav(p => { const r = p.rostliny[ui.vybrana]; [r.w, r.h] = [r.h, r.w]; }); },
   stred() { scena?.stred(); },
+  'nakup-rok'(d) { ui.nakupRok = +d.v; vykresli(); $(`[data-a=nakup-rok][data-v="${d.v}"]`)?.focus({ preventScroll: true }); },
+  'nakup-volba'(d) { const v = ((st.nakup ||= {}).sazenice ||= {}); if (v[d.k]) delete v[d.k]; else v[d.k] = 1; zmena(); vykresli(); $(`[data-a=nakup-volba][data-k="${d.k}"]`)?.focus({ preventScroll: true }); },
+  async 'nakup-poslat'() {
+    const text = textNakupu(); if (!text) return zprava('Všechno už máš, není co posílat.');
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: 'Nákupní seznam', text }); return; } catch (x) { if (x.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text); zprava('Seznam je zkopírovaný, můžeš ho vložit do zprávy.'); } catch { otevri(`${hlavicka('Nákupní seznam')}<textarea readonly rows="12" aria-label="Text seznamu">${e(text)}</textarea>`); $('#okno textarea').select(); }
+  },
   'na-plochu': () => plocha.pridej(),
   'plocha-ne'() { plocha.odmitni(); },
   vzdal(d, b) { ui.vzdal = !ui.vzdal; b.setAttribute('aria-pressed', ui.vzdal); if (ui.tri) scena?.vzdal(ui.vzdal); else kresliPlanek(); },
@@ -765,6 +796,7 @@ document.addEventListener('change', ev => {
     });
   }
   else if (t.id === 'r-rok') { const m = misto(), i = ui.vybrana, u = m.plan.rostliny[i].u, kde = vsechnyPlany(m).filter(p => p.rostliny.some(r => r.u === u)), max = Math.min(...kde.map(p => p.rok)), rok = Math.min(max, Math.max(1950, Math.round(+t.value) || max)); uprav(() => { for (const p of kde) for (const r of p.rostliny) if (r.u === u) r.rok = rok; }); }
+  else if (t.dataset.nakup) { const v = ((st.nakup ||= {}).mam ||= {}); if (t.checked) v[t.dataset.nakup] = +t.dataset.kup; else delete v[t.dataset.nakup]; const r = t.closest('.ukol'); r.classList.toggle('hot', t.checked); r.querySelector('.mam')?.remove(); zmena(); $('#nakup-stav').textContent = stavNakupu(nakupTed()); }
   else if (t.dataset.ukol) { const m = st.mista.find(x => x.id === t.dataset.misto); (m.hotovo ||= {}); if (t.checked) m.hotovo[t.dataset.ukol] = iso(new Date()); else delete m.hotovo[t.dataset.ukol]; t.closest('.ukol').classList.toggle('hot', t.checked); zmena(); }
   else if (t.dataset.pole && st.rozpracovano) {
     const m = st.rozpracovano.misto, k = t.dataset.pole;
