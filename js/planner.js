@@ -528,6 +528,17 @@ export function kontrola(m, plan, iDobre = false) {
 }
 
 // první volné místo pro ručně přidanou rostlinu
+// Vzdálenosti od kmene ke kmeni mezi sousedy: dvojice, mezi kterými nestojí nic dalšího.
+// Bez vybrané rostliny jen stromy, s vybranou i keře kolem ní.
+export function rozestupy(rostliny, jen = null) {
+  const B = rostliny.flatMap((r, i) => R[r.id].kat === 'strom' || jen != null && R[r.id].kat === 'ker' ? [{ i, x: r.x, y: r.y }] : []), out = [];
+  for (let a = 0; a < B.length; a++) for (let b = a + 1; b < B.length; b++) {
+    const p = B[a], q = B[b]; if (jen != null && p.i !== jen && q.i !== jen) continue;
+    const d = Math.hypot(p.x - q.x, p.y - q.y), sx = (p.x + q.x) / 2, sy = (p.y + q.y) / 2; if (d < 1) continue;
+    if (!B.some(c => c !== p && c !== q && Math.hypot(c.x - sx, c.y - sy) <= d / 2 + 1)) out.push({ i: p.i, j: q.i, x1: p.x, y1: p.y, x2: q.x, y2: q.y, d });
+  }
+  return out.sort((a, b) => a.d - b.d);
+}
 export function volneMisto(m, plan, id) {
   const p = R[id], { zony, obrys } = plochy(m);
   const uvn = (x, y, w, h) => !obrys || useky(obrys, y - h / 2, y + h / 2, x - w / 2, x + w / 2).some(([a, b]) => b - a >= w - 0.1);

@@ -51,3 +51,9 @@ test('strom: první roky bez sklizně, vysazený už se nesází a řeže se', (
   assert.ok(typy(s(2017)).includes('sklizen')); assert.equal(terminy('jablon', s(), 2027).prvni, 2030);
   for (const p of ROSTLINY.filter(p => p.druh === 'strom' && p.rez)) assert.ok(postup(p.id, sad(), 2027, '2026-12-22').some(k => k[0] === 'Řez'), p.id);
 });
+test('vzdálenosti: jen sousední stromy, od kmene ke kmeni', async () => {
+  const { rozestupy } = await import('../js/planner.js'), s = (x, y, id = 'jablon') => ({ id, x, y, w: 300, h: 300 });
+  const mriz = [0, 350, 700].flatMap(x => [0, 400].map(y => s(x, y))), d = rozestupy(mriz);
+  assert.equal(d.length, 7); assert.deepEqual([...new Set(d.map(k => k.d))], [350, 400]);
+  assert.equal(rozestupy(mriz, 2).length, 3); assert.equal(rozestupy([...mriz, s(100, 0, 'rybiz')]).length, 7); assert.equal(rozestupy([s(0, 0), s(200, 0, 'rybiz')], 1)[0].d, 200);
+});

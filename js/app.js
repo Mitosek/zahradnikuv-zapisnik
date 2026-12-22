@@ -1,6 +1,6 @@
 import { planRoku, rokyMista, pohledRoku, historie, srovnej, oznac, prepni, pridejPrazdny, pridejStejny, pridejVystridany, smazRok, preved, novyDen, zdroj, jednolete, zalozeno } from './roky.js';
 import { ROSTLINY, R, ZDROJE, CELEDI, doSadu, male } from './plants.js';
-import { CILE, TYPY, plochy, navrhy, kontrola, pocty, chodniky, vhodnost, volneMisto, objem, mira } from './planner.js';
+import { CILE, TYPY, plochy, navrhy, kontrola, pocty, chodniky, rozestupy, vhodnost, volneMisto, objem, mira } from './planner.js';
 import { iso, zIso, datum, rozmezi, MESICE, posun, mraz, sezona, terminy, postup, ukoly, tyden, vOhrozeni, zacatek, DRUHY, vsechnyPlany } from './calendar.js';
 import { nacti, uloz, platny, obsah, noveId } from './store.js';
 import { obrazek, kresba, MISTA } from './art.js';
@@ -17,7 +17,7 @@ const c = x => String(Math.round(x * 10) / 10).replace('.', ',');
 const mn = (n, a, b, d) => `${c(n)} ${n === 1 ? a : n > 1 && n < 5 && Number.isInteger(n) ? b : Number.isInteger(n) ? d : b}`;
 const ucet = ucty(UCTY);
 let st = nacti();
-const ui = { filtr: 'vse', hledat: '', vybrana: null, druh: null, tri: false, mesic: 6, zvetseni: 1, navrhy: null, obce: null, navod: null, roh: null, strana: null, zpet: [], vpred: [] };
+const ui = { filtr: 'vse', hledat: '', vybrana: null, druh: null, tri: false, mesic: 6, zvetseni: 1, navrhy: null, obce: null, navod: null, vzdal: true, mer: 1, roh: null, strana: null, zpet: [], vpred: [] };
 let scena = null;
 
 // ---------- stav ----------
@@ -46,10 +46,24 @@ const plan = n => ({ nazev: n.nazev, cil: n.cil, rok: n.rok, rostliny: n.rostlin
 // ---------- kreslení plánku ----------
 const kratce = id => R[id].n.replace(/ \(.*\)$/, '').replace(/ (tyčkové|keříčkové|hlávkové|hlávkový|keříčkový|sazečka|rané|kořenová|naťová|kanadská|salátová|červený|kanadská|královský)$/, '');
 const HLINA = '#7a5236';
+// čáry s metry mezi kmeny; popisek, který by se překrýval, se vynechá a objeví se po zvětšení nebo klepnutí na strom
+const metry = d => String((d / 100).toFixed(1)).replace('.', ',').replace(/,0$/, '');
+function vzdalenosti(rostliny, jen, mer, obs = []) {
+  const f = (jen != null ? 13 : 11.5) / mer, h = f * 1.15, zabrano = (jen != null ? [] : obs).map(o => [o[0], o[1], o[2], f * 1.2]); let cary = '', popisky = '';
+  for (const k of rozestupy(rostliny, jen)) {
+    const t = metry(k.d) + (jen != null ? ' m' : ''), w = t.length * f * .5 + f * .35;
+    const kde = [.5, .4, .6, .3, .7].map(q => [k.x1 + (k.x2 - k.x1) * q - w / 2, k.y1 + (k.y2 - k.y1) * q - h / 2]).find(([x, y]) => !zabrano.some(o => x < o[0] + o[2] && x + w > o[0] && y < o[1] + o[3] && y + h > o[1]));
+    if (!kde && jen == null) continue;
+    cary += `<path d="M${k.x1} ${k.y1}L${k.x2} ${k.y2}" stroke="#1c2a20" stroke-width="${1.5 / mer}" stroke-dasharray="${4 / mer} ${3 / mer}"/>`;
+    if (!kde) continue; zabrano.push([...kde, w, h]);
+    popisky += `<rect x="${kde[0]}" y="${kde[1]}" width="${w}" height="${h}" rx="${f * .25}" fill="#fffdf3" opacity=".93"/><text x="${kde[0] + w / 2}" y="${kde[1] + h * .83}" font-size="${f}" text-anchor="middle" class="metry">${t}</text>`;
+  }
+  return cary + popisky;
+}
 function planek(m, p, { velikost = null, vyber = false, stitky = true, navod = null } = {}) {
   const { W, H, zony, obrys, cesty = [] } = plochy(m), ok = Math.max(16, Math.max(W, H) * .045), nad = m.typ === 'nadoby';
   const vb = [-ok * 1.6, -ok * 1.6, W + ok * 3.2, H + ok * (nad ? 1.6 : 3.4) + (nad ? 46 : 0)], mer = velikost ? velikost / vb[2] : 1, pis = velikost ? Math.min((velikost < 480 ? 13 : 16) / mer, Math.max(W, H) * .075) : Math.max(W, H) * .036;
-  let s = '';
+  let s = ''; const obs = [];
   if (obrys && m.typ === 'sad') s += `<path d="${cesta(obrys)}" fill="#a9c97f"/><path d="${cesta(m.obrys)}" fill="none" stroke="#6f8f4c" stroke-width="${ok * .15}"/>${(m.diry || []).map(d => `<path d="${cesta(d)}" fill="#b9b4a6"/>`).join('')}`;
   else if (obrys) s += `<path d="${cesta(obrys)}" fill="#d9c9a3"/>` + zony.map(z => `<path d="${cesta(orez(obrys, z))}" fill="${HLINA}"/>`).join('');
   else if (m.typ === 'sad') s += `<rect width="${W}" height="${H}" fill="#a9c97f" stroke="#6f8f4c" stroke-width="${ok * .15}"/>`;
@@ -78,7 +92,6 @@ ${Array.from({ length: n }, (_, k) => { const o = (k + .5) / n - .5; return `<sv
       return t.map((x, i) => `<text x="${z.x + z.w / 2}" y="${z.y + z.h + f * (i + 1.05)}" font-size="${f}" text-anchor="middle" pointer-events="none">${e(x)}</text>`).join('');
     }).join('');
     else if (stitky) {
-      const obs = [];
       p.rostliny.forEach(r => {
         if (!r.popis || obs.some(o => o[3] === r.id && Math.hypot(o[4] - r.x, o[5] - r.y) < pis * 13)) return; const t = kratce(r.id), w = t.length * pis * .43 + pis * .5, h = pis * 1.05;
         let x = Math.min(Math.max(r.x - w / 2, -ok), W + ok - w), y = r.y + Math.min(r.h, r.w * 2) / 2 - h * .75;
@@ -87,6 +100,7 @@ ${Array.from({ length: n }, (_, k) => { const o = (k + .5) / n - .5; return `<sv
         obs.push([x, y, w, r.id, r.x, r.y]); s += `<g pointer-events="none"><rect class="stit" x="${x}" y="${y}" width="${w}" height="${h}" rx="${pis * .16}"/><text x="${x + w / 2}" y="${y + h * .78}" font-size="${pis}" text-anchor="middle">${e(t)}</text></g>`;
       });
     }
+    if (vyber && m.typ === 'sad') { ui.mer = mer; s += `<g id="vzdal" pointer-events="none">${ui.vzdal ? vzdalenosti(p.rostliny, ui.vybrana, mer, obs) : ''}</g>`; }
   }
   const [sx, sy, su] = { nahore: [W / 2, -ok * .85, 0], dole: [W / 2, H + ok * .95, 180], vlevo: [-ok * .9, H / 2, -90], vpravo: [W + ok * .9, H / 2, 90] }[m.sever] || [W / 2, -ok * .85, 0];
   s += `<g transform="translate(${sx} ${sy})"><path d="M0 ${-ok * .5}L${ok * .3} ${ok * .35}L0 ${ok * .12}L${-ok * .3} ${ok * .35}Z" fill="#1c2a20" transform="rotate(${su + (m.severUhel || 0)})"/><text x="${ok * .55}" y="${pis * .3}" font-size="${pis * 1.05}">sever</text></g>`;
@@ -172,7 +186,7 @@ ${ui.navod ? '' : listaRoku(m)}
 ${ui.navod ? navodPlatno() : ui.tri ? `<div class="platno tri" id="tri"><p style="padding:20px">Připravuju prostorový pohled…</p></div><div class="cas"><label for="mesic">Jak to bude vypadat: <b id="mesic-n">${MESICE[ui.mesic]}</b></label><input type="range" id="mesic" min="2" max="10" value="${ui.mesic}"></div><p class="male">Tažením otáčíš, dvěma prsty nebo kolečkem přibližuješ. Slunce svítí z jihu.</p>${sazet}`
     : `<div class="platno" id="platno" tabindex="0" aria-label="Plánek. Vybranou rostlinu posuneš šipkami."></div>
 <div class="radek" style="margin-top:12px">${sazet}<button data-a="zpet" ${ui.zpet.length ? '' : 'disabled'}>Vrátit změnu</button><button data-a="vpred" ${ui.vpred.length ? '' : 'disabled'}>Znovu</button><button data-a="pridat">Přidat rostlinu</button><button data-a="odebrat-vse" id="vse">Odebrat všechno</button><span class="dvojice"><button data-a="zoom" data-k="1.35" aria-label="Zvětšit plánek">+</button><button data-a="zoom" data-k="0.74" aria-label="Zmenšit plánek">−</button></span><button class="tise" data-a="planovat">Navrhnout znovu</button></div>
-${m.typ === 'nadoby' ? '' : `<div class="radek smer"><span>${m.typ === 'sad' ? 'Řady' : 'Pěšinky a řádky'}:</span>${smery(m, 'smer')}</div><div id="chodniky">${chodnikyHtml(m)}</div>`}`}
+${m.typ === 'nadoby' ? '' : `<div class="radek smer"><span>${m.typ === 'sad' ? 'Řady' : 'Pěšinky a řádky'}:</span>${smery(m, 'smer')}</div>${m.typ === 'sad' && m.plan.rostliny.filter(r => R[r.id].kat === 'strom').length > 1 ? `<div class="radek smer"><button data-a="vzdal" aria-pressed="${ui.vzdal}">Vzdálenosti mezi stromy</button><span class="male">V metrech od kmene ke kmeni. Klepni na strom a uvidíš jen jeho.</span></div>` : ''}<div id="chodniky">${chodnikyHtml(m)}</div>`}`}
 </div><aside class="bok" id="bok"></aside><div id="pod"></div></div>
 <details ${ui.navod ? 'hidden' : ''}><summary>Další možnosti</summary><div class="radek">${rokyMista(m).length > 1 ? `<button data-a="smazat-rok">Smazat rok ${m.plan.rok}</button>` : ''}<button data-a="smazat-misto">Smazat celé místo</button></div></details>`;
 }
@@ -235,8 +249,9 @@ const roz = (p, m) => { const x = mira(p, m); return x.r >= 200 || x.b >= 200 ? 
 function bok(m) {
   const p = m.plan, r = ui.tri ? null : p.rostliny[ui.vybrana], K = krokPosunu(m), druhu = r ? p.rostliny.filter(x => x.id === r.id).length : 0;
   if (!p.rostliny.length) return '';
+  const blizko = r && m.typ === 'sad' && R[r.id].kat !== 'bylina' ? rozestupy(p.rostliny, ui.vybrana) : [];
   const var_ = kontrola(m, p);
-  const zadost = r ? `<div class="karticka"><div class="radek" style="flex-wrap:nowrap">${obrazek(r.id)}<div><h3>${e(R[r.id].n)}</h3><p class="male">${R[r.id].per > 1 ? `kousek řádku, ${R[r.id].per} ks` : `potřebuje ${roz(R[r.id], m)}`}</p></div></div>
+  const zadost = r ? `<div class="karticka"><div class="radek" style="flex-wrap:nowrap">${obrazek(r.id)}<div><h3>${e(R[r.id].n)}</h3><p class="male">${R[r.id].per > 1 ? `kousek řádku, ${R[r.id].per} ks` : `potřebuje ${roz(R[r.id], m)}`}</p></div></div>${blizko.length ? `<p class="male" style="margin-top:8px">Od kmene ke kmeni: ${blizko.slice(0, 6).map(k => `${e(male(kratce(p.rostliny[k.i === ui.vybrana ? k.j : k.i].id)))} ${metry(k.d)} m`).join(', ')}</p>` : ''}
 <div class="radek" style="margin-top:12px;align-items:flex-end"><div class="krizek" role="group" aria-label="Posunout o ${K} cm"><span></span><button data-a="posun" data-y="${-K}" aria-label="Nahoru">↑</button><span></span><button data-a="posun" data-x="${-K}" aria-label="Doleva">←</button><button data-a="posun" data-y="${K}" aria-label="Dolů">↓</button><button data-a="posun" data-x="${K}" aria-label="Doprava">→</button></div>
 <div style="display:grid;gap:6px"><button data-a="detail" data-id="${r.id}">Jak ji pěstovat</button>${m.typ !== 'nadoby' && r.w !== r.h ? '<button data-a="otocit">Otočit</button>' : ''}<button data-a="odebrat">Odebrat</button>${druhu > 1 ? `<button data-a="odebrat-druh" data-id="${r.id}">Odebrat celý druh</button>` : ''}</div></div>${R[r.id].trvalka ? `<div class="pole" style="margin-top:12px"><label for="r-rok">Rok výsadby</label><input type="number" inputmode="numeric" id="r-rok" min="1950" max="${p.rok}" value="${r.rok ?? p.rok}"><span class="male">Co už tu rostlo dřív, při novém návrhu zůstane na místě.</span></div>` : ''}</div>` : ui.tri ? '' : `<p class="male">Klepni na rostlinu, nebo ji rovnou přetáhni jinam.</p>`;
   return zadost + (var_.length ? `<div><h3>Na co si dát pozor</h3><ul class="varovani">${var_.slice(0, 8).map(v => `<li class="v${v.vaha}">${e(v.text)}</li>`).join('')}</ul>${var_.length > 8 ? `<p class="male">A ještě ${var_.length - 8} dalších.</p>` : ''}</div>` : `<p class="pozn dobre">Všechno sedí: rozestupy, světlo i sousedé.</p>`);
@@ -574,6 +589,7 @@ const AKCE = {
   druh(d) { ui.druh = ui.druh === d.id ? null : d.id; ui.vybrana = null; kresliPlanek(); $(`[data-a=druh][data-id=${d.id}]`)?.focus(); },
   posun(d) { posunVybranou(+(d.x || 0), +(d.y || 0)); $(`[data-a=posun]${d.x ? `[data-x="${d.x}"]` : `[data-y="${d.y}"]`}`)?.focus(); },
   otocit() { uprav(p => { const r = p.rostliny[ui.vybrana]; [r.w, r.h] = [r.h, r.w]; }); },
+  vzdal(d, b) { ui.vzdal = !ui.vzdal; b.setAttribute('aria-pressed', ui.vzdal); kresliPlanek(); },
   smer(d) { if ((misto().smer || '') === d.v) return; preskladej(() => { misto().smer = d.v; }, 'Rostliny jsou přeskládané.', 'Směr je změněný.'); $(`[data-a=smer][data-v="${d.v}"]`)?.focus({ preventScroll: true }); },
   chodnik(d) {
     if ((pr()?.misto || misto()).chodniky?.filter(q => q.smer === d.v).length >= 5) return zprava('Víc než pět chodníků jedním směrem už přidat nejde.');
@@ -747,6 +763,7 @@ document.addEventListener('pointermove', ev => {
   if (!tah.hnul) { tah.hnul = true; tah.g.classList.add('tahne'); while (tah.g.nextSibling) tah.g.parentNode.insertBefore(tah.g.nextSibling, tah.g); } // samotný prvek se nesmí přesunout, dotyk by se přerušil
   const p = tah.bod(ev), { W, H } = plochy(misto()), K = misto().typ === 'sad' ? 10 : 2.5; tah.x = Math.min(W, Math.max(0, Math.round((p.x + tah.dx) / K) * K)); tah.y = Math.min(H, Math.max(0, Math.round((p.y + tah.dy) / K) * K));
   tah.g.setAttribute('transform', `translate(${tah.x} ${tah.y})`);
+  const vz = ui.vzdal && $('#vzdal'), rs = misto().plan.rostliny; if (vz) { vz.parentNode.append(vz); vz.innerHTML = vzdalenosti(rs.map((r, i) => i === tah.i ? { ...r, x: tah.x, y: tah.y } : r), tah.i, ui.mer); }
 });
 document.addEventListener('pointerup', ev => {
   if (!tah || ev.pointerId !== tah.id) return; const t = tah; tah = null; ui.druh = null;
