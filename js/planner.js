@@ -528,6 +528,7 @@ export function kontrola(m, plan, iDobre = false) {
 }
 
 // první volné místo pro ručně přidanou rostlinu
+export const metry = d => String((d / 100).toFixed(1)).replace('.', ',').replace(/,0$/, '');
 // Vzdálenosti od kmene ke kmeni mezi sousedy: dvojice, mezi kterými nestojí nic dalšího.
 // Bez vybrané rostliny jen stromy, s vybranou i keře kolem ní.
 export function rozestupy(rostliny, jen = null) {

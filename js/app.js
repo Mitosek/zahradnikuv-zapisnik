@@ -1,6 +1,6 @@
 import { planRoku, rokyMista, pohledRoku, historie, srovnej, oznac, prepni, pridejPrazdny, pridejStejny, pridejVystridany, smazRok, preved, novyDen, zdroj, jednolete, zalozeno } from './roky.js';
 import { ROSTLINY, R, ZDROJE, CELEDI, doSadu, male } from './plants.js';
-import { CILE, TYPY, plochy, navrhy, kontrola, pocty, chodniky, rozestupy, vhodnost, volneMisto, objem, mira } from './planner.js';
+import { CILE, TYPY, plochy, navrhy, kontrola, pocty, chodniky, rozestupy, metry, vhodnost, volneMisto, objem, mira } from './planner.js';
 import { iso, zIso, datum, rozmezi, MESICE, posun, mraz, sezona, terminy, postup, ukoly, tyden, vOhrozeni, zacatek, DRUHY, vsechnyPlany } from './calendar.js';
 import { nacti, uloz, platny, obsah, noveId } from './store.js';
 import { obrazek, kresba, MISTA } from './art.js';
@@ -47,7 +47,6 @@ const plan = n => ({ nazev: n.nazev, cil: n.cil, rok: n.rok, rostliny: n.rostlin
 const kratce = id => R[id].n.replace(/ \(.*\)$/, '').replace(/ (tyčkové|keříčkové|hlávkové|hlávkový|keříčkový|sazečka|rané|kořenová|naťová|kanadská|salátová|červený|kanadská|královský)$/, '');
 const HLINA = '#7a5236';
 // čáry s metry mezi kmeny; popisek, který by se překrýval, se vynechá a objeví se po zvětšení nebo klepnutí na strom
-const metry = d => String((d / 100).toFixed(1)).replace('.', ',').replace(/,0$/, '');
 function vzdalenosti(rostliny, jen, mer, obs = []) {
   const f = (jen != null ? 13 : 11.5) / mer, h = f * 1.15, zabrano = (jen != null ? [] : obs).map(o => [o[0], o[1], o[2], f * 1.2]); let cary = '', popisky = '';
   for (const k of rozestupy(rostliny, jen)) {
@@ -183,13 +182,14 @@ function strPlanek(m) {
 <div class="prepinac" role="group" aria-label="Pohled"><button data-a="pohled" data-v="2" aria-pressed="${!ui.tri}">Shora</button><button data-a="pohled" data-v="3" aria-pressed="${ui.tri}">Ve 3D</button></div></div>
 ${ui.navod ? '' : listaRoku(m)}
 <div class="stul"><div>
-${ui.navod ? navodPlatno() : ui.tri ? `<div class="platno tri" id="tri"><p style="padding:20px">Připravuju prostorový pohled…</p></div><div class="cas"><label for="mesic">Jak to bude vypadat: <b id="mesic-n">${MESICE[ui.mesic]}</b></label><input type="range" id="mesic" min="2" max="10" value="${ui.mesic}"></div><p class="male">Tažením otáčíš, dvěma prsty nebo kolečkem přibližuješ. Slunce svítí z jihu.</p>${sazet}`
+${ui.navod ? navodPlatno() : ui.tri ? `<div class="platno tri" id="tri"><p style="padding:20px">Připravuju prostorový pohled…</p></div><div class="cas"><label for="mesic">Jak to bude vypadat: <b id="mesic-n">${MESICE[ui.mesic]}</b></label><input type="range" id="mesic" min="2" max="10" value="${ui.mesic}"></div><p class="male">Tažením otáčíš, dvěma prsty nebo kolečkem přibližuješ. Slunce svítí z jihu.</p>${vzdalTlac(m)}${sazet}`
     : `<div class="platno" id="platno" tabindex="0" aria-label="Plánek. Vybranou rostlinu posuneš šipkami."></div>
 <div class="radek" style="margin-top:12px">${sazet}<button data-a="zpet" ${ui.zpet.length ? '' : 'disabled'}>Vrátit změnu</button><button data-a="vpred" ${ui.vpred.length ? '' : 'disabled'}>Znovu</button><button data-a="pridat">Přidat rostlinu</button><button data-a="odebrat-vse" id="vse">Odebrat všechno</button><span class="dvojice"><button data-a="zoom" data-k="1.35" aria-label="Zvětšit plánek">+</button><button data-a="zoom" data-k="0.74" aria-label="Zmenšit plánek">−</button></span><button class="tise" data-a="planovat">Navrhnout znovu</button></div>
-${m.typ === 'nadoby' ? '' : `<div class="radek smer"><span>${m.typ === 'sad' ? 'Řady' : 'Pěšinky a řádky'}:</span>${smery(m, 'smer')}</div>${m.typ === 'sad' && m.plan.rostliny.filter(r => R[r.id].kat === 'strom').length > 1 ? `<div class="radek smer"><button data-a="vzdal" aria-pressed="${ui.vzdal}">Vzdálenosti mezi stromy</button><span class="male">V metrech od kmene ke kmeni. Klepni na strom a uvidíš jen jeho.</span></div>` : ''}<div id="chodniky">${chodnikyHtml(m)}</div>`}`}
+${m.typ === 'nadoby' ? '' : `<div class="radek smer"><span>${m.typ === 'sad' ? 'Řady' : 'Pěšinky a řádky'}:</span>${smery(m, 'smer')}</div>${vzdalTlac(m)}<div id="chodniky">${chodnikyHtml(m)}</div>`}`}
 </div><aside class="bok" id="bok"></aside><div id="pod"></div></div>
 <details ${ui.navod ? 'hidden' : ''}><summary>Další možnosti</summary><div class="radek">${rokyMista(m).length > 1 ? `<button data-a="smazat-rok">Smazat rok ${m.plan.rok}</button>` : ''}<button data-a="smazat-misto">Smazat celé místo</button></div></details>`;
 }
+const vzdalTlac = m => m.typ === 'sad' && m.plan.rostliny.filter(r => R[r.id].kat === 'strom').length > 1 ? `<div class="radek smer"><button data-a="vzdal" aria-pressed="${ui.vzdal}">Vzdálenosti mezi stromy</button><span class="male">V metrech od kmene ke kmeni. Klepni na strom a uvidíš jen jeho.</span></div>` : '';
 // ---------- roky ----------
 const volnyRok = (m, k) => { let r = m.plan.rok + k; while (planRoku(m, r)) r += k; return r; }; // nejbližší rok, který ještě nemá plán
 const listaRoku = m => { const a = volnyRok(m, -1), b = volnyRok(m, 1), R_ = rokyMista(m); return `<div class="roky" role="group" aria-label="Rok"><button class="novy" data-a="novy-rok" data-k="-1" aria-label="Přidat dřívější rok ${a}">+ ${a}</button>${R_.map(r => `<button data-a="rok" data-rok="${r}" aria-pressed="${!ui.roky && r === m.plan.rok}">${r}</button>`).join('')}<button class="novy" data-a="novy-rok" data-k="1" aria-label="Přidat další rok ${b}">+ ${b}</button>${R_.length > 1 && stranka() === 'planek' ? `<button class="tise" data-a="roky" aria-pressed="${!!ui.roky}">Všechny roky</button>` : ''}</div>`; };
@@ -234,7 +234,7 @@ function kresliNavod(znovu) {
 }
 function nactiScenu(m, stav) {
   const el = $('#tri'); if (scena || !el) return;
-  import('./view3d.js').then(v => v.pohled3d(el, m, m.plan, ui.mesic, stav)).then(x => { if (!el.isConnected) { x.zrus(); return; } scena = x; if (ui.navod && stav) kresliNavod(true); })
+  import('./view3d.js').then(v => v.pohled3d(el, m, m.plan, ui.mesic, stav)).then(x => { if (!el.isConnected) { x.zrus(); return; } scena = x; if (!ui.navod) x.vzdal(ui.vzdal); if (ui.navod && stav) kresliNavod(true); })
     .catch(() => { if (el.isConnected) el.innerHTML = '<p style="padding:20px">Prostorový pohled se tady nepodařilo spustit. Pohled shora funguje dál.</p>'; });
 }
 const SMERY = [['', 'automaticky'], ['vodorovne', 'vodorovně'], ['svisle', 'svisle']];
@@ -589,7 +589,7 @@ const AKCE = {
   druh(d) { ui.druh = ui.druh === d.id ? null : d.id; ui.vybrana = null; kresliPlanek(); $(`[data-a=druh][data-id=${d.id}]`)?.focus(); },
   posun(d) { posunVybranou(+(d.x || 0), +(d.y || 0)); $(`[data-a=posun]${d.x ? `[data-x="${d.x}"]` : `[data-y="${d.y}"]`}`)?.focus(); },
   otocit() { uprav(p => { const r = p.rostliny[ui.vybrana]; [r.w, r.h] = [r.h, r.w]; }); },
-  vzdal(d, b) { ui.vzdal = !ui.vzdal; b.setAttribute('aria-pressed', ui.vzdal); kresliPlanek(); },
+  vzdal(d, b) { ui.vzdal = !ui.vzdal; b.setAttribute('aria-pressed', ui.vzdal); if (ui.tri) scena?.vzdal(ui.vzdal); else kresliPlanek(); },
   smer(d) { if ((misto().smer || '') === d.v) return; preskladej(() => { misto().smer = d.v; }, 'Rostliny jsou přeskládané.', 'Směr je změněný.'); $(`[data-a=smer][data-v="${d.v}"]`)?.focus({ preventScroll: true }); },
   chodnik(d) {
     if ((pr()?.misto || misto()).chodniky?.filter(q => q.smer === d.v).length >= 5) return zprava('Víc než pět chodníků jedním směrem už přidat nejde.');

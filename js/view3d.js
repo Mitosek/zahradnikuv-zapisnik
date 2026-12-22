@@ -1,6 +1,6 @@
 // Prostorový pohled na plán. Knihovna three.js se načte až při otevření.
 import { R } from './plants.js';
-import { plochy, mira } from './planner.js';
+import { plochy, mira, rozestupy, metry } from './planner.js';
 import { orez } from './tvar.js';
 import { terminy, iso, okraj } from './calendar.js';
 import { BARVY, LISTY } from './art.js';
@@ -169,26 +169,59 @@ export async function pohled3d(el, m, plan, mesic, navod) {
     const t = new T3.CanvasTexture(p); t.colorSpace = T3.SRGBColorSpace; const s = new T3.Sprite(new T3.SpriteMaterial({ map: t, sizeAttenuation: false, ...nad })); s.scale.set(.13, .0406, 1); s.center.set(.5, i ? 1.5 + i * .6 : -.6); s.position.copy(c.position); s.renderOrder = 6;
     S.add(c, s); cary.push(c, s);
   }
+  // vzdálenosti mezi stromy: čáry po zemi a popisky, které se při otáčení nepřekrývají
+  const popisky = document.createElement('div'); popisky.className = 'metry3'; el.append(popisky);
+  let useky = [], linky = new T3.Group(), ukazVzdal = false, vybrany = null; S.add(linky);
+  const valec = new T3.CylinderGeometry(1, 1, 1, 6), tus = new T3.MeshBasicMaterial({ color: '#1c2a20', transparent: true, opacity: .75, depthTest: false, depthWrite: false });
+  function vzdal(ano, jen = null) {
+    ukazVzdal = ano && m.typ === 'sad'; vybrany = jen; linky.clear();
+    useky = ukazVzdal ? rozestupy(plan.rostliny, jen).map(k => {
+      const a = new T3.Vector3(X(k.x1), .1, Zz(k.y1)), b = new T3.Vector3(X(k.x2), .1, Zz(k.y2)), q = new T3.Mesh(valec, tus), t = velikost * (jen != null ? .0025 : .0015);
+      q.position.copy(a).lerp(b, .5); q.quaternion.setFromUnitVectors(new T3.Vector3(0, 1, 0), b.clone().sub(a).normalize()); q.scale.set(t, a.distanceTo(b), t); q.renderOrder = 5; linky.add(q);
+      const span = document.createElement('span'); span.textContent = metry(k.d) + (jen != null ? ' m' : ''); return { body: (jen == null ? [.5] : [.5, .65, .8, .95, .35]).map(f => k.i === jen || jen == null ? a.clone().lerp(b, f) : b.clone().lerp(a, f)), span };
+    }) : [];
+    popisky.replaceChildren(...useky.map(u => u.span)); kresli();
+  }
+  const naObraz = v => { const q = v.clone().project(kam); return [(q.x + 1) / 2 * el.clientWidth, (1 - q.y) / 2 * el.clientHeight, q.z]; };
+  function rozmisti() {
+    const mam = [];
+    for (const { u, p } of useky.map(u => ({ u, p: u.body.map(naObraz) })).sort((a, b) => a.p[0][2] - b.p[0][2])) { // bližší mají přednost
+      const w = u.span.textContent.length * 7 + 10, h = 20, posuny = vybrany == null ? [0] : [0, -h, h, -2 * h, 2 * h];
+      const kde = posuny.flatMap(o => p.map(([x, y, z]) => [x, y + o, z])).find(([x, y, z]) => z < 1 && x > w / 2 && y > h / 2 && x < el.clientWidth - w / 2 && y < el.clientHeight - h / 2 && !mam.some(o => Math.abs(o[0] - x) < (o[2] + w) / 2 + 1 && Math.abs(o[1] - y) < h));
+      u.span.hidden = !kde; if (kde) { mam.push([kde[0], kde[1], w]); u.span.style.transform = `translate(${kde[0]}px,${kde[1]}px) translate(-50%,-50%)`; }
+    }
+  }
+  function klepnuti(ev) { // nejbližší strom nebo keř pod prstem
+    const o = ren.domElement.getBoundingClientRect(), x = ev.clientX - o.left, y = ev.clientY - o.top; let nej = null;
+    plan.rostliny.forEach((r, i) => {
+      if (R[r.id].kat === 'bylina') return; const v = mira(R[r.id], m).v * cm, [ax, ay, z] = naObraz(new T3.Vector3(X(r.x), 0, Zz(r.y))), [bx, by] = naObraz(new T3.Vector3(X(r.x), v, Zz(r.y))); if (z > 1) return;
+      const f = Math.min(1, Math.max(0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / (((bx - ax) ** 2 + (by - ay) ** 2) || 1))), d = Math.hypot(x - ax - f * (bx - ax), y - ay - f * (by - ay)), mez = Math.max(16, Math.hypot(bx - ax, by - ay) * .3);
+      if (d < mez && (!nej || d / mez + z * 4 < nej.c)) nej = { i, c: d / mez + z * 4 };
+    });
+    vzdal(true, nej && nej.i !== vybrany ? nej.i : null);
+  }
   // ovládání: tažení otáčí, kolečko a dva prsty přibližují
   const nejvyssi = Math.max(0, ...plan.rostliny.map(r => mira(R[r.id], m).v)) * cm;
   let uh = Math.atan2(-sever[0], -sever[1]), nak = m.typ === 'sad' ? .42 : .75, dal = Math.max(velikost * (m.typ === 'sad' ? 1.35 : 1.25), m.typ === 'sad' ? nejvyssi * 1.7 + velikost * .45 : 0, m.typ === 'sklenik' ? Math.max(4.2, velikost * 1.6) : Math.max(0, ...plan.rostliny.map(r => mira(R[r.id], m).v)) * .016) + .7, konec = false, cekam = false;
   uh += .5;
   function kresli() { if (cekam || konec) return; cekam = true; requestAnimationFrame(() => { cekam = false; if (konec) return;
     const uzky = Math.max(1, 1.25 / kam.aspect), D = dal * uzky;
-    kam.position.set(Math.sin(uh) * Math.cos(nak) * D, Math.sin(nak) * D + .3, Math.cos(uh) * Math.cos(nak) * D); kam.lookAt(0, m.typ === 'sklenik' ? .9 : m.typ === 'sad' ? Math.max(1.2, nejvyssi * .38) : .35, 0); ren.render(S, kam); }); }
+    kam.position.set(Math.sin(uh) * Math.cos(nak) * D, Math.sin(nak) * D + .3, Math.cos(uh) * Math.cos(nak) * D); kam.lookAt(0, m.typ === 'sklenik' ? .9 : m.typ === 'sad' ? Math.max(1.2, nejvyssi * .38) : .35, 0); ren.render(S, kam); if (useky.length) rozmisti(); }); }
   const prsty = new Map(), c = ren.domElement; c.style.touchAction = 'none'; c.tabIndex = 0;
   const priblizit = k => { dal = Math.min(Math.max(velikost * 4, nejvyssi * 4), Math.max(velikost * .5, dal * k)); kresli(); };
-  c.addEventListener('pointerdown', e => { prsty.set(e.pointerId, [e.clientX, e.clientY]); c.setPointerCapture(e.pointerId); });
+  let tuk = null;
+  c.addEventListener('pointerdown', e => { tuk = prsty.size ? null : [e.clientX, e.clientY]; prsty.set(e.pointerId, [e.clientX, e.clientY]); c.setPointerCapture(e.pointerId); });
   c.addEventListener('pointermove', e => {
-    const p = prsty.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1];
+    const p = prsty.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; if (tuk && Math.hypot(e.clientX - tuk[0], e.clientY - tuk[1]) > 6) tuk = null;
     if (prsty.size === 1) { uh -= dx * .008; nak = Math.min(1.5, Math.max(.12, nak + dy * .006)); kresli(); }
     else { const [o] = [...prsty].filter(([k]) => k !== e.pointerId).map(x => x[1]); priblizit(Math.hypot(p[0] - o[0], p[1] - o[1]) / Math.max(1, Math.hypot(e.clientX - o[0], e.clientY - o[1]))); }
     prsty.set(e.pointerId, [e.clientX, e.clientY]);
   });
   for (const u of ['pointerup', 'pointercancel']) c.addEventListener(u, e => prsty.delete(e.pointerId));
+  c.addEventListener('pointerup', e => { if (tuk && ukazVzdal) klepnuti(e); tuk = null; });
   c.addEventListener('wheel', e => { e.preventDefault(); priblizit(e.deltaY > 0 ? 1.1 : .9); }, { passive: false });
   c.addEventListener('keydown', e => { const k = { ArrowLeft: () => uh += .15, ArrowRight: () => uh -= .15, ArrowUp: () => nak = Math.min(1.5, nak + .1), ArrowDown: () => nak = Math.max(.12, nak - .1), '+': () => priblizit(.9), '-': () => priblizit(1.1) }[e.key]; if (k) { e.preventDefault(); k(); kresli(); } });
   const vel = new ResizeObserver(() => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; ren.setSize(w, h); kam.aspect = w / h; kam.updateProjectionMatrix(); kresli(); }); vel.observe(el);
   if (navod) rust(6, { ...navod, animace: false }); else rust(mesic);
-  return { rust, sazej: nav => rust(6, nav), priblizit, zrus() { konec = true; vel.disconnect(); ren.dispose(); ren.forceContextLoss?.(); el.replaceChildren(); } };
+  return { rust, vzdal, sazej: nav => rust(6, nav), priblizit, zrus() { konec = true; vel.disconnect(); ren.dispose(); ren.forceContextLoss?.(); el.replaceChildren(); } };
 }
