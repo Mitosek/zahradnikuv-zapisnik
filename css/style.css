@@ -178,3 +178,12 @@ main{padding-bottom:30px}.lista #pocet{order:-1;width:100%;text-align:center}.li
 .plan text.metry{font-family:var(--text);font-weight:700}button[data-a=vzdal][aria-pressed=true]{background:var(--ink);color:var(--papir)}
 .metry3{position:absolute;inset:0;overflow:hidden;pointer-events:none}.metry3 span{position:absolute;left:0;top:0;padding:0 4px;border-radius:4px;background:#fffdf3;font-weight:700;font-size:14px;line-height:19px;white-space:nowrap}
 .vystrahy{display:grid;gap:8px;margin-top:10px}#vystrahy:empty{display:none}#vystrahy>h3+p{margin-top:4px}#vystrahy>.radek{margin-top:10px}#pocasi .pocasi{margin-top:10px}
+#tisk{display:none}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+html,body{background:#fff!important}#hlava,#menu,#zprava,.preskoc,dialog,button,.zpet-str{display:none!important}main{padding:0!important}
+body.s-tiskem #list{display:none!important}body.s-tiskem #tisk{display:block;color:#000;font-size:10.5pt;line-height:1.3}
+#tisk h1{font-size:20pt;margin:0;color:#000}#tisk p{margin:1mm 0 0}.tisk-plan{margin:4mm auto;overflow:hidden;break-inside:avoid}.tisk-plan svg.plan{display:block}
+#tisk table{width:100%;border-collapse:collapse}#tisk th,#tisk td{text-align:left;vertical-align:middle;padding:1.2mm 2mm;border-bottom:.3mm solid #888;font-weight:400}#tisk thead th,#tisk tbody th{font-weight:700}#tisk th span{font-weight:400}#tisk tr{break-inside:avoid}#tisk td.ob{width:9mm;padding:0}#tisk td.ob svg,#tisk td.ob .kr{width:7.5mm;height:7.5mm;display:block}#tisk .huste{font-size:9pt;line-height:1.2}#tisk .huste th,#tisk .huste td{padding-block:.4mm}
+#tisk .tisk-pozn{margin-top:5mm;height:22mm;break-inside:avoid}
+}
