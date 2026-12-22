@@ -2,7 +2,7 @@ import { planRoku, rokyMista, pohledRoku, historie, srovnej, oznac, prepni, prid
 import { ROSTLINY, R, ZDROJE, CELEDI, doSadu, male } from './plants.js';
 import { CILE, TYPY, plochy, navrhy, kontrola, pocty, chodniky, rozestupy, metry, vhodnost, volneMisto, objem, mira } from './planner.js';
 import { iso, zIso, datum, rozmezi, MESICE, posun, mraz, sezona, terminy, postup, ukoly, tyden, vOhrozeni, zacatek, DRUHY, vsechnyPlany } from './calendar.js';
-import { nacti, uloz, platny, obsah, noveId } from './store.js';
+import { nacti, uloz, platny, obsah, noveId, spoj } from './store.js';
 import { obrazek, kresba, MISTA } from './art.js';
 import { predpoved, rada, stupenMrazu } from './weather.js';
 import { najdiObec, jedinaObec } from './obce.js';
@@ -585,8 +585,8 @@ async function synchronizuj(potichu, silou) {
     const odesilam = JSON.stringify(obsah(st)), v = await ucet.synchronizuj(JSON.parse(odesilam), st.neulozeno && (obsah(st).mista.length > 0 || st.denik.length > 0 || !!st.sync), st.sync, silou);
     if (v.stav === 'stret') {
       if (!platny(v.data)) throw new Error('Data v účtu se nedají přečíst.');
-      potvrd('Dvě různé verze', 'Zápisník se změnil tady i na jiném zařízení. Kterou verzi chceš nechat? Druhá se přepíše.', 'Nechat tuhle', () => synchronizuj(false, true));
-      $('#okno .radek:last-child').insertAdjacentHTML('beforeend', '<button data-a="z-uctu">Vzít verzi z účtu</button>'); ui.zUctu = v; return;
+      potvrd('Dvě různé verze', 'Zápisník se změnil tady i na jiném zařízení. Můžeš nechat obojí, nebo jen jednu verzi. Ta druhá se pak přepíše.', 'Nechat tuhle', () => synchronizuj(false, true));
+      $('#okno [data-a=ano]').classList.remove('hlavni'); $('#okno [data-a=ano]').insertAdjacentHTML('beforebegin', '<button class="hlavni" data-a="spojit">Nechat obojí</button>'); $('#okno [data-a=ano]').insertAdjacentHTML('afterend', '<button data-a="z-uctu">Vzít verzi z účtu</button>'); ui.zUctu = v; return;
     }
     if (v.stav === 'stazeno') { if (!platny(v.data)) throw new Error('Data v účtu se nedají přečíst.'); prevezmi(v.data); if (!pr()) vykresli(); }
     st.sync = v.videno; if (JSON.stringify(obsah(st)) === odesilam || v.stav === 'stazeno') st.neulozeno = false; else casSync = setTimeout(() => synchronizuj(true), 4000);
@@ -719,6 +719,7 @@ const AKCE = {
   async kopirovat() { const t = $('#zaloha'); t.value = JSON.stringify(obsah(st)); try { await navigator.clipboard.writeText(t.value); zpravaVOkne('Záloha je zkopírovaná.'); } catch { t.select(); zpravaVOkne('Text zálohy je označený, zkopíruj ho ručně.'); } },
   obnovit() { let d; try { d = JSON.parse($('#zaloha').value); } catch { /* níž */ } if (!platny(d) || !d.mista.every(m => vsechnyPlany(m).every(p => p.rostliny.every(r => R[r.id])))) return zpravaVOkne('Tenhle text není platná záloha. Vlož ho prosím celý.'); potvrd('Nahradit současný zápisník?', `Záloha obsahuje: ${mn(d.mista.length, 'místo', 'místa', 'míst')} a ${mn(d.denik.length, 'zápis', 'zápisy', 'zápisů')} v deníku. Současný obsah se přepíše.`, 'Nahradit', () => { prevezmi(d); st.rozpracovano = null; zmena(); jdi('domu'); zprava('Zápisník je obnovený.'); }); },
   sync: () => synchronizuj(false),
+  spojit() { const { data, videno } = ui.zUctu; prevezmi({ ...spoj(obsah(st), data) }); st.sync = videno; st.neulozeno = true; uloz(st); zavri(); vykresli(); synchronizuj(false); },
   async odhlasit() { await ucet.odhlas(); st.sync = null; uloz(st); oknoUctu(); },
 };
 const novyRokTrvalky = (m, rok) => zdroj(m, rok).rostliny.some(x => R[x.id].trvalka);

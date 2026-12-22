@@ -47,3 +47,8 @@ test('počasí a záloha', () => {
   assert.ok(platny(prazdny())); assert.ok(!platny({ verze: 1, mista: [{}], denik: [] })); assert.ok(!platny(null));
   assert.equal(obsah({ ...prazdny(), mista: [{ ukazka: true }, { id: 'a' }] }).mista.length, 1);
 });
+test('spojení dvou zápisníků nic neztratí a stejné místo nezdvojí', async () => {
+  const { spoj } = await import('../js/store.js'), m = (id, w) => ({ id, nazev: id, typ: 'zahon', w, h: 100 }), prehaz = x => Object.fromEntries(Object.entries(x).reverse());
+  const s = spoj({ mista: [m('a', 1), m('b', 2)], denik: [{ id: '1' }], nakup: { mam: { x: 5 } } }, { mista: [prehaz(m('a', 1)), m('b', 9), m('c', 3)], denik: [{ id: '1' }, { id: '2' }], nakup: { mam: { x: 1, y: 2 } } });
+  assert.deepEqual(s.mista.map(x => x.nazev), ['a', 'b', 'b (z účtu)', 'c']); assert.equal(new Set(s.mista.map(x => x.id)).size, 4); assert.equal(s.denik.length, 2); assert.deepEqual(s.nakup.mam, { x: 5, y: 2 });
+});

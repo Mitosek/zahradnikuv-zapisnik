@@ -30,4 +30,17 @@ export function platny(s) {
 }
 // Co se posílá do účtu a do zálohy: bez ukázky a bez údajů o zařízení
 export const obsah = s => ({ verze: 1, mista: s.mista.filter(m => !m.ukazka), aktivni: s.aktivni, denik: s.denik, ...(s.nakup ? { nakup: s.nakup } : {}) });
+// Databáze pořadí klíčů nezachovává, proto se porovnává seřazené.
+const serad = x => Array.isArray(x) ? x.map(serad) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, serad(x[k])])) : x;
+const stejne = (a, b) => JSON.stringify(serad(a)) === JSON.stringify(serad(b));
+// Spojí zápisník z tohoto zařízení se zápisníkem z účtu. Místo, které je v obou a liší se, zůstane dvakrát.
+export function spoj(tady, ucet) {
+  const mista = [...tady.mista], znam = new Map(tady.mista.map(m => [m.id, m]));
+  for (const m of ucet.mista) {
+    const moje = znam.get(m.id);
+    if (!moje) mista.push(m); else if (!stejne(moje, m)) mista.push({ ...m, id: noveId(), nazev: `${m.nazev} (z účtu)` });
+  }
+  const zapisy = new Set(tady.denik.map(z => z.id)), a = tady.nakup, b = ucet.nakup;
+  return { ...tady, mista, denik: [...tady.denik, ...ucet.denik.filter(z => !zapisy.has(z.id))], ...(a || b ? { nakup: { mam: { ...b?.mam, ...a?.mam }, sazenice: { ...b?.sazenice, ...a?.sazenice } } } : {}) };
+}
 export const noveId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
