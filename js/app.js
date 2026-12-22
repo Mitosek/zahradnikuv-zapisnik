@@ -118,7 +118,15 @@ const stranka = () => { const h = location.hash.slice(1); return h === 'navrh' ?
 // rozdělaný průvodce, jen když je zrovna otevřený
 const pr = () => stranka() === 'navrh' ? st.rozpracovano : null;
 function jdi(s) { if (location.hash === '#' + s) prejdi(); else location.hash = s; }
-function prejdi() { zavri(); if (pr()?.krok === 4 && !ui.navrhy) spocitej(); else vykresli(true); }
+// Kudy se sem přišlo. Přehled je začátek, tam cesta končí.
+const ted = () => ({ s: stranka(), id: misto()?.id }), stejne = (a, b) => !!a && a.s === b.s && a.id === b.id;
+let odkud = [], byl = null, couva = false;
+function zapisCestu() {
+  const n = ted();
+  if (n.s === 'domu') odkud = []; else if (!couva && byl && !stejne(byl, n)) { if (stejne(odkud.at(-1), n)) odkud.pop(); else if (byl.s !== 'navrh' && byl.s !== 'domu') odkud.push(byl); }
+  byl = n; couva = false;
+}
+function prejdi() { zapisCestu(); zavri(); if (pr()?.krok === 4 && !ui.navrhy) spocitej(); else vykresli(true); }
 
 function vykresli(naZacatek) {
   scena?.zrus(); scena = null; if (naZacatek && $('#zprava button')) $('#zprava').textContent = '';
@@ -126,7 +134,7 @@ function vykresli(naZacatek) {
   document.body.classList.toggle('s-pruvodcem', !!r);
   $('#mista').innerHTML = `<button data-a="domu" aria-current="${domu}">Přehled</button>` + st.mista.map(x => `<button data-a="misto" data-id="${e(x.id)}" aria-current="${!r && !domu && x.id === m?.id}">${e(x.nazev)}</button>`).join('') + `<button class="nove" data-a="nove">+ Přidat místo</button>`;
   $('#menu').innerHTML = r ? '' : Object.entries(STRANKY).filter(([k]) => domu ? ['domu', 'denik', 'rostliny'].includes(k) : k !== 'domu').map(([k, n]) => `<a href="#${k}" ${k === s ? 'aria-current="page"' : ''}>${innerWidth < 700 && k === 'tyden' ? 'Týden' : n}</a>`).join('');
-  list.innerHTML = r ? pruvodce(r) : !m && !['rostliny', 'denik', 'domu'].includes(s) ? prazdno() : { domu: strDomu, planek: strPlanek, tyden: strTyden, kalendar: strKalendar, denik: strDenik, rostliny: strRostliny }[s](m);
+  list.innerHTML = r ? pruvodce(r) : (domu ? '' : '<button class="zpet-str" data-a="zpet-stranka"><span aria-hidden="true">‹</span> Zpět</button>') + ( !m && !['rostliny', 'denik', 'domu'].includes(s) ? prazdno() : { domu: strDomu, planek: strPlanek, tyden: strTyden, kalendar: strKalendar, denik: strDenik, rostliny: strRostliny }[s](m));
   const rada_ = $('.roky'), zvoleny = rada_?.querySelector('[data-a=rok][aria-pressed=true]'); if (zvoleny) rada_.scrollLeft = zvoleny.offsetLeft - rada_.offsetLeft - (rada_.clientWidth - zvoleny.offsetWidth) / 2;
   if (r?.krok === 1) obnovEditor();
   if (!r && s === 'planek' && m?.plan) kresliPlanek();
@@ -162,7 +170,7 @@ ${ui.navod ? '' : listaRoku(m)}
 <div class="stul"><div>
 ${ui.navod ? navodPlatno() : ui.tri ? `<div class="platno tri" id="tri"><p style="padding:20px">Připravuju prostorový pohled…</p></div><div class="cas"><label for="mesic">Jak to bude vypadat: <b id="mesic-n">${MESICE[ui.mesic]}</b></label><input type="range" id="mesic" min="2" max="10" value="${ui.mesic}"></div><p class="male">Tažením otáčíš, dvěma prsty nebo kolečkem přibližuješ. Slunce svítí z jihu.</p>${sazet}`
     : `<div class="platno" id="platno" tabindex="0" aria-label="Plánek. Vybranou rostlinu posuneš šipkami."></div>
-<div class="radek" style="margin-top:12px">${sazet}<button data-a="zpet" ${ui.zpet.length ? '' : 'disabled'}>Zpět</button><button data-a="vpred" ${ui.vpred.length ? '' : 'disabled'}>Znovu</button><button data-a="pridat">Přidat rostlinu</button><button data-a="odebrat-vse" id="vse">Odebrat všechno</button><span class="dvojice"><button data-a="zoom" data-k="1.35" aria-label="Zvětšit plánek">+</button><button data-a="zoom" data-k="0.74" aria-label="Zmenšit plánek">−</button></span><button class="tise" data-a="planovat">Navrhnout znovu</button></div>
+<div class="radek" style="margin-top:12px">${sazet}<button data-a="zpet" ${ui.zpet.length ? '' : 'disabled'}>Vrátit změnu</button><button data-a="vpred" ${ui.vpred.length ? '' : 'disabled'}>Znovu</button><button data-a="pridat">Přidat rostlinu</button><button data-a="odebrat-vse" id="vse">Odebrat všechno</button><span class="dvojice"><button data-a="zoom" data-k="1.35" aria-label="Zvětšit plánek">+</button><button data-a="zoom" data-k="0.74" aria-label="Zmenšit plánek">−</button></span><button class="tise" data-a="planovat">Navrhnout znovu</button></div>
 ${m.typ === 'nadoby' ? '' : `<div class="radek smer"><span>${m.typ === 'sad' ? 'Řady' : 'Cesty a řádky'}:</span>${smery(m, 'smer')}</div>`}`}
 </div><aside class="bok" id="bok"></aside><div id="pod"></div></div>
 <details ${ui.navod ? 'hidden' : ''}><summary>Další možnosti</summary><div class="radek">${rokyMista(m).length > 1 ? `<button data-a="smazat-rok">Smazat rok ${m.plan.rok}</button>` : ''}<button data-a="smazat-misto">Smazat celé místo</button></div></details>`;
@@ -179,6 +187,7 @@ function minule(m, rok, klik) {
   const R_ = rokyMista(m).filter(r => r < rok && planRoku(m, r).rostliny.length).slice(-3).reverse(); if (!R_.length) return '';
   return `<div class="minule"><h3>Co tu rostlo dřív</h3><div class="mista-k">${R_.map(r => { const x = pohledRoku(m, r), k = Object.keys(pocty(x.plan.rostliny)).map(id => male(kratce(id))), t = klik ? 'button' : 'div'; return `<${t} class="misto-k" ${klik ? `data-a="rok" data-rok="${r}"` : ''}>${planek(x, x.plan, { stitky: false })}<span><b>${r}</b><span>${e(k.join(', '))}</span></span></${t}>`; }).join('')}</div></div>`;
 }
+const naMisto = () => { zapomen(); Object.assign(ui, { zvetseni: 1, tri: false, roky: false }); };
 const zapomen = () => Object.assign(ui, { navod: null, vybrana: null, druh: null, zpet: [], vpred: [] });
 function novyRok(jak, k, kolik = 1) {
   const m = misto(), prvni = volnyRok(m, k), z = zdroj(m, prvni), pred = kopie(m); zavri(); let i = 0;
@@ -346,7 +355,7 @@ const KROKY = ['Místo', 'Rostliny', 'Cíl', 'Návrhy'];
 const noveMisto = () => ({ id: noveId(), nazev: '', typ: 'zahon', w: 300, h: 120, hloubka: 40, slunce: 3, sever: 'nahore', vyska: 300, obec: '', lat: null, lon: null, pesinky: true, smer: '', vzrust: 'maly', stojiUz: false, nadoby: [{ tvar: 'kulaty', prumer: 35, hloubka: 32, pocet: 2 }, { tvar: 'truhlik', delka: 80, sirka: 20, hloubka: 20, pocet: 1 }], historie: [], hotovo: {} });
 function pruvodce(r) {
   return `<ol class="kroky">${KROKY.map((k, i) => `<li ${r.krok === i + 1 ? 'aria-current="step"' : ''}>${k}</li>`).join('')}</ol>${[krokMisto, krokRostliny, krokCil, krokNavrhy][r.krok - 1](r)}
-<div class="lista"><div class="radek"><button data-a="zrusit" class="tise">Zrušit</button>${r.krok > 1 ? '<button data-a="krok" data-k="-1">Zpět</button>' : ''}</div>${r.krok === 2 ? `<span id="pocet">${vybranych(r)}</span>` : ''}${r.krok < 4 ? `<button class="hlavni" data-a="krok" data-k="1" ${r.krok === 2 && !Object.keys(r.vyber).length ? 'disabled' : ''}>${r.krok === 3 ? 'Navrhnout' : 'Pokračovat'}</button>` : ''}</div>`;
+<div class="lista"><div class="radek"><button data-a="zrusit" class="tise">Zrušit</button><button data-a="${r.krok > 1 ? 'krok' : 'zpet-stranka'}" data-k="-1">Zpět</button></div>${r.krok === 2 ? `<span id="pocet">${vybranych(r)}</span>` : ''}${r.krok < 4 ? `<button class="hlavni" data-a="krok" data-k="1" ${r.krok === 2 && !Object.keys(r.vyber).length ? 'disabled' : ''}>${r.krok === 3 ? 'Navrhnout' : 'Pokračovat'}</button>` : ''}</div>`;
 }
 const vybranych = r => { const n = Object.keys(r.vyber).length; return n ? `Vybráno: ${mn(n, 'druh', 'druhy', 'druhů')}` : 'Vyber aspoň jednu rostlinu'; };
 const cisloPole = (id, n, k, h, min, max, d = '') => `<div class="pole"><label for="${id}">${n}</label><input type="number" inputmode="decimal" id="${id}" data-pole="${k}" value="${h}" min="${min}" max="${max}" ${d}></div>`;
@@ -488,10 +497,17 @@ async function synchronizuj(potichu, silou) {
 
 // ---------- akce ----------
 const AKCE = {
+  'zpet-stranka'() {
+    if (stranka() === 'planek' && ui.navod) return AKCE['navod-konec']();
+    if (stranka() === 'planek' && ui.roky) { ui.roky = false; return vykresli(true); }
+    const kam = odkud.pop(); couva = true;
+    if (kam && kam.id !== misto()?.id && st.mista.some(m => m.id === kam.id)) { st.aktivni = kam.id; naMisto(); uloz(st); }
+    jdi(kam?.s || 'domu');
+  },
   domu: () => jdi('domu'),
   pokracovat() { ui.navrhy = null; jdi('navrh'); },
   zahodit() { const r = st.rozpracovano; st.rozpracovano = null; uloz(st); vykresli(true); zprava('Návrh je zahozený.', ['Vrátit', () => { st.rozpracovano = r; uloz(st); vykresli(); }]); },
-  misto: d => { const jiny = st.aktivni !== d.id; st.aktivni = d.id; if (jiny) Object.assign(ui, { navod: null, vybrana: null, druh: null, zpet: [], vpred: [], zvetseni: 1, tri: false, roky: false }); uloz(st); jdi(['tyden', 'kalendar'].includes(stranka()) ? stranka() : 'planek'); },
+  misto: d => { const jiny = st.aktivni !== d.id; st.aktivni = d.id; if (jiny) naMisto(); uloz(st); jdi(['tyden', 'kalendar'].includes(stranka()) ? stranka() : 'planek'); },
   nove() { const r = st.rozpracovano; if (r?.novy && Object.keys(r.vyber).length && !pr()) potvrd('Zahodit rozdělaný návrh?', 'Máš rozdělané jiné místo. Když začneš nové, ztratí se.', 'Začít nové', AKCE['nove-hned']); else AKCE['nove-hned'](); },
   'nove-hned'() { const p = misto(), m = noveMisto(); if (p && !p.ukazka) Object.assign(m, { obec: p.obec, lat: p.lat, lon: p.lon, vyska: p.vyska }); st.rozpracovano = { krok: 1, rok: sezona(), misto: m, vyber: {}, cil: 'pestrost', novy: true }; uloz(st); jdi('navrh'); },
   planovat(d) { const m = misto(), v = {}, pevne = trvale(m), stoji = new Set(pevne.map(x => x.id)), pryc = new Set(m.plan?.odebrano); for (const x of m.vyber || []) if (!stoji.has(x.id) && !pryc.has(x.id)) v[x.id] = x.ks; ui.navrhy = null; st.rozpracovano = { krok: +d.krok || (m.ukazka ? 1 : 2), rok: m.plan.rok, misto: { ...kopie(m), plan: null, pevne }, vyber: v, cil: m.cil || 'pestrost' }; uloz(st); jdi('navrh'); },
@@ -711,7 +727,7 @@ addEventListener('resize', () => { if (innerWidth === sirka) return; sirka = inn
 // ---------- start ----------
 st.mista.forEach(priprav); if (st.rozpracovano) st.rozpracovano.rok ??= sezona();
 if (!st.mista.length && !st.denik.length && !st.rozpracovano && !st.navstiveno) { st.mista = [ukazka()]; st.aktivni = 'ukazka'; }
-st.navstiveno = true; uloz(st);
+st.navstiveno = true; uloz(st); byl = ted();
 if (pr()?.krok === 4) spocitej(); else vykresli();
 if (ucet.zapojeno) {
   if (location.hash.includes('access_token=')) {

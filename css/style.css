@@ -172,3 +172,5 @@ main{padding-bottom:30px}.lista #pocet{order:-1;width:100%;text-align:center}.li
 .okno .popisek{margin-top:18px}
 .minule .mista-k{margin-top:12px;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}.minule .misto-k{border:1.5px solid var(--linka);border-radius:6px}.minule .misto-k svg.plan{height:130px}
 @media(max-width:699px){.minule .mista-k{display:flex;overflow-x:auto}.minule .misto-k{flex:0 0 230px}}
+.zpet-str{padding:4px 14px 4px 10px;background:none;border-color:#8b8a70}.zpet-str span{font-size:24px;line-height:.8;vertical-align:-1px;margin-right:3px}
+.zpet-str+*{margin-top:16px}
