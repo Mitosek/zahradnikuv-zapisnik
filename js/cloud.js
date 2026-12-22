@@ -9,7 +9,9 @@ const HLASKY = [
 ];
 const preloz = t => HLASKY.find(([r]) => r.test(t))?.[1] || 'Nepovedlo se to. Zkus to prosím znovu.';
 
-export function ucty({ url, klic }, { ulozna = globalThis.localStorage, f = (...a) => fetch(...a), ted = () => Date.now() } = {}) {
+// prohlížeč může úložiště úplně zakázat
+function uloziste() { try { return globalThis.localStorage; } catch { return undefined; } }
+export function ucty({ url, klic }, { ulozna = uloziste(), f = (...a) => fetch(...a), ted = () => Date.now() } = {}) {
   url = (url || '').replace(/\/$/, '');
   let s = null; try { s = JSON.parse(ulozna.getItem(SEZENI)); } catch { /* nic */ }
   const drz = x => { s = x; try { x ? ulozna.setItem(SEZENI, JSON.stringify(x)) : ulozna.removeItem(SEZENI); } catch { /* jen v paměti */ } };
