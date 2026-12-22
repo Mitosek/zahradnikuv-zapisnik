@@ -1,0 +1,28 @@
+// Uložení zápisníku v zařízení.
+const KLIC = 'zahradnikuv-zapisnik.v1';
+export const prazdny = () => ({ verze: 1, mista: [], aktivni: null, denik: [], neulozeno: false, sync: null });
+let drzak = null;
+
+export function nacti() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KLIC));
+    if (platny(s)) return { ...prazdny(), ...s };
+  } catch { /* poškozené nebo nedostupné úložiště */ }
+  return drzak || prazdny();
+}
+export function uloz(s) {
+  drzak = s;
+  try { localStorage.setItem(KLIC, JSON.stringify(s)); return true; } catch { return false; }
+}
+const TYPY = ['zahon', 'vyvyseny', 'sklenik', 'nadoby'];
+const cislo = x => typeof x === 'number' && isFinite(x);
+// Hlídá i zálohu vloženou ručně: špatná data nesmí rozbít celý zápisník.
+export function platny(s) {
+  return !!s && s.verze === 1 && Array.isArray(s.mista) && Array.isArray(s.denik) && s.mista.every(m =>
+    m && typeof m.id === 'string' && typeof m.nazev === 'string' && TYPY.includes(m.typ)
+    && (m.typ === 'nadoby' ? Array.isArray(m.nadoby) && m.nadoby.length && m.nadoby.every(n => cislo(n.hloubka) && cislo(n.pocet) && (n.tvar === 'truhlik' ? cislo(n.delka) && cislo(n.sirka) : cislo(n.prumer))) : cislo(m.w) && cislo(m.h))
+    && (!m.plan || (Array.isArray(m.plan.rostliny) && cislo(m.plan.rok) && m.plan.rostliny.every(r => typeof r.id === 'string' && [r.x, r.y, r.w, r.h].every(cislo)))));
+}
+// Co se posílá do účtu a do zálohy: bez ukázky a bez údajů o zařízení
+export const obsah = s => ({ verze: 1, mista: s.mista.filter(m => !m.ukazka), aktivni: s.aktivni, denik: s.denik });
+export const noveId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
